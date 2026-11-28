@@ -1,0 +1,105 @@
+{{ define "main" }}
+<article>
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    <div>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <span class="reading-time">· {{ .ReadingTime }} min read</span>
+    </div>
+  </header>
+
+  {{- /* Series navigation - show if part of a series */ -}}
+  {{ with .Params.series }}
+    {{ $series := . }}
+    {{ $currentPage := $.Page }}
+    <nav class="series-nav" aria-label="Series navigation">
+      <div class="series-nav-title">Part of series: {{ $series }}</div>
+      {{ range where $.Site.RegularPages "Params.series" $series }}
+        {{ if eq . $currentPage }}
+          <strong>{{ .Title }} (current)</strong>
+        {{ else }}
+          <a href="{{ .Permalink }}">{{ .Title }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+  {{ end }}
+
+  {{- /* Table of Contents - show for posts > 1500 words */ -}}
+  {{ if gt .WordCount 1500 }}
+    {{ if .TableOfContents }}
+      <nav class="toc" aria-label="Table of contents">
+        <div class="toc-title">Contents</div>
+        {{ .TableOfContents }}
+      </nav>
+    {{ end }}
+  {{ end }}
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  {{ with .Params.tags }}
+    <footer class="post-tags">
+      <ul>
+        {{ range . }}
+          <li><a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>
+        {{ end }}
+      </ul>
+    </footer>
+  {{ end }}
+</article>
+
+{{- /* JavaScript for copy buttons and anchor links */ -}}
+<script>
+// Add anchor links to headings
+document.addEventListener('DOMContentLoaded', function() {
+  const content = document.querySelector('.post-content');
+  if (!content) return;
+
+  // Add anchor links to h2, h3, h4
+  content.querySelectorAll('h2, h3, h4').forEach(heading => {
+    if (heading.id) {
+      const anchor = document.createElement('a');
+      anchor.className = 'heading-anchor';
+      anchor.href = '#' + heading.id;
+      anchor.innerHTML = '#';
+      anchor.setAttribute('aria-label', 'Link to ' + heading.textContent);
+      heading.appendChild(anchor);
+    }
+  });
+
+  // Add copy buttons to code blocks
+  content.querySelectorAll('pre').forEach(pre => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block-wrapper';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const button = document.createElement('button');
+    button.className = 'copy-button';
+    button.textContent = 'copy';
+    button.setAttribute('aria-label', 'Copy code to clipboard');
+
+    button.addEventListener('click', async () => {
+      const code = pre.querySelector('code');
+      const text = code ? code.textContent : pre.textContent;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'copied!';
+        setTimeout(() => {
+          button.textContent = 'copy';
+        }, 2000);
+      } catch (err) {
+        button.textContent = 'failed';
+        setTimeout(() => {
+          button.textContent = 'copy';
+        }, 2000);
+      }
+    });
+
+    wrapper.appendChild(button);
+  });
+});
+</script>
+{{ end }}

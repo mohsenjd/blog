@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="hero">
+  {{ .Content }}
+</section>
+
+{{- $techPosts := where .Site.RegularPages "Section" "tech" }}
+
+{{ if $techPosts }}
+<section class="post-section">
+  <h2 class="section-title">Tech</h2>
+  <ul class="post-list-full">
+    {{ range $techPosts.ByDate.Reverse }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <a href="{{ .Permalink }}">{{ .Title }}</a>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ else }}
+<p class="post-list-empty">No posts yet.</p>
+{{ end }}
+{{ end }}

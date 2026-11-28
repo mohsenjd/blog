@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article>
+  <header>
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+</article>
+
+{{- /* Person Schema for SEO */ -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mohsen Mohammadi",
+  "url": "{{ .Site.BaseURL }}",
+  "sameAs": [
+    "https://github.com/{{ .Site.Params.github }}"
+  ],
+  "knowsAbout": [
+    "Java",
+    "Spring Boot",
+    "Backend Engineering"
+  ],
+  "email": "{{ .Site.Params.email }}",
+  "alumniOf": "Software Engineering",
+  "description": "{{ .Site.Params.description }}"
+}
+</script>
+{{ end }}

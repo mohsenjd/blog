@@ -1,0 +1,47 @@
+baseURL = "https://blog.coffeecoded.dev/"
+defaultContentLanguage = "en"
+title = "Coffee Coded"
+enableRobotsTXT = true
+
+[languages.en]
+  label = "English"
+  locale = "en_US"
+
+# Tag taxonomy only — no categories.
+[taxonomies]
+  tag = "tags"
+
+[params]
+  description = "Notes on Java and backend engineering."
+  author = "Coffee Coded"
+  github = "mohsenjd"          # update once known
+  email = "mohsen.mohammadi.se@gmail.com"       # update once known
+  cloudflareAnalyticsToken = ""   # set in production once provisioned
+
+[markup]
+  [markup.highlight]
+    style = "github"
+    lineNos = false
+    noClasses = false  # emit CSS classes so colours are controlled by main.css
+    tabWidth = 2
+  [markup.goldmark.renderer]
+    unsafe = false     # no raw HTML in markdown — keeps surface tight
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+
+[outputs]
+  home    = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+# /tech/{slug}/ — slug comes from front matter, not filename.
+[permalinks]
+  tech = "/tech/:slug/"
+
+# Show all posts on the homepage — switch to pagination only when post count makes scanning painful.
+[pagination]
+  pagerSize = 1000
+
+[minify]
+  disableXML = true

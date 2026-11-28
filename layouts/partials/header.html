@@ -1,0 +1,12 @@
+<header class="site-header">
+  <nav>
+    <a href="{{ "/" | relURL }}" class="site-title">{{ .Site.Title }}</a>
+    <span class="nav-links">
+      <a href="{{ "/about/" | relURL }}">About</a>
+      <a href="{{ "/tags/" | relURL }}">Tags</a>
+    </span>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+      <span class="theme-toggle-icon"></span>
+    </button>
+  </nav>
+</header>

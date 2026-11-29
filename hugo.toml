@@ -12,7 +12,7 @@ enableRobotsTXT = true
   tag = "tags"
 
 [params]
-  description = "Notes on Java and backend engineering."
+  description = "Java backend notes: the surprises behind the defaults."
   author = "Coffee Coded"
   github = "mohsenjd"          # update once known
   email = "mohsen.mohammadi.se@gmail.com"       # update once known

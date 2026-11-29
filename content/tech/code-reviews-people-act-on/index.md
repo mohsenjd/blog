@@ -5,6 +5,7 @@ draft: false
 slug: code-reviews-people-act-on
 description: "A code review is only useful if the author knows what to do next. Practical habits for clear, kind, prioritised review comments, with before-and-after examples and a template you can copy."
 tags: ["code-review", "engineering-practices"]
+related: ["java-bugs-code-review"]
 ---
 
 > **TL;DR:** Label every comment by priority, describe what actually breaks (not just "this looks wrong"), offer a fix, ask when you're unsure, keep unrelated problems out of the way, and say what's good. Put a short summary at the top. There's a template you can copy at the end.

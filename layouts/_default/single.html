@@ -47,6 +47,29 @@
       </ul>
     </footer>
   {{ end }}
+
+  {{- /* Related posts: listed in front matter as `related: [dir-name, ...]`.
+         Only pages that are actually built (published) are shown, so a link
+         to an unpublished draft simply doesn't appear. */ -}}
+  {{ $related := slice }}
+  {{ range .Params.related }}
+    {{ with site.GetPage (printf "/%s/%s" $.Section .) }}
+      {{ $related = $related | append . }}
+    {{ end }}
+  {{ end }}
+  {{ with $related }}
+    <aside class="post-section related-posts" aria-label="Related posts">
+      <h2 class="section-title">Related posts</h2>
+      <ul class="post-list-full">
+        {{ range . }}
+          <li>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <a href="{{ .Permalink }}">{{ .Title }}</a>
+          </li>
+        {{ end }}
+      </ul>
+    </aside>
+  {{ end }}
 </article>
 
 {{- /* JavaScript for copy buttons and anchor links */ -}}

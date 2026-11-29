@@ -1,7 +1,7 @@
 ---
 title: "About"
 slug: about
-description: "Notes on Java and backend engineering."
+description: "Java backend notes: the surprises behind the defaults."
 ---
 
 I'm Mohsen, a software engineer.

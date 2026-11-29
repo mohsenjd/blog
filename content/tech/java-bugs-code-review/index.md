@@ -5,6 +5,7 @@ draft: false
 slug: java-bugs-code-review
 description: "Five small Java mistakes that compile fine, look right, and still break at runtime. What each one looks like, why it happens, and how to stop it coming back."
 tags: ["java", "code-review", "backend"]
+related: ["code-reviews-people-act-on"]
 ---
 
 > **TL;DR:** A null `Boolean` in an `if`, `Objects.equals(Long, int)`, a `hashCode` that changes, `assert` used as a null check, and a bare `Optional.get()`. All five compile without a warning, and all five will bite you eventually. There's a checklist at the end.

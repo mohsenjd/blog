@@ -1,12 +1,16 @@
 <footer class="site-footer">
-  <a href="{{ "/index.xml" | relURL }}">RSS</a>
-  · <a href="{{ "/tech/index.xml" | relURL }}">Tech RSS</a>
-  {{ with .Site.Params.github }}· <a href="https://github.com/{{ . }}">GitHub</a>{{ end }}
-  {{ with .Site.Params.email }}· <a href="mailto:{{ . }}">Email</a>{{ end }}
+  <div class="container-wide">
+    <p style="margin:0">© {{ now.Year }} {{ site.Title }}</p>
+    <ul class="footer-links">
+      <li><a href="{{ "/index.xml" | relURL }}" aria-label="RSS feed" title="RSS feed">{{ partial "icon.html" "rss" }}</a></li>
+      {{ with site.Params.github }}<li><a href="https://github.com/{{ . }}" aria-label="GitHub" title="GitHub" rel="me">{{ partial "icon.html" "github" }}</a></li>{{ end }}
+      {{ with site.Params.email }}<li><a href="mailto:{{ . }}" aria-label="Email" title="Email">{{ partial "icon.html" "mail" }}</a></li>{{ end }}
+    </ul>
+  </div>
 </footer>
 
 {{ if hugo.IsProduction }}
-  {{ with .Site.Params.cloudflareAnalyticsToken }}
+  {{ with site.Params.cloudflareAnalyticsToken }}
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
   {{ end }}
 {{ end }}

@@ -1,128 +1,76 @@
 {{ define "main" }}
-<article>
-  <header class="post-header">
-    <h1>{{ .Title }}</h1>
-    <div>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-      <span class="reading-time">· {{ .ReadingTime }} min read</span>
-    </div>
-  </header>
+{{- $tocRaw := .TableOfContents }}
+{{- $hasToc := and (gt .WordCount 800) (strings.Contains $tocRaw "<li>") }}
+{{- $toc := replaceRE `<nav id="TableOfContents">` `<nav>` $tocRaw | safeHTML }}
 
-  {{- /* Series navigation - show if part of a series */ -}}
-  {{ with .Params.series }}
-    {{ $series := . }}
-    {{ $currentPage := $.Page }}
-    <nav class="series-nav" aria-label="Series navigation">
-      <div class="series-nav-title">Part of series: {{ $series }}</div>
-      {{ range where $.Site.RegularPages "Params.series" $series }}
-        {{ if eq . $currentPage }}
-          <strong>{{ .Title }} (current)</strong>
-        {{ else }}
-          <a href="{{ .Permalink }}">{{ .Title }}</a>
+<div class="container-wide">
+  <div class="post-layout{{ if $hasToc }} has-toc{{ end }}">
+    <article>
+      <header class="post-header">
+        {{ with .Params.tags }}
+        <ul class="chips" aria-label="Tags">
+          {{ range . }}<li><a class="chip" href="{{ printf "/tags/%s/" (urlize .) | relURL }}">#{{ . }}</a></li>{{ end }}
+        </ul>
         {{ end }}
+        <h1>{{ .Title }}</h1>
+        <div class="post-meta">
+          <span>{{ partial "icon.html" "calendar" }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>
+          <span>{{ partial "icon.html" "clock" }}{{ .ReadingTime }} min read</span>
+        </div>
+      </header>
+
+      {{ if $hasToc }}
+      <details class="toc toc-mobile">
+        <summary>Contents</summary>
+        {{ $toc }}
+      </details>
       {{ end }}
-    </nav>
-  {{ end }}
 
-  {{- /* Table of Contents - show for posts > 1500 words */ -}}
-  {{ if gt .WordCount 1500 }}
-    {{ if .TableOfContents }}
-      <nav class="toc" aria-label="Table of contents">
-        <div class="toc-title">Contents</div>
-        {{ .TableOfContents }}
-      </nav>
-    {{ end }}
-  {{ end }}
+      <div class="post-content">
+        {{ .Content }}
+      </div>
 
-  <div class="post-content">
-    {{ .Content }}
-  </div>
-
-  {{ with .Params.tags }}
-    <footer class="post-tags">
-      <ul>
-        {{ range . }}
-          <li><a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>
+      <footer class="post-footer">
+        {{- /* Related posts: listed in front matter as `related: [dir-name, ...]`.
+               Only pages that are actually built (published) are shown, so a link
+               to an unpublished draft simply doesn't appear. */ -}}
+        {{ $related := slice }}
+        {{ range .Params.related }}
+          {{ with site.GetPage (printf "/%s/%s" $.Section .) }}
+            {{ $related = $related | append . }}
+          {{ end }}
         {{ end }}
-      </ul>
-    </footer>
-  {{ end }}
-
-  {{- /* Related posts: listed in front matter as `related: [dir-name, ...]`.
-         Only pages that are actually built (published) are shown, so a link
-         to an unpublished draft simply doesn't appear. */ -}}
-  {{ $related := slice }}
-  {{ range .Params.related }}
-    {{ with site.GetPage (printf "/%s/%s" $.Section .) }}
-      {{ $related = $related | append . }}
-    {{ end }}
-  {{ end }}
-  {{ with $related }}
-    <aside class="post-section related-posts" aria-label="Related posts">
-      <h2 class="section-title">Related posts</h2>
-      <ul class="post-list-full">
-        {{ range . }}
-          <li>
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-            <a href="{{ .Permalink }}">{{ .Title }}</a>
-          </li>
+        {{ with $related }}
+        <section class="related" aria-labelledby="related-heading">
+          <h2 class="post-footer-label" id="related-heading">Keep reading</h2>
+          <ul class="cards">
+            {{ range . }}<li>{{ partial "post-card.html" . }}</li>{{ end }}
+          </ul>
+        </section>
         {{ end }}
-      </ul>
+
+        {{- /* Older / newer post in the same section */ -}}
+        {{ $list := (where site.RegularPages "Section" .Section).ByDate }}
+        {{ $idx := -1 }}
+        {{ range $i, $p := $list }}{{ if eq $p $ }}{{ $idx = $i }}{{ end }}{{ end }}
+        {{ $older := false }}{{ $newer := false }}
+        {{ if gt $idx 0 }}{{ $older = index $list (sub $idx 1) }}{{ end }}
+        {{ if and (ge $idx 0) (lt (add $idx 1) (len $list)) }}{{ $newer = index $list (add $idx 1) }}{{ end }}
+        {{ if or $older $newer }}
+        <nav class="pager" aria-label="More posts">
+          {{ with $older }}<a class="prev" href="{{ .RelPermalink }}"><small>← Older</small>{{ .Title }}</a>{{ end }}
+          {{ with $newer }}<a class="next" href="{{ .RelPermalink }}"><small>Newer →</small>{{ .Title }}</a>{{ end }}
+        </nav>
+        {{ end }}
+      </footer>
+    </article>
+
+    {{ if $hasToc }}
+    <aside class="toc toc-side" aria-label="Table of contents">
+      <p class="toc-title">On this page</p>
+      {{ $toc }}
     </aside>
-  {{ end }}
-</article>
-
-{{- /* JavaScript for copy buttons and anchor links */ -}}
-<script>
-// Add anchor links to headings
-document.addEventListener('DOMContentLoaded', function() {
-  const content = document.querySelector('.post-content');
-  if (!content) return;
-
-  // Add anchor links to h2, h3, h4
-  content.querySelectorAll('h2, h3, h4').forEach(heading => {
-    if (heading.id) {
-      const anchor = document.createElement('a');
-      anchor.className = 'heading-anchor';
-      anchor.href = '#' + heading.id;
-      anchor.innerHTML = '#';
-      anchor.setAttribute('aria-label', 'Link to ' + heading.textContent);
-      heading.appendChild(anchor);
-    }
-  });
-
-  // Add copy buttons to code blocks
-  content.querySelectorAll('pre').forEach(pre => {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'code-block-wrapper';
-    pre.parentNode.insertBefore(wrapper, pre);
-    wrapper.appendChild(pre);
-
-    const button = document.createElement('button');
-    button.className = 'copy-button';
-    button.textContent = 'copy';
-    button.setAttribute('aria-label', 'Copy code to clipboard');
-
-    button.addEventListener('click', async () => {
-      const code = pre.querySelector('code');
-      const text = code ? code.textContent : pre.textContent;
-
-      try {
-        await navigator.clipboard.writeText(text);
-        button.textContent = 'copied!';
-        setTimeout(() => {
-          button.textContent = 'copy';
-        }, 2000);
-      } catch (err) {
-        button.textContent = 'failed';
-        setTimeout(() => {
-          button.textContent = 'copy';
-        }, 2000);
-      }
-    });
-
-    wrapper.appendChild(button);
-  });
-});
-</script>
+    {{ end }}
+  </div>
+</div>
 {{ end }}

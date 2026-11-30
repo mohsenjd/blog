@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="container-wide">
+  <header class="page-header">
+    <h1>Tags</h1>
+    <p>{{ len site.Taxonomies.tags }} topics across {{ len (where site.RegularPages "Section" "tech") }} posts</p>
+  </header>
+  <ul class="chips tag-cloud">
+    {{ range site.Taxonomies.tags.ByCount }}
+      <li><a class="chip" href="{{ .Page.RelPermalink }}">#{{ .Page.Data.Term }} <span class="chip-count">{{ .Count }}</span></a></li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

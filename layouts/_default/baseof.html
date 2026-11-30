@@ -1,18 +1,21 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}">
+<html lang="{{ site.Language.Lang }}">
 <head>
   {{ partial "head.html" . }}
   <script>
-    // Apply theme immediately to avoid flash
-    (function() {
-      const theme = localStorage.getItem('theme');
-      if (theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-      }
+    // Apply the saved theme before first paint, to avoid a flash
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
     })();
   </script>
 </head>
-<body>
+<body class="{{ if .IsHome }}home{{ else if .IsPage }}single{{ else }}list{{ end }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {{ if and .IsPage (eq .Section "tech") }}<div class="progress" aria-hidden="true"></div>{{ end }}
+
   {{ partial "header.html" . }}
 
   <main id="main-content">
@@ -21,22 +24,7 @@
 
   {{ partial "footer.html" . }}
 
-  <script>
-    // Theme toggle functionality
-    (function() {
-      const toggle = document.getElementById('theme-toggle');
-      if (!toggle) return;
-
-      toggle.addEventListener('click', function() {
-        const root = document.documentElement;
-        const currentTheme = root.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-        root.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-      });
-    })();
-  </script>
+  {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
 </body>
 </html>
-

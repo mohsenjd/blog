@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y="0.9em" font-size="90">☕</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#9c4a14"/>
+  <g fill="none" stroke="#faf6f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5.5c-.8 1.1.8 2 0 3.2M16 4.5c-.8 1.1.8 2 0 3.2M20 5.5c-.8 1.1.8 2 0 3.2"/>
+    <path d="M7 12h16v6.5a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/>
+    <path d="M23 14h1a3 3 0 0 1 0 6h-1.2"/>
+    <path d="M13.2 15.8l-1.8 2.2 1.8 2.2M16.8 15.8l1.8 2.2-1.8 2.2" stroke-width="1.6"/>
+  </g>
 </svg>

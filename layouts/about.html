@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="container">
+  <article>
+    <header class="page-header about-header">
+      <div class="avatar" aria-hidden="true">M</div>
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    <div class="post-content">
+      {{ .Content }}
+    </div>
+
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in touch</h2>
+      <ul class="contact">
+        {{ with site.Params.email }}<li><a class="button primary" href="mailto:{{ . }}">{{ partial "icon.html" "mail" }}Email me</a></li>{{ end }}
+        {{ with site.Params.github }}<li><a class="button" href="https://github.com/{{ . }}" rel="me">{{ partial "icon.html" "github" }}GitHub</a></li>{{ end }}
+        <li><a class="button" href="{{ "/index.xml" | relURL }}">{{ partial "icon.html" "rss" }}RSS feed</a></li>
+      </ul>
+    </section>
+  </article>
+</div>
+
+{{- /* Person Schema for SEO: kept to what the page itself shows */ -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mohsen",
+  "url": "{{ .Site.BaseURL }}",
+  "sameAs": [
+    "https://github.com/{{ .Site.Params.github }}"
+  ],
+  "knowsAbout": ["Java", "Spring Boot", "Backend Engineering"]
+}
+</script>
+{{ end }}

@@ -1,6 +1,10 @@
 {{ define "main" }}
-<section class="not-found">
-  <h1>Nothing here</h1>
-  <p>Try the <a href="{{ "/" | relURL }}">home page</a>.</p>
-</section>
+<div class="container">
+  <section class="not-found">
+    <p class="big" aria-hidden="true">404</p>
+    <h1>This page went cold</h1>
+    <p>It may have moved, or it never existed.</p>
+    <p><a class="button primary" href="{{ "/" | relURL }}">Back to all posts</a></p>
+  </section>
+</div>
 {{ end }}

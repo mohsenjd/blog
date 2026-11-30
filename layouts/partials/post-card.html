@@ -1,0 +1,15 @@
+<article class="card">
+  <div class="card-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    <span aria-hidden="true">·</span>
+    <span>{{ .ReadingTime }} min read</span>
+  </div>
+  <h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ with .Description }}<p class="card-desc">{{ . }}</p>{{ end }}
+  {{ with .Params.tags }}
+  <ul class="chips" aria-label="Tags">
+    {{ range first 3 . }}<li><span class="chip">#{{ . }}</span></li>{{ end }}
+  </ul>
+  {{ end }}
+  {{ partial "icon.html" (dict "name" "arrow" "class" "card-arrow") }}
+</article>

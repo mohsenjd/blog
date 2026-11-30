@@ -4,7 +4,8 @@ date: 2026-11-30
 draft: false
 slug: exceptions-that-hide-the-real-cause
 description: "Rethrowing without the cause, logging only getMessage(), return in finally, tasks that fail silently, and a JVM optimisation that deletes stack traces. Eight ways the real error disappears, each reproduced with a tiny Java program, plus how to keep it."
-tags: ["java", "exceptions", "logging", "debugging"]
+topics: ["java"]
+tags: ["exceptions", "logging", "slf4j", "debugging"]
 related: ["java-bugs-code-review", "code-reviews-people-act-on"]
 ---
 

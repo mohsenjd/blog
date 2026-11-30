@@ -4,7 +4,8 @@ date: 2026-11-29
 draft: false
 slug: load-testing-pitfalls
 description: "A tiny bookstore API, a stdlib-only Python load tester, and four lessons: throughput plateaus, load testers that break themselves, averages that describe nobody, and the common test setup that hides a server frozen 20% of the time."
-tags: ["performance", "load-testing", "python", "backend"]
+topics: ["performance"]
+tags: ["load-testing", "latency", "python"]
 related: ["apache-httpclient-defaults", "db-locks-during-http-calls", "virtual-threads-surprises"]
 ---
 

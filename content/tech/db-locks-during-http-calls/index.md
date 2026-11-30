@@ -4,7 +4,8 @@ date: 2026-11-28
 draft: false
 slug: db-locks-during-http-calls
 description: "A remote call inside a locking @Transactional method blocks other requests and drains your connection pool. Why @Async on 'this' doesn't help, the after-commit traps waiting on the other side, and the version that actually works."
-tags: ["spring-boot", "jpa", "transactions", "backend"]
+topics: ["spring-jpa", "databases"]
+tags: ["spring", "transactions", "locking", "hikaricp"]
 related: ["apache-httpclient-defaults", "foreign-keys-might-not-exist", "load-testing-pitfalls", "virtual-threads-surprises"]
 ---
 

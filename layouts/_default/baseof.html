@@ -24,7 +24,26 @@
 
   {{ partial "footer.html" . }}
 
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search posts">
+    <div class="search-box">
+      <div class="search-field">
+        {{ partial "icon.html" "search" }}
+        <input type="search" id="search-input" placeholder="Search posts…" autocomplete="off" spellcheck="false"
+               aria-controls="search-results" aria-describedby="search-status">
+        <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+      </div>
+      <p class="search-status" id="search-status" aria-live="polite"></p>
+      <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>
+      <div class="search-hints" id="search-hints">
+        <p>Try:</p>
+        <ul class="chips">
+          {{ range slice "timezone" "connection pool" "synchronized" "foreign key" "stack trace" "p99" }}<li><button type="button" class="chip" data-search-try="{{ . }}">{{ . }}</button></li>{{ end }}
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
   {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
-  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+  <script data-search-index="{{ "search-index.json" | relURL }}" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
 </body>
 </html>

@@ -4,7 +4,8 @@ date: 2026-11-30
 draft: false
 slug: virtual-threads-surprises
 description: "Virtual threads made 10,000 blocking tasks 39x faster in my tests, then made 81% of database requests fail. Five experiments on JDK 23 and 25: what they speed up, what they don't, the synchronized trap that JDK 24 fixed, ThreadLocal caches, and the connection pool that stops protecting you."
-tags: ["java", "virtual-threads", "concurrency", "performance"]
+topics: ["java", "performance"]
+tags: ["virtual-threads", "concurrency", "hikaricp"]
 related: ["db-locks-during-http-calls", "apache-httpclient-defaults", "load-testing-pitfalls"]
 ---
 

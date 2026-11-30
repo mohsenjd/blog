@@ -1,0 +1,32 @@
+{{- /* Search index: one entry per post, split into sections at each h2,
+       so a result can link straight to the matching section. */ -}}
+{{- $posts := slice -}}
+{{- range (where site.RegularPages "Section" "tech").ByDate.Reverse -}}
+  {{- $sections := slice -}}
+  {{- range $i, $part := split .Content "<h2" -}}
+    {{- if eq $i 0 -}}
+      {{- $text := $part | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+      {{- with $text -}}{{- $sections = $sections | append (dict "id" "" "h" "" "t" .) -}}{{- end -}}
+    {{- else -}}
+      {{- $id := "" -}}
+      {{- with findRESubmatch `^\s+id="([^"]+)"` $part 1 -}}{{- $id = index (index . 0) 1 -}}{{- end -}}
+      {{- $pieces := split $part "</h2>" -}}
+      {{- $heading := index $pieces 0 | replaceRE `^[^>]*>` "" | plainify | htmlUnescape | strings.TrimSpace -}}
+      {{- $body := delimit (after 1 $pieces) " " | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+      {{- $sections = $sections | append (dict "id" $id "h" $heading "t" $body) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $topics := slice -}}
+  {{- range .Params.topics -}}
+    {{- with site.GetPage (printf "/topics/%s" .) -}}{{- $topics = $topics | append .Title -}}{{- end -}}
+  {{- end -}}
+  {{- $posts = $posts | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "date" (.Date.Format "Jan 2, 2006")
+      "desc" .Description
+      "topics" $topics
+      "tags" (.Params.tags | default slice)
+      "sections" $sections) -}}
+{{- end -}}
+{{- $posts | jsonify -}}

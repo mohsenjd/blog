@@ -6,6 +6,13 @@
   <section class="hero">
     <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Small experiments, real output</p>
     <div class="hero-body">{{ .Content }}</div>
+
+    <button type="button" class="hero-search" data-search-open hidden>
+      {{ partial "icon.html" "search" }}
+      <span class="hero-search-text">Search posts, e.g. <em data-rotating>timezone</em></span>
+      <kbd>/</kbd>
+    </button>
+
     {{ if $posts }}
     <ul class="hero-stats">
       <li>{{ partial "icon.html" "file" }}<span><strong>{{ len $posts }}</strong> posts</span></li>
@@ -20,17 +27,15 @@
     <div class="section-head">
       <h2 class="section-title" id="posts-heading">Latest posts</h2>
       <div class="chips filters" role="group" aria-label="Filter posts by topic" data-filters hidden>
-        <button type="button" class="chip" data-tag="" aria-pressed="true">All</button>
-        {{ range site.Taxonomies.tags.ByCount }}
-          {{ if ge .Count 2 }}
-          <button type="button" class="chip" data-tag="{{ .Page.Data.Term | urlize }}" aria-pressed="false">#{{ .Page.Data.Term }} <span class="chip-count">{{ .Count }}</span></button>
-          {{ end }}
+        <button type="button" class="chip" data-topic="" aria-pressed="true">All</button>
+        {{ range site.Taxonomies.topics.ByCount }}
+          <button type="button" class="chip" data-topic="{{ .Page.Data.Term }}" aria-pressed="false">{{ .Page.Title }} <span class="chip-count">{{ .Count }}</span></button>
         {{ end }}
       </div>
     </div>
     <ul class="cards" data-cards>
       {{ range $posts.ByDate.Reverse }}
-      <li data-tags="{{ range .Params.tags }}{{ . | urlize }} {{ end }}">{{ partial "post-card.html" . }}</li>
+      <li data-topics="{{ delimit (.Params.topics | default slice) " " }}">{{ partial "post-card.html" . }}</li>
       {{ end }}
     </ul>
   </section>

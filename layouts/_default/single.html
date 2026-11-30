@@ -7,9 +7,9 @@
   <div class="post-layout{{ if $hasToc }} has-toc{{ end }}">
     <article>
       <header class="post-header">
-        {{ with .Params.tags }}
-        <ul class="chips" aria-label="Tags">
-          {{ range . }}<li><a class="chip" href="{{ printf "/tags/%s/" (urlize .) | relURL }}">#{{ . }}</a></li>{{ end }}
+        {{ with .Params.topics }}
+        <ul class="chips" aria-label="Topics">
+          {{ range . }}{{ with site.GetPage (printf "/topics/%s" .) }}<li><a class="chip chip-topic" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
         </ul>
         {{ end }}
         <h1>{{ .Title }}</h1>
@@ -31,6 +31,14 @@
       </div>
 
       <footer class="post-footer">
+        {{ with .Params.tags }}
+        <div class="post-tags">
+          <h2 class="post-footer-label">Tagged</h2>
+          <ul class="chips">
+            {{ range . }}<li><a class="chip" href="{{ printf "/tags/%s/" (urlize .) | relURL }}">#{{ . }}</a></li>{{ end }}
+          </ul>
+        </div>
+        {{ end }}
         {{- /* Related posts: listed in front matter as `related: [dir-name, ...]`.
                Only pages that are actually built (published) are shown, so a link
                to an unpublished draft simply doesn't appear. */ -}}

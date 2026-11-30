@@ -5,6 +5,8 @@
 {{- $a := printf `class="icon %s" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"` $class | safeHTMLAttr -}}
 {{- if eq $name "logo" -}}
 <svg class="brand-mark {{ $class }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="brand-steam"><path d="M11.5 3.5c-1 1.4 1 2.6 0 4"/><path d="M16 2.5c-1 1.4 1 2.6 0 4"/><path d="M20.5 3.5c-1 1.4 1 2.6 0 4"/></g><path d="M5.5 11h19v7.5a7 7 0 0 1-7 7h-5a7 7 0 0 1-7-7z" fill="currentColor" fill-opacity=".14"/><path d="M24.5 13.5h1.25a3.25 3.25 0 0 1 0 6.5H24"/><path d="M4 29h22"/><path d="M13 15.5l-2 2.5 2 2.5M17 15.5l2 2.5-2 2.5" stroke-width="1.6"/></svg>
+{{- else if eq $name "search" -}}
+<svg viewBox="0 0 24 24" {{ $a }}><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 {{- else if eq $name "moon" -}}
 <svg viewBox="0 0 24 24" {{ $a }}><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
 {{- else if eq $name "sun" -}}

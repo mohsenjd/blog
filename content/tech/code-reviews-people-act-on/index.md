@@ -4,7 +4,8 @@ date: 2026-11-28
 draft: false
 slug: code-reviews-people-act-on
 description: "A code review is only useful if the author knows what to do next. Practical habits for clear, kind, prioritised review comments, with before-and-after examples and a template you can copy."
-tags: ["code-review", "engineering-practices"]
+topics: ["practices"]
+tags: ["code-review", "pull-requests"]
 related: ["java-bugs-code-review"]
 ---
 

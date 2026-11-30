@@ -1,5 +1,9 @@
 <article class="card">
   <div class="card-meta">
+    {{ with .Params.topics }}
+      <span class="card-topics">{{ range $i, $t := . }}{{ if $i }} · {{ end }}{{ with site.GetPage (printf "/topics/%s" $t) }}{{ .Title }}{{ end }}{{ end }}</span>
+      <span aria-hidden="true">·</span>
+    {{ end }}
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
     <span aria-hidden="true">·</span>
     <span>{{ .ReadingTime }} min read</span>

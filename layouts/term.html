@@ -1,8 +1,15 @@
 {{ define "main" }}
 <div class="container-wide">
   <header class="page-header">
-    <h1><span style="color: var(--accent)">#</span>{{ .Data.Term }}</h1>
-    <p>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }} · <a href="{{ "/tags/" | relURL }}">all tags</a></p>
+    {{ if eq .Data.Plural "topics" }}
+      <p class="page-kicker"><a href="{{ "/topics/" | relURL }}">Topics</a></p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
+    {{ else }}
+      <p class="page-kicker"><a href="{{ "/tags/" | relURL }}">Tags</a></p>
+      <h1><span style="color: var(--accent)">#</span>{{ .Data.Term }}</h1>
+    {{ end }}
+    <p>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</p>
   </header>
   <ul class="cards home-grid">
     {{ range .Pages.ByDate.Reverse }}<li>{{ partial "post-card.html" . }}</li>{{ end }}

@@ -1,0 +1,9 @@
+# Old tags that became topics or were merged (Cloudflare Pages redirects)
+/tags/java/                    /topics/java/          301
+/tags/performance/             /topics/performance/   301
+/tags/database/                /topics/databases/     301
+/tags/jpa/                     /topics/spring-jpa/    301
+/tags/engineering-practices/   /topics/practices/     301
+/tags/backend/                 /topics/               301
+/tags/spring-boot/             /tags/spring/          301
+/tags/time/                    /tags/timezones/       301

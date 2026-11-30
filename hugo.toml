@@ -7,8 +7,9 @@ enableRobotsTXT = true
   label = "English"
   locale = "en_US"
 
-# Tag taxonomy only — no categories.
+# Topics: a few broad subjects. Tags: specific keywords.
 [taxonomies]
+  topic = "topics"
   tag = "tags"
 
 [params]
@@ -31,8 +32,14 @@ enableRobotsTXT = true
     endLevel = 4
     ordered = false
 
+[outputFormats.SearchIndex]
+  mediaType = "application/json"
+  baseName = "search-index"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home    = ["HTML", "RSS"]
+  home    = ["HTML", "RSS", "SearchIndex"]
   section = ["HTML", "RSS"]
 
 # /tech/{slug}/ — slug comes from front matter, not filename.

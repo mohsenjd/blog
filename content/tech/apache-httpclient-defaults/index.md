@@ -4,7 +4,8 @@ date: 2026-11-28
 draft: false
 slug: apache-httpclient-defaults
 description: "Two connections per host, timeouts that never fire, settings that are silently ignored, and surprise retries. What Apache HttpClient really does out of the box, measured."
-tags: ["java", "http", "backend", "performance"]
+topics: ["java", "performance"]
+tags: ["apache-httpclient", "connection-pool", "timeouts", "http"]
 related: ["db-locks-during-http-calls", "load-testing-pitfalls"]
 ---
 

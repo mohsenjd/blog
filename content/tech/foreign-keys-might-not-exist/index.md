@@ -4,7 +4,8 @@ date: 2026-11-28
 draft: false
 slug: foreign-keys-might-not-exist
 description: "Your migration files say there's a foreign key. Your database might disagree. How foreign keys quietly go missing in MySQL and PostgreSQL, what Hibernate does with the orphan rows that follow, and how to check for both."
-tags: ["database", "jpa", "hibernate", "mysql", "postgresql"]
+topics: ["databases", "spring-jpa"]
+tags: ["foreign-keys", "hibernate", "postgresql", "mysql"]
 related: ["db-locks-during-http-calls", "date-time-bugs"]
 ---
 

@@ -113,16 +113,233 @@
   if (filters && cards) {
     filters.hidden = false;
     filters.addEventListener('click', function (event) {
-      var button = event.target.closest('button[data-tag]');
+      var button = event.target.closest('button[data-topic]');
       if (!button) return;
-      var tag = button.getAttribute('data-tag');
+      var topic = button.getAttribute('data-topic');
       filters.querySelectorAll('button').forEach(function (b) {
         b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
       });
       cards.querySelectorAll(':scope > li').forEach(function (li) {
-        var tags = (li.getAttribute('data-tags') || '').split(' ');
-        li.hidden = tag !== '' && tags.indexOf(tag) === -1;
+        var topics = (li.getAttribute('data-topics') || '').split(' ');
+        li.hidden = topic !== '' && topics.indexOf(topic) === -1;
       });
     });
+  }
+
+  // ---------- search ----------
+  var dialog = document.getElementById('search-dialog');
+  var input = document.getElementById('search-input');
+  var results = document.getElementById('search-results');
+  var statusEl = document.getElementById('search-status');
+  var hints = document.getElementById('search-hints');
+  var scriptEl = document.querySelector('script[data-search-index]');
+  if (dialog && input && results && scriptEl && typeof dialog.showModal === 'function') {
+    var indexUrl = scriptEl.getAttribute('data-search-index');
+    var indexPromise = null;
+    var posts = null;
+    var selected = -1;
+
+    var norm = function (str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-_]/g, ' ');
+    };
+    var escapeHtml = function (str) {
+      return str.replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+    var escapeRe = function (str) { return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+    var count = function (hay, needle) {
+      var n = 0, at = hay.indexOf(needle);
+      while (at !== -1 && n < 20) { n++; at = hay.indexOf(needle, at + needle.length); }
+      return n;
+    };
+
+    var loadIndex = function () {
+      if (!indexPromise) {
+        indexPromise = fetch(indexUrl)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (data) {
+            posts = data.map(function (p) {
+              return {
+                raw: p,
+                title: norm(p.title),
+                desc: norm(p.desc),
+                labels: norm((p.topics || []).concat(p.tags || []).join(' ')),
+                sections: (p.sections || []).map(function (s) {
+                  return { raw: s, h: norm(s.h), t: norm(s.t) };
+                })
+              };
+            });
+            return posts;
+          });
+      }
+      return indexPromise;
+    };
+
+    var snippet = function (text, terms) {
+      var lower = norm(text);
+      var at = -1;
+      for (var k = 0; k < terms.length && at === -1; k++) at = lower.indexOf(terms[k]);
+      if (at === -1) at = 0;
+      var start = Math.max(0, at - 60);
+      var end = Math.min(text.length, at + 140);
+      if (start > 0) { var sp = text.indexOf(' ', start); if (sp !== -1 && sp < at) start = sp + 1; }
+      if (end < text.length) { var ep = text.lastIndexOf(' ', end); if (ep > at) end = ep; }
+      var out = escapeHtml(text.slice(start, end));
+      var re = new RegExp('(' + terms.map(function (t) { return escapeRe(escapeHtml(t)); }).join('|') + ')', 'gi');
+      out = out.replace(re, '<mark>$1</mark>');
+      return (start > 0 ? '… ' : '') + out + (end < text.length ? ' …' : '');
+    };
+    var highlight = function (text, terms) {
+      var re = new RegExp('(' + terms.map(function (t) { return escapeRe(escapeHtml(t)); }).join('|') + ')', 'gi');
+      return escapeHtml(text).replace(re, '<mark>$1</mark>');
+    };
+
+    var search = function (query) {
+      var q = norm(query).trim();
+      var terms = q.split(/\s+/).filter(function (t) { return t.length >= 2; });
+      if (!terms.length) return null;
+      var found = [];
+      posts.forEach(function (p) {
+        var score = 0;
+        var all = terms.every(function (term) {
+          var inTitle = p.title.indexOf(term) !== -1;
+          var inLabels = p.labels.indexOf(term) !== -1;
+          var inDesc = p.desc.indexOf(term) !== -1;
+          var inSections = p.sections.some(function (s) { return s.h.indexOf(term) !== -1 || s.t.indexOf(term) !== -1; });
+          if (inTitle) score += 12;
+          if (inLabels) score += 8;
+          if (inDesc) score += 4;
+          return inTitle || inLabels || inDesc || inSections;
+        });
+        if (!all) return;
+        // pick the best matching section
+        var best = null, bestScore = -1;
+        p.sections.forEach(function (s) {
+          var sc = 0, hits = 0;
+          terms.forEach(function (term) {
+            var h = s.h.indexOf(term) !== -1, c = count(s.t, term);
+            if (h || c) hits++;
+            sc += (h ? 6 : 0) + Math.min(c, 5);
+          });
+          if (q.indexOf(' ') !== -1 && (s.t.indexOf(q) !== -1 || s.h.indexOf(q) !== -1)) sc += 8;
+          sc += hits * 4;
+          if (sc > bestScore) { bestScore = sc; best = s; }
+        });
+        if (q.indexOf(' ') !== -1 && p.title.indexOf(q) !== -1) score += 10;
+        score += Math.max(bestScore, 0);
+        found.push({ post: p, section: best, score: score });
+      });
+      found.sort(function (a, b) { return b.score - a.score; });
+      return { terms: terms, items: found.slice(0, 10) };
+    };
+
+    var select = function (i) {
+      var links = results.querySelectorAll('a');
+      if (!links.length) { selected = -1; return; }
+      selected = (i + links.length) % links.length;
+      links.forEach(function (a, k) { a.setAttribute('aria-selected', k === selected ? 'true' : 'false'); });
+      links[selected].scrollIntoView({ block: 'nearest' });
+    };
+
+    var render = function () {
+      var query = input.value;
+      if (!posts) return;
+      var res = search(query);
+      results.innerHTML = '';
+      selected = -1;
+      if (!res) { statusEl.textContent = ''; hints.hidden = false; return; }
+      hints.hidden = true;
+      if (!res.items.length) {
+        statusEl.textContent = 'No posts match “' + query.trim() + '”. Try a different word.';
+        hints.hidden = false;
+        return;
+      }
+      statusEl.textContent = res.items.length + (res.items.length === 1 ? ' post matches' : ' posts match');
+      res.items.forEach(function (item) {
+        var p = item.post.raw, s = item.section && item.section.raw;
+        var href = p.url + (s && s.id ? '#' + s.id : '');
+        var li = document.createElement('li');
+        var html = '<a href="' + escapeHtml(href) + '" role="option" aria-selected="false">' +
+          '<span class="sr-meta">' + escapeHtml((p.topics || []).join(' · ')) + '</span>' +
+          '<span class="sr-title">' + highlight(p.title, res.terms) + '</span>';
+        if (s && s.h) html += '<span class="sr-section">' + highlight(s.h, res.terms) + '</span>';
+        var text = s && s.t ? s.t : p.desc;
+        if (text) html += '<span class="sr-snippet">' + snippet(text, res.terms) + '</span>';
+        html += '</a>';
+        li.innerHTML = html;
+        results.appendChild(li);
+      });
+      select(0);
+    };
+
+    var openSearch = function (prefill) {
+      if (!dialog.open) dialog.showModal();
+      if (typeof prefill === 'string') input.value = prefill;
+      input.focus();
+      input.select();
+      if (!posts) statusEl.textContent = 'Loading…';
+      loadIndex().then(function () {
+        if (statusEl.textContent === 'Loading…') statusEl.textContent = '';
+        render();
+      }, function () {
+        statusEl.textContent = 'Search is unavailable right now.';
+      });
+    };
+
+    document.querySelectorAll('[data-search-open]').forEach(function (el) {
+      el.hidden = false;
+      el.addEventListener('click', function () { openSearch(); });
+    });
+    dialog.querySelectorAll('[data-search-close]').forEach(function (el) {
+      el.addEventListener('click', function () { dialog.close(); });
+    });
+    dialog.querySelectorAll('[data-search-try]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        input.value = el.getAttribute('data-search-try');
+        input.focus();
+        render();
+      });
+    });
+    // click on the dimmed backdrop closes the dialog
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    results.addEventListener('click', function (e) { if (e.target.closest('a')) dialog.close(); });
+
+    var debounce;
+    input.addEventListener('input', function () {
+      clearTimeout(debounce);
+      debounce = setTimeout(render, 80);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); select(selected + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); select(selected - 1); }
+      else if (e.key === 'Enter') {
+        var links = results.querySelectorAll('a');
+        if (links[selected]) { e.preventDefault(); dialog.close(); window.location.href = links[selected].href; }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target.tagName || '').toLowerCase();
+      var typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+      if ((e.key === '/' && !typing && !dialog.open) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+
+    // shareable searches: /?q=timezone opens search with that query
+    try {
+      var q = new URLSearchParams(window.location.search).get('q');
+      if (q) openSearch(q);
+    } catch (e) {}
+
+    // rotating examples in the home page search box
+    var rotating = document.querySelector('[data-rotating]');
+    if (rotating && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var words = ['timezone', 'HikariCP', 'synchronized', 'foreign key', 'p99', 'stack trace'];
+      var w = 0;
+      setInterval(function () { w = (w + 1) % words.length; rotating.textContent = words[w]; }, 2400);
+    }
   }
 })();

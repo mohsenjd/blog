@@ -6,7 +6,7 @@ slug: date-time-bugs
 description: "A date formatter that jumps a year ahead in late December, times that don't exist, times that happen twice, a nightly job that skips a day, and timestamps that shift five hours when the server moves. Eight time bugs, each reproduced in Java, Spring and PostgreSQL."
 topics: ["java", "databases"]
 tags: ["timezones", "daylight-saving", "spring", "postgresql"]
-related: ["foreign-keys-might-not-exist", "exceptions-that-hide-the-real-cause"]
+related: ["foreign-keys-might-not-exist", "exceptions-that-hide-the-real-cause", "jackson-json-surprises"]
 ---
 
 > **TL;DR:** Use `yyyy`, not `YYYY`. A day isn't always 24 hours. Some local times don't exist, and some happen twice. Cron jobs between 1 and 3 AM can skip a day or run twice. `LocalDate.now()` depends on the server's timezone. And a `timestamp` column (without timezone) silently shifts when the server's timezone changes. Store moments as `Instant` / `timestamptz`, pass timezones explicitly, and test the weird dates.

@@ -6,7 +6,7 @@ slug: optimistic-locking-lost-updates
 description: "Two people edit the same book, both get a success message, and one change silently disappears. Why that happens in JPA, why @DynamicUpdate only half-fixes it, what @Version catches, the two common cases it doesn't (edits across HTTP requests, bulk updates), and how to tell the user. Reproduced with Hibernate 6.6 and PostgreSQL 18."
 topics: ["spring-jpa", "databases"]
 tags: ["jpa", "hibernate", "optimistic-locking", "concurrency", "rest"]
-related: ["second-instance-surprises", "db-locks-during-http-calls", "hibernate-n-plus-one"]
+related: ["second-instance-surprises", "db-locks-during-http-calls", "hibernate-n-plus-one", "transactional-surprises"]
 ---
 
 > **TL;DR:** When two people edit the same row, the last save wins and the first change is silently lost. No error, no log line. `@DynamicUpdate` only helps when they change different fields. `@Version` makes the second save fail instead, **but only within one transaction**: the usual "load, copy the form's fields, save" REST endpoint still loses updates unless you compare the version the client saw. Bulk `UPDATE` queries skip the version entirely. And when a conflict happens, return a **409** (or use `ETag` and `If-Match`), and don't blindly retry.

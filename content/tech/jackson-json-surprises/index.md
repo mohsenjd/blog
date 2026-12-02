@@ -1,6 +1,6 @@
 ---
 title: "6 Jackson Defaults That Quietly Change Your JSON"
-date: 2026-11-30
+date: 2026-11-30T00:05:00Z
 draft: false
 slug: jackson-json-surprises
 description: "IDs that change in the browser, a boolean the server silently ignores, typos that vanish, prices printed as 1E+1, time zones that disappear, and one new enum value that breaks a whole request. Six Jackson surprises in Spring Boot, each reproduced, with the one-line fix."

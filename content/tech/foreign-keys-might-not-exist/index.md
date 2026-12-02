@@ -1,6 +1,6 @@
 ---
 title: "Your Foreign Keys Might Not Exist"
-date: 2026-11-28
+date: 2026-11-28T00:05:00Z
 draft: false
 slug: foreign-keys-might-not-exist
 description: "Your migration files say there's a foreign key. Your database might disagree. How foreign keys quietly go missing in MySQL and PostgreSQL, what Hibernate does with the orphan rows that follow, and how to check for both."

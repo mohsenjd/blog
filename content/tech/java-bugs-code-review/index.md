@@ -1,6 +1,6 @@
 ---
 title: "5 Sneaky Java Bugs That Compile Fine and Still Break"
-date: 2026-11-28
+date: 2026-11-28T00:01:00Z
 draft: false
 slug: java-bugs-code-review
 description: "Five small Java mistakes that compile fine, look right, and still break at runtime. What each one looks like, why it happens, and how to stop it coming back."

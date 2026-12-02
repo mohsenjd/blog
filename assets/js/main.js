@@ -99,6 +99,20 @@
     update();
   }
 
+  // ---------- back to top: only once the reader is well into a post ----------
+  var toTop = document.querySelector('[data-to-top]');
+  if (toTop) {
+    var ticking = false;
+    var update = function () {
+      toTop.hidden = window.scrollY < window.innerHeight * 1.5;
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
   // ---------- home page: filter posts by topic ----------
   var filters = document.querySelector('[data-filters]');
   var cards = document.querySelector('[data-cards]');

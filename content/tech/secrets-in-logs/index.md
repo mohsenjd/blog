@@ -1,6 +1,6 @@
 ---
 title: "Your Logs Are Leaking Secrets: 5 Ways Passwords and Tokens Get In"
-date: 2026-11-30
+date: 2026-12-02T00:02:00Z
 draft: false
 slug: secrets-in-logs
 description: "A record's toString, a DEBUG switch, a request logging filter, a token in a URL and a database error message: five ordinary ways passwords, tokens and customer data end up in your logs, each reproduced with Spring Boot and PostgreSQL. Plus why regex masking only half-works."

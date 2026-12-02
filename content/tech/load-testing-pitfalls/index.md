@@ -1,6 +1,6 @@
 ---
 title: "Load Testing: 4 Ways Your Results Can Fool You"
-date: 2026-11-29
+date: 2026-11-29T00:01:00Z
 draft: false
 slug: load-testing-pitfalls
 description: "A tiny bookstore API, a stdlib-only Python load tester, and four lessons: throughput plateaus, load testers that break themselves, averages that describe nobody, and the common test setup that hides a server frozen 20% of the time."

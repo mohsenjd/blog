@@ -1,6 +1,6 @@
 ---
 title: "How to Write Code Reviews People Actually Act On"
-date: 2026-11-28
+date: 2026-11-28T00:02:00Z
 draft: false
 slug: code-reviews-people-act-on
 description: "A code review is only useful if the author knows what to do next. Practical habits for clear, kind, prioritised review comments, with before-and-after examples and a template you can copy."

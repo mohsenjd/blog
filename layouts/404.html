@@ -3,7 +3,12 @@
   <header class="page-header">
     <p class="label">404</p>
     <h1>This page went cold</h1>
-    <p class="meta">It may have moved, or it never existed. <a href="{{ "/" | relURL }}">Back to all posts</a>.</p>
+    <p class="meta">It may have moved, or it never existed. Try one of these:</p>
   </header>
+  <ul class="inline-links">
+    <li><a href="{{ "/" | relURL }}">All posts</a></li>
+    <li><a href="{{ "/topics/" | relURL }}">Browse topics</a></li>
+    <li><button type="button" class="link-button" data-search-open hidden>Search</button></li>
+  </ul>
 </div>
 {{ end }}

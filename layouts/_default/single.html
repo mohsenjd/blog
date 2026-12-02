@@ -7,11 +7,12 @@
   <div class="post-layout{{ if $hasToc }} has-toc{{ end }}">
     <article>
       <header class="post-header">
-        {{ with .Params.topics }}
-        <p class="label post-topics">
+        <nav class="label post-topics" aria-label="Breadcrumb">
+          <a href="{{ "/" | relURL }}">Posts</a>
+          {{- with .Params.topics }}<span class="crumb-sep" aria-hidden="true">/</span>
           {{- range $i, $t := . }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}{{ with site.GetPage (printf "/topics/%s" $t) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end -}}
-        </p>
-        {{ end }}
+          {{ end -}}
+        </nav>
         <h1>{{ .Title }}</h1>
         <p class="meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
@@ -70,6 +71,8 @@
         {{ end }}
       </footer>
     </article>
+
+    <a href="#main-content" class="to-top" data-to-top hidden aria-label="Back to top">↑</a>
 
     {{ if $hasToc }}
     <aside class="toc toc-side" aria-label="Table of contents">

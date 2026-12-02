@@ -1,6 +1,6 @@
 ---
 title: "8 Date and Time Bugs Java Won't Warn You About"
-date: 2026-11-30
+date: 2026-11-30T00:03:00Z
 draft: false
 slug: date-time-bugs
 description: "A date formatter that jumps a year ahead in late December, times that don't exist, times that happen twice, a nightly job that skips a day, and timestamps that shift five hours when the server moves. Eight time bugs, each reproduced in Java, Spring and PostgreSQL."

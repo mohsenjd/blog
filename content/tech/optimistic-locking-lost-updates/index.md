@@ -1,6 +1,6 @@
 ---
 title: "Optimistic Locking: The Lost Update Nobody Noticed"
-date: 2026-11-30
+date: 2026-12-02T00:01:00Z
 draft: false
 slug: optimistic-locking-lost-updates
 description: "Two people edit the same book, both get a success message, and one change silently disappears. Why that happens in JPA, why @DynamicUpdate only half-fixes it, what @Version catches, the two common cases it doesn't (edits across HTTP requests, bulk updates), and how to tell the user. Reproduced with Hibernate 6.6 and PostgreSQL 18."

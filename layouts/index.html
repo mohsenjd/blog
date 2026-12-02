@@ -7,9 +7,9 @@
   <section aria-labelledby="posts-heading">
     <h2 class="label" id="posts-heading">Posts</h2>
     <div class="filters" role="group" aria-label="Filter posts by topic" data-filters hidden>
-      <button type="button" data-topic="" aria-pressed="true">All</button>
+      <button type="button" data-topic="" aria-pressed="true">All <span class="count">{{ len $posts }}</span></button>
       {{ range site.Taxonomies.topics.ByCount }}
-        <button type="button" data-topic="{{ .Page.Data.Term }}" aria-pressed="false">{{ .Page.Title }}</button>
+        <button type="button" data-topic="{{ .Page.Data.Term }}" aria-pressed="false">{{ .Page.Title }} <span class="count">{{ .Count }}</span></button>
       {{ end }}
     </div>
     <ul class="post-list" data-cards>

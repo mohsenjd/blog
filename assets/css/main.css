@@ -265,7 +265,8 @@ main { flex: 1; }
   :root:not([data-theme="light"]) .icon-moon { display: none; }
 }
 
-@media (max-width: 380px) {
+/* on phones the cup logo alone links home, leaving room for the nav links */
+@media (max-width: 480px) {
   .brand-name { display: none; }
 }
 
@@ -663,7 +664,7 @@ pre.chroma, .highlight pre { background: var(--code-bg); }
   gap: 0.5rem 1rem;
 }
 .site-footer p { margin: 0; }
-.footer-links { display: flex; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; padding: 0; margin: 0; }
 .footer-links li { margin: 0; }
 .footer-links a { display: inline-block; padding: 0.5rem 0; color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--accent); }
@@ -785,3 +786,50 @@ kbd {
   h1, h2, h3 { break-after: avoid; }
   pre, blockquote, table { break-inside: avoid; }
 }
+
+/* =========================================================
+   Navigation helpers
+   ========================================================= */
+
+/* "Posts / Java · Performance" above a post title */
+.crumb-sep { margin: 0 0.45rem; color: var(--border); }
+
+/* post counts on the home page topic filter */
+.filters .count { margin-left: 0.15rem; font-size: 0.75em; color: var(--muted); font-weight: 400; }
+
+/* back to top: appears after scrolling down a long post */
+.to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 12%);
+}
+.to-top[hidden] { display: none; }
+.to-top:hover { color: var(--accent); border-color: var(--accent); }
+@media print { .to-top { display: none !important; } }
+
+/* a button that looks like a link (404 page search) */
+.link-button {
+  padding: 0.5rem 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.link-button[hidden] { display: none; }

@@ -1,6 +1,6 @@
 ---
 title: "Hibernate N+1: A Page of 20 Books, 21 Queries, and Fixes That Backfire"
-date: 2026-11-30
+date: 2026-11-30T00:04:00Z
 draft: false
 slug: hibernate-n-plus-one
 description: "Why showing 20 books ran 21 queries, why EAGER makes it worse, three fixes that work, one popular fix that loaded 100,000 rows to show 20, and how Spring's open-in-view default hides the whole thing. Every query counted on Hibernate 6.6 and PostgreSQL 18."

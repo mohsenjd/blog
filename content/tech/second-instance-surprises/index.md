@@ -1,6 +1,6 @@
 ---
 title: "5 Things That Break When You Run a Second Instance"
-date: 2026-11-30
+date: 2026-12-01T00:01:00Z
 draft: false
 slug: second-instance-surprises
 description: "Scaling out sounds like a config change: run three copies behind a load balancer. Then the newsletter goes out three times, 10 books sell 30 copies, prices disagree between requests, carts empty themselves, and the database stops accepting connections. Five surprises, each reproduced with Spring Boot and PostgreSQL, with the fix."

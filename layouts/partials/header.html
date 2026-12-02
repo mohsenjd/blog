@@ -5,6 +5,7 @@
       <span class="brand-name">{{ site.Title }}</span>
     </a>
     <div class="nav-links">
+      <a href="{{ "/" | relURL }}"{{ if or .IsHome (eq .Section "tech") }} aria-current="page"{{ end }}>Posts</a>
       <a href="{{ "/topics/" | relURL }}"{{ if in (slice "taxonomy" "term") .Kind }} aria-current="page"{{ end }}>Topics</a>
       <a href="{{ "/about/" | relURL }}"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a>
     </div>

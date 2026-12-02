@@ -1,8 +1,10 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
-date: {{ .Date }}
+date: {{ now.UTC.Format "2006-01-02" }}
+draft: true
 slug: "{{ .Name }}"
 description: ""
+topics: []
 tags: []
-draft: true
+related: []
 ---

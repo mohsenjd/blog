@@ -2,6 +2,10 @@
   <div class="container-wide">
     <p>© {{ now.Year }} {{ site.Title }}</p>
     <ul class="footer-links">
+      <li><a href="{{ "/" | relURL }}">Posts</a></li>
+      <li><a href="{{ "/topics/" | relURL }}">Topics</a></li>
+      <li><a href="{{ "/tags/" | relURL }}">Tags</a></li>
+      <li><a href="{{ "/about/" | relURL }}">About</a></li>
       <li><a href="{{ "/index.xml" | relURL }}">RSS</a></li>
       {{ with site.Params.github }}<li><a href="https://github.com/{{ . }}" rel="me">GitHub</a></li>{{ end }}
     </ul>

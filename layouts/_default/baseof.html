@@ -14,8 +14,6 @@
 </head>
 <body class="{{ if .IsHome }}home{{ else if .IsPage }}single{{ else }}list{{ end }}">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  {{ if and .IsPage (eq .Section "tech") }}<div class="progress" aria-hidden="true"></div>{{ end }}
-
   {{ partial "header.html" . }}
 
   <main id="main-content">
@@ -30,7 +28,7 @@
         {{ partial "icon.html" "search" }}
         <input type="search" id="search-input" placeholder="Search posts…" autocomplete="off" spellcheck="false"
                aria-controls="search-results" aria-describedby="search-status">
-        <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+        <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd><span class="search-close-text">Close</span></button>
       </div>
       <p class="search-status" id="search-status" aria-live="polite"></p>
       <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>

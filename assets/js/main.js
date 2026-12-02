@@ -18,14 +18,6 @@
     });
   }
 
-  // ---------- header border once scrolled ----------
-  var header = document.getElementById('site-header');
-  if (header) {
-    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   var content = document.querySelector('.post-content');
 
   // ---------- heading anchors ----------
@@ -333,13 +325,5 @@
       var q = new URLSearchParams(window.location.search).get('q');
       if (q) openSearch(q);
     } catch (e) {}
-
-    // rotating examples in the home page search box
-    var rotating = document.querySelector('[data-rotating]');
-    if (rotating && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var words = ['timezone', 'HikariCP', 'synchronized', 'foreign key', 'p99', 'stack trace'];
-      var w = 0;
-      setInterval(function () { w = (w + 1) % words.length; rotating.textContent = words[w]; }, 2400);
-    }
   }
 })();

@@ -1,10 +1,9 @@
 <footer class="site-footer">
   <div class="container-wide">
-    <p style="margin:0">© {{ now.Year }} {{ site.Title }}</p>
+    <p>© {{ now.Year }} {{ site.Title }}</p>
     <ul class="footer-links">
-      <li><a href="{{ "/index.xml" | relURL }}" aria-label="RSS feed" title="RSS feed">{{ partial "icon.html" "rss" }}</a></li>
-      {{ with site.Params.github }}<li><a href="https://github.com/{{ . }}" aria-label="GitHub" title="GitHub" rel="me">{{ partial "icon.html" "github" }}</a></li>{{ end }}
-      {{ with site.Params.email }}<li><a href="mailto:{{ . }}" aria-label="Email" title="Email">{{ partial "icon.html" "mail" }}</a></li>{{ end }}
+      <li><a href="{{ "/index.xml" | relURL }}">RSS</a></li>
+      {{ with site.Params.github }}<li><a href="https://github.com/{{ . }}" rel="me">GitHub</a></li>{{ end }}
     </ul>
   </div>
 </footer>

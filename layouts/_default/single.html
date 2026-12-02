@@ -8,15 +8,15 @@
     <article>
       <header class="post-header">
         {{ with .Params.topics }}
-        <ul class="chips" aria-label="Topics">
-          {{ range . }}{{ with site.GetPage (printf "/topics/%s" .) }}<li><a class="chip chip-topic" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
-        </ul>
+        <p class="label post-topics">
+          {{- range $i, $t := . }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}{{ with site.GetPage (printf "/topics/%s" $t) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end -}}
+        </p>
         {{ end }}
         <h1>{{ .Title }}</h1>
-        <div class="post-meta">
-          <span>{{ partial "icon.html" "calendar" }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>
-          <span>{{ partial "icon.html" "clock" }}{{ .ReadingTime }} min read</span>
-        </div>
+        <p class="meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          <span aria-hidden="true">·</span> {{ .ReadingTime }} min read
+        </p>
       </header>
 
       {{ if $hasToc }}
@@ -32,13 +32,11 @@
 
       <footer class="post-footer">
         {{ with .Params.tags }}
-        <div class="post-tags">
-          <h2 class="post-footer-label">Tagged</h2>
-          <ul class="chips">
-            {{ range . }}<li><a class="chip" href="{{ printf "/tags/%s/" (urlize .) | relURL }}">#{{ . }}</a></li>{{ end }}
-          </ul>
-        </div>
+        <ul class="tag-list" aria-label="Tags">
+          {{ range . }}<li><a href="{{ printf "/tags/%s/" (urlize .) | relURL }}">#{{ . }}</a></li>{{ end }}
+        </ul>
         {{ end }}
+
         {{- /* Related posts: listed in front matter as `related: [dir-name, ...]`.
                Only pages that are actually built (published) are shown, so a link
                to an unpublished draft simply doesn't appear. */ -}}
@@ -50,9 +48,9 @@
         {{ end }}
         {{ with $related }}
         <section class="related" aria-labelledby="related-heading">
-          <h2 class="post-footer-label" id="related-heading">Keep reading</h2>
-          <ul class="cards">
-            {{ range . }}<li>{{ partial "post-card.html" . }}</li>{{ end }}
+          <h2 class="label" id="related-heading">Keep reading</h2>
+          <ul class="post-list compact">
+            {{ range . }}<li>{{ partial "post-item.html" (dict "page" . "desc" false) }}</li>{{ end }}
           </ul>
         </section>
         {{ end }}
@@ -75,7 +73,7 @@
 
     {{ if $hasToc }}
     <aside class="toc toc-side" aria-label="Table of contents">
-      <p class="toc-title">On this page</p>
+      <p class="label">On this page</p>
       {{ $toc }}
     </aside>
     {{ end }}

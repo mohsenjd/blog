@@ -1,8 +1,7 @@
 {{ define "main" }}
 <div class="container">
   <article>
-    <header class="page-header about-header">
-      <div class="avatar" aria-hidden="true">M</div>
+    <header class="page-header">
       <h1>{{ .Title }}</h1>
     </header>
 
@@ -10,12 +9,12 @@
       {{ .Content }}
     </div>
 
-    <section aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Get in touch</h2>
-      <ul class="contact">
-        {{ with site.Params.email }}<li><a class="button primary" href="mailto:{{ . }}">{{ partial "icon.html" "mail" }}Email me</a></li>{{ end }}
-        {{ with site.Params.github }}<li><a class="button" href="https://github.com/{{ . }}" rel="me">{{ partial "icon.html" "github" }}GitHub</a></li>{{ end }}
-        <li><a class="button" href="{{ "/index.xml" | relURL }}">{{ partial "icon.html" "rss" }}RSS feed</a></li>
+    <section aria-labelledby="contact-heading" class="contact">
+      <h2 class="label" id="contact-heading">Get in touch</h2>
+      <ul class="inline-links">
+        {{ with site.Params.email }}<li><a href="mailto:{{ . }}">Email</a></li>{{ end }}
+        {{ with site.Params.github }}<li><a href="https://github.com/{{ . }}" rel="me">GitHub</a></li>{{ end }}
+        <li><a href="{{ "/index.xml" | relURL }}">RSS feed</a></li>
       </ul>
     </section>
   </article>

@@ -1,0 +1,14 @@
+{{- /* One post in a list. Pass a page, or (dict "page" . "desc" false) to hide the description. */ -}}
+{{- $p := . }}{{ $desc := true }}
+{{- if reflect.IsMap . }}{{ $p = .page }}{{ $desc = .desc }}{{ end -}}
+<article class="post-item">
+  <h3 class="post-item-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+  {{ if $desc }}{{ with $p.Description }}<p class="post-item-desc">{{ . }}</p>{{ end }}{{ end }}
+  <p class="meta">
+    <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>
+    <span aria-hidden="true">·</span> {{ $p.ReadingTime }} min read
+    {{- with $p.Params.topics }}
+    <span aria-hidden="true">·</span> {{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ with site.GetPage (printf "/topics/%s" $t) }}{{ .Title }}{{ end }}{{ end }}
+    {{- end }}
+  </p>
+</article>

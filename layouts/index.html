@@ -1,46 +1,25 @@
 {{ define "main" }}
 {{- $posts := where site.RegularPages "Section" "tech" }}
-{{- $minutes := 0 }}{{ range $posts }}{{ $minutes = add $minutes .ReadingTime }}{{ end }}
-
-<div class="container-wide">
-  <section class="hero">
-    <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Small experiments, real output</p>
-    <div class="hero-body">{{ .Content }}</div>
-
-    <button type="button" class="hero-search" data-search-open hidden>
-      {{ partial "icon.html" "search" }}
-      <span class="hero-search-text">Search posts, e.g. <em data-rotating>timezone</em></span>
-      <kbd>/</kbd>
-    </button>
-
-    {{ if $posts }}
-    <ul class="hero-stats">
-      <li>{{ partial "icon.html" "file" }}<span><strong>{{ len $posts }}</strong> posts</span></li>
-      <li>{{ partial "icon.html" "clock" }}<span><strong>{{ $minutes }}</strong> minutes of reading</span></li>
-      <li>{{ partial "icon.html" "flask" }}<span>Every number from a real run</span></li>
-    </ul>
-    {{ end }}
-  </section>
+<div class="container">
+  <section class="intro">{{ .Content }}</section>
 
   {{ if $posts }}
   <section aria-labelledby="posts-heading">
-    <div class="section-head">
-      <h2 class="section-title" id="posts-heading">Latest posts</h2>
-      <div class="chips filters" role="group" aria-label="Filter posts by topic" data-filters hidden>
-        <button type="button" class="chip" data-topic="" aria-pressed="true">All</button>
-        {{ range site.Taxonomies.topics.ByCount }}
-          <button type="button" class="chip" data-topic="{{ .Page.Data.Term }}" aria-pressed="false">{{ .Page.Title }} <span class="chip-count">{{ .Count }}</span></button>
-        {{ end }}
-      </div>
+    <h2 class="label" id="posts-heading">Posts</h2>
+    <div class="filters" role="group" aria-label="Filter posts by topic" data-filters hidden>
+      <button type="button" data-topic="" aria-pressed="true">All</button>
+      {{ range site.Taxonomies.topics.ByCount }}
+        <button type="button" data-topic="{{ .Page.Data.Term }}" aria-pressed="false">{{ .Page.Title }}</button>
+      {{ end }}
     </div>
-    <ul class="cards" data-cards>
+    <ul class="post-list" data-cards>
       {{ range $posts.ByDate.Reverse }}
-      <li data-topics="{{ delimit (.Params.topics | default slice) " " }}">{{ partial "post-card.html" . }}</li>
+      <li data-topics="{{ delimit (.Params.topics | default slice) " " }}">{{ partial "post-item.html" . }}</li>
       {{ end }}
     </ul>
   </section>
   {{ else }}
-  <p class="empty-state">No posts yet. The coffee is brewing.</p>
+  <p class="meta">No posts yet.</p>
   {{ end }}
 </div>
 {{ end }}

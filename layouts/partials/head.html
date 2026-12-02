@@ -37,8 +37,23 @@
 {{ end }}{{ end }}
 {{ end }}
 
+{{- /* Social preview image: generated at build time from a plain background and
+       Hugo's built-in Go font, so no external service or extra font file is needed. */ -}}
+{{- $cardTitle := cond .IsPage .Title "Notes on Java backend engineering" }}
+{{- with resources.Get "images/og-base.png" }}
+  {{- $card := . | images.Filter
+      (images.Text "COFFEE CODED" (dict "color" "#e8a868" "size" 28 "x" 80 "y" 70))
+      (images.Text $cardTitle (dict "color" "#ede5da" "size" 66 "linespacing" 12 "x" 80 "y" 140))
+      (images.Text "blog.coffeecoded.dev" (dict "color" "#a89887" "size" 28 "x" 80 "y" 530)) }}
+<meta property="og:image" content="{{ $card.Permalink }}">
+<meta property="og:image:width" content="{{ $card.Width }}">
+<meta property="og:image:height" content="{{ $card.Height }}">
+<meta property="og:image:alt" content="{{ $cardTitle }}">
+<meta name="twitter:image" content="{{ $card.Permalink }}">
+{{- end }}
+
 {{- /* Twitter Cards */ -}}
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
 <meta name="twitter:description" content="{{ $description }}">
 

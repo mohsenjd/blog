@@ -49,7 +49,7 @@ And the table that records each send:
  22:35:40 | app-3
 ```
 
-**Every customer gets the newsletter three times.** `@Scheduled` has no idea other instances exist. Each JVM has its own scheduler, and each one fires on time. For a newsletter, that's embarrassing. For a job that charges subscriptions, sends reminders or cleans up data, it's a real bug.
+**Every customer gets the newsletter three times.** `@Scheduled` has no idea other instances exist. Each JVM has its own scheduler, and each one fires on time. For a newsletter, that's embarrassing. For a job that sends reminders, cleans up data or calls another system, it's a real bug.
 
 **The fix:** before doing the work, *claim* the run in the database. A table with a unique key on (job, day) works well, because the database guarantees only one insert can succeed:
 
@@ -100,7 +100,7 @@ The "buy a book" method reads the stock, does a little work, and writes the new 
 synchronized String buy(@PathVariable long id) {
     int stock = jdbc.queryForObject("select stock from books where id = ?", Integer.class, id);
     if (stock <= 0) return "sold out";
-    Thread.sleep(20); // payment check, logging, anything that takes a moment
+    Thread.sleep(20); // a stock check, logging, anything that takes a moment
     jdbc.update("update books set stock = ? where id = ?", stock - 1, id);
     jdbc.update("insert into orders(book_id, instance) values (?, ?)", id, instance);
     return "ok";

@@ -6,7 +6,7 @@ slug: jackson-json-surprises
 description: "IDs that change in the browser, a boolean the server silently ignores, typos that vanish, prices printed as 1E+1, time zones that disappear, and one new enum value that breaks a whole request. Six Jackson surprises in Spring Boot, each reproduced, with the one-line fix."
 topics: ["java"]
 tags: ["jackson", "json", "spring", "javascript"]
-related: ["date-time-bugs", "java-bugs-code-review", "exceptions-that-hide-the-real-cause"]
+related: ["date-time-bugs", "java-bugs-code-review", "exceptions-that-hide-the-real-cause", "secrets-in-logs"]
 ---
 
 > **TL;DR:** Big `long` IDs get rounded by JavaScript: send them as strings. A boolean field called `isActive` becomes `"active"`, and Spring Boot silently ignores `"isActive"` coming in. Spring Boot also silently drops misspelled fields. `BigDecimal` can come out as `1E+1`. Incoming time zones get converted to UTC. And one enum value you don't know yet fails the whole request. Also: Spring Boot's `ObjectMapper` is **not** `new ObjectMapper()`, so tests that use the latter test something else.

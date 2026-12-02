@@ -3,7 +3,7 @@
 ## What's Already Done ✅
 
 1. **Person Schema** - Added to `/about/` page for name recognition
-2. **Enhanced About Page** - Keywords: Mohsen Mohammadi, Java, Spring Boot, backend engineering
+2. **Enhanced About Page** - Keywords: Java, Spring Boot, backend engineering
 3. **Meta Tags** - All pages have proper descriptions and Open Graph
 4. **Structured Data** - JSON-LD on all posts
 5. **Sitemap** - Auto-generated at `/sitemap.xml`
@@ -46,7 +46,7 @@ Add blog URL to:
 ### 3. Social Media Consistency
 
 Use these exact names everywhere:
-- **Personal**: Mohsen Mohammadi
+- **Personal**: Mohsen
 - **Brand**: Coffee Coded
 
 ### 4. Optional: Bing Webmaster Tools
@@ -57,7 +57,7 @@ Same as Google but for Bing:
 
 ## Expected Results
 
-**Branded Searches** ("Coffee Coded", "Mohsen Mohammadi"):
+**Branded Searches** ("Coffee Coded"):
 - Week 1-2: Indexed by Google
 - Week 2-4: Appears in results
 - Month 2: First page for brand name
@@ -77,5 +77,4 @@ Check Search Console monthly for:
 ## Files Created
 
 - `/layouts/page/about.html` - About page with Person schema
-- `/static/google-verification-template.html` - Verification file template (not used if using meta tag method)
 - `/layouts/partials/head.html` - Updated with verification meta tag support

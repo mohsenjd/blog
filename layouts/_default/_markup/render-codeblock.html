@@ -1,0 +1,20 @@
+{{- /* Every fenced block gets a small header naming what it is.
+       A block without a language is program output, so it's labelled
+       "Output" and styled differently from code. `text` blocks
+       (diagrams, flags) get no label. */ -}}
+{{- $lang := .Type | lower }}
+{{- $names := dict
+    "java" "Java" "sql" "SQL" "properties" "Properties" "yaml" "YAML"
+    "json" "JSON" "python" "Python" "markdown" "Markdown" "shell" "Shell"
+    "bash" "Shell" "xml" "XML" "kotlin" "Kotlin" "javascript" "JavaScript" }}
+{{- $isOutput := eq $lang "" }}
+{{- $label := "" }}
+{{- if $isOutput }}{{ $label = "Output" }}
+{{- else if ne $lang "text" }}{{ $label = index $names $lang | default (title $lang) }}
+{{- end }}
+<figure class="code-block{{ if $isOutput }} is-output{{ end }}"{{ with $lang }} data-lang="{{ . }}"{{ end }}>
+  <figcaption class="code-head">
+    {{- if $label }}<span class="code-lang">{{ $label }}</span>{{ end -}}
+  </figcaption>
+  {{- transform.Highlight .Inner (cond $isOutput "text" $lang) .Options }}
+</figure>

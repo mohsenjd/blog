@@ -344,20 +344,67 @@ th, td {
 th { font-weight: 650; color: var(--muted); white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
 
-/* checklists (- [ ] items) */
+/* checklists (- [ ] items): main.js makes them tickable and remembers them */
+:root { --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2314110e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } }
+:root[data-theme="dark"] { --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2314110e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .post-content ul:has(> li > input[type="checkbox"]) { list-style: none; padding-left: 0; }
-.post-content li:has(> input[type="checkbox"]) { position: relative; padding-left: 1.75rem; }
+.post-content li:has(> input[type="checkbox"]) { position: relative; padding-left: 1.9rem; }
 .post-content input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   position: absolute;
   left: 0;
-  top: 0.42em;
-  width: 1rem;
-  height: 1rem;
+  top: 0.36em;
+  width: 1.15rem;
+  height: 1.15rem;
   margin: 0;
   border: 2px solid var(--accent);
-  border-radius: 4px;
+  border-radius: 5px;
+  background: transparent center / 100% no-repeat;
+}
+.post-content .checklist input[type="checkbox"] { cursor: pointer; transition: background-color 0.15s, transform 0.15s; }
+.post-content .checklist input[type="checkbox"]:checked { background-color: var(--accent); background-image: var(--check); }
+.post-content .checklist input[type="checkbox"]:active { transform: scale(0.9); }
+.post-content .checklist label { cursor: pointer; transition: color 0.15s; }
+.post-content .checklist li.is-done label {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent-soft);
+  text-decoration-thickness: 1.5px;
+}
+
+.checklist-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.checklist-bar {
+  flex: 1;
+  max-width: 9rem;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.checklist-bar > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+.checklist-status.is-complete { color: var(--accent); font-weight: 600; }
+.checklist-status.is-complete > span:first-child::before { content: "\2713\00a0"; }
+.checklist-reset { font-size: 0.78rem; }
+@media (prefers-reduced-motion: reduce) {
+  .checklist-bar > span, .post-content .checklist input[type="checkbox"] { transition: none; }
 }
 
 /* ---------- code ---------- */
@@ -424,14 +471,72 @@ pre code {
 .copy-button:focus-visible { opacity: 1; }
 @media (hover: none) { .copy-button { opacity: 0.85; } }
 
+/* code blocks from the render hook: a header bar with the language and Copy */
+.code-block {
+  margin: 1.5rem 0;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.code-block .highlight, .code-block pre { margin: 0; border-radius: 0; }
+.code-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 0.35rem 0 1.15rem;
+  border-bottom: 1px solid var(--code-border);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #a89887;
+}
+.code-lang { display: inline-flex; align-items: center; gap: 0.5em; }
+.code-lang::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8a868;
+}
+.code-block .copy-button {
+  position: static;
+  margin-left: auto;
+  opacity: 1;
+  min-height: 28px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #a89887;
+  background: transparent;
+  border-color: transparent;
+}
+.code-block .copy-button:hover { color: #e6dccf; background: rgb(255 255 255 / 8%); }
+
+/* program output: paper instead of espresso, so it never reads as code */
+.code-block.is-output { background: var(--surface-2); border-color: var(--border); }
+.code-block.is-output pre,
+.code-block.is-output .highlight pre { background: transparent; color: var(--text); }
+.code-block.is-output .chroma { color: var(--text); }
+.code-block.is-output .code-head { color: var(--muted); border-bottom-color: var(--border); }
+.code-block.is-output .code-lang::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.code-block.is-output .copy-button { color: var(--muted); }
+.code-block.is-output .copy-button:hover { color: var(--text); background: var(--border); }
+
 /* code runs edge to edge on phones, so lines get the full width */
 @media (max-width: 600px) {
   .post-content > pre,
   .post-content > .highlight,
-  .post-content > .code-block-wrapper { margin-inline: -1.25rem; }
+  .post-content > .code-block-wrapper,
+  .post-content > .code-block { margin-inline: -1.25rem; }
+  .post-content > .code-block { border-radius: 0; border-inline: 0; }
+  .post-content > .code-block .code-head { padding-left: 1.25rem; }
   .post-content > pre,
   .post-content > .highlight pre,
-  .post-content > .code-block-wrapper pre { border-radius: 0; padding-inline: 1.25rem; }
+  .post-content > .code-block-wrapper pre,
+  .post-content > .code-block pre { border-radius: 0; padding-inline: 1.25rem; }
 }
 
 /* chroma: one espresso palette for both themes */
@@ -776,7 +881,7 @@ kbd {
 
 /* ---------- print ---------- */
 @media print {
-  .site-header, .site-footer, .toc-side, .toc-mobile, .copy-button,
+  .site-header, .site-footer, .toc-side, .toc-mobile, .copy-button, .checklist-status,
   .heading-anchor, .pager, .related, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
   pre { background: #f6f6f6; color: #000; border: 1px solid #ccc; }

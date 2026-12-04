@@ -21,7 +21,7 @@ To see where the memory actually goes, I ran Java 25 (the `eclipse-temurin:25-jr
 
 The container has 1 GB, so give Java 1 GB. It sounds logical. The program allocates objects quickly, keeping about 300 MB of them alive at any time, like a busy service:
 
-```
+```shell
 docker run --memory=1g eclipse-temurin:25-jre java -Xmx1g ...
 ```
 
@@ -115,7 +115,7 @@ The heap was at **68%**. Direct memory was at about half its own limit. Both wer
 
 **The fix:** cap direct memory explicitly, so the JVM enforces it:
 
-```
+```text
 -XX:MaxDirectMemorySize=64m
 ```
 
@@ -145,7 +145,7 @@ About **4 KB per class**, nearly all of it outside the heap, which was at 19 MB 
 
 **The fix:** give metaspace a limit:
 
-```
+```text
 -XX:MaxMetaspaceSize=64m
 ```
 
@@ -190,7 +190,7 @@ A good part of that gap is **glibc's `malloc`**. Native code in the JVM (and in 
 
 glibc lets you limit the number of arenas with an environment variable:
 
-```
+```shell
 docker run -e MALLOC_ARENA_MAX=2 ...
 ```
 

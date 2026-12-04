@@ -321,7 +321,7 @@ No message, no line number, nothing. The worst part is the timing: the early, de
 
 The optimisation can be switched off with a JVM flag:
 
-```
+```shell
 java -XX:-OmitStackTraceInFastThrow ...
 ```
 

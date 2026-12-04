@@ -35,12 +35,18 @@
   // ---------- copy buttons on code blocks ----------
   if (content) {
     content.querySelectorAll('pre').forEach(function (pre) {
-      var block = pre.closest('.highlight') || pre;
-      if (block.parentElement && block.parentElement.classList.contains('code-block-wrapper')) return;
-      var wrapper = document.createElement('div');
-      wrapper.className = 'code-block-wrapper';
-      block.parentNode.insertBefore(wrapper, block);
-      wrapper.appendChild(block);
+      // blocks from the render hook have a header bar: the button lives there, always visible
+      var figure = pre.closest('.code-block');
+      var head = figure && figure.querySelector('.code-head');
+      var wrapper = head;
+      if (!head) {
+        var block = pre.closest('.highlight') || pre;
+        if (block.parentElement && block.parentElement.classList.contains('code-block-wrapper')) return;
+        wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper';
+        block.parentNode.insertBefore(wrapper, block);
+        wrapper.appendChild(block);
+      }
 
       var button = document.createElement('button');
       button.type = 'button';
@@ -63,6 +69,75 @@
         }
       });
       wrapper.appendChild(button);
+    });
+  }
+
+  // ---------- checklists: tick items off, remembered in this browser ----------
+  if (content) {
+    content.querySelectorAll('ul').forEach(function (list, listIndex) {
+      var items = Array.prototype.filter.call(list.children, function (li) {
+        return li.querySelector(':scope > input[type="checkbox"]');
+      });
+      if (!items.length) return;
+
+      var key = 'checklist:' + location.pathname + ':' + listIndex;
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { saved = []; }
+
+      var status = document.createElement('p');
+      status.className = 'checklist-status';
+      status.setAttribute('aria-live', 'polite');
+      var count = document.createElement('span');
+      var bar = document.createElement('span');
+      bar.className = 'checklist-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      var fill = document.createElement('span');
+      bar.appendChild(fill);
+      var reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'link-button checklist-reset';
+      reset.textContent = 'Reset';
+      status.appendChild(count);
+      status.appendChild(bar);
+      status.appendChild(reset);
+      list.parentNode.insertBefore(status, list);
+      list.classList.add('checklist');
+
+      var boxes = items.map(function (li, i) {
+        var box = li.querySelector(':scope > input[type="checkbox"]');
+        box.disabled = false;
+        box.removeAttribute('disabled');
+        // wrap the text in a label so tapping the words ticks the box too
+        var label = document.createElement('label');
+        label.htmlFor = box.id = key.replace(/[^a-z0-9]+/gi, '-') + '-' + i;
+        while (box.nextSibling) label.appendChild(box.nextSibling);
+        li.appendChild(label);
+        box.checked = saved.indexOf(i) !== -1;
+        return box;
+      });
+
+      function update(save) {
+        var done = [];
+        boxes.forEach(function (b, i) {
+          if (b.checked) done.push(i);
+          b.closest('li').classList.toggle('is-done', b.checked);
+        });
+        count.textContent = done.length === boxes.length
+          ? 'All ' + boxes.length + ' done'
+          : done.length + ' of ' + boxes.length + ' done';
+        fill.style.width = (done.length / boxes.length * 100) + '%';
+        status.classList.toggle('is-complete', done.length === boxes.length);
+        reset.hidden = done.length === 0;
+        if (save) {
+          try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
+        }
+      }
+      boxes.forEach(function (b) { b.addEventListener('change', function () { update(true); }); });
+      reset.addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        update(true);
+      });
+      update(false);
     });
   }
 

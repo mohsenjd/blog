@@ -130,7 +130,7 @@ Check the thread names: the "async" call ran on the **same thread**, synchronous
 
 Spring makes `@Async`, `@Transactional` and friends work by wrapping your bean in a **proxy**, a stand-in object that adds the extra behaviour and then calls your real method.
 
-```
+```text
 other bean ──► [ proxy: adds @Async / @Transactional ] ──► your real object
 ```
 

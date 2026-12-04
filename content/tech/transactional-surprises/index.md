@@ -6,7 +6,7 @@ slug: transactional-surprises
 description: "A @Transactional method with no transaction, a failed order that still commits, an exception you caught that rolls everything back anyway, a readOnly change that silently disappears, and REQUIRES_NEW taking the whole app down at exactly 10 concurrent requests. Five Spring traps, each reproduced with PostgreSQL."
 topics: ["spring-jpa", "databases"]
 tags: ["spring", "transactions", "hibernate", "hikaricp", "postgresql"]
-related: ["optimistic-locking-lost-updates", "hibernate-n-plus-one", "db-locks-during-http-calls", "migrations-that-lock-production"]
+related: ["optimistic-locking-lost-updates", "hibernate-n-plus-one", "db-locks-during-http-calls", "migrations-that-lock-production", "bigger-connection-pool-slower"]
 ---
 
 > **TL;DR:** `@Transactional` only works when the call goes **through Spring's proxy**: calling a method in the same class, or a `private` method, gets no transaction at all. Checked exceptions **commit** by default. Catching an exception thrown by another `@Transactional` method can still roll back everything, with `UnexpectedRollbackException`. `readOnly = true` silently drops entity changes. And `REQUIRES_NEW` needs a **second connection**, so with Spring Boot's default pool of 10, ten concurrent requests wait for each other until they all time out.

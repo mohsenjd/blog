@@ -6,7 +6,7 @@ slug: second-instance-surprises
 description: "Scaling out sounds like a config change: run three copies behind a load balancer. Then the newsletter goes out three times, 10 books sell 30 copies, prices disagree between requests, carts empty themselves, and the database stops accepting connections. Five surprises, each reproduced with Spring Boot and PostgreSQL, with the fix."
 topics: ["performance", "databases"]
 tags: ["scalability", "spring", "postgresql", "caching", "concurrency"]
-related: ["db-locks-during-http-calls", "load-testing-pitfalls", "virtual-threads-surprises", "optimistic-locking-lost-updates", "health-checks-that-take-you-down", "oomkilled-but-the-heap-was-fine"]
+related: ["db-locks-during-http-calls", "load-testing-pitfalls", "virtual-threads-surprises", "optimistic-locking-lost-updates", "health-checks-that-take-you-down", "oomkilled-but-the-heap-was-fine", "bigger-connection-pool-slower"]
 ---
 
 > **TL;DR:** When an app goes from one instance to several, everything that lived *inside* the JVM stops being shared. Scheduled jobs run once per instance. `synchronized` only protects one instance, so stock gets oversold. Local caches go stale on the other instances. Sessions live on only one instance, so carts disappear. And every instance brings its own connection pool, so the database can run out of connections without a single warning in your logs. The fix is almost always the same idea: **move the shared state to a shared place**, usually the database.

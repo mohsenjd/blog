@@ -6,7 +6,7 @@ slug: virtual-threads-surprises
 description: "Virtual threads made 10,000 blocking tasks 39x faster in my tests, then made 81% of database requests fail. Five experiments on JDK 23 and 25: what they speed up, what they don't, the synchronized trap that JDK 24 fixed, ThreadLocal caches, and the connection pool that stops protecting you."
 topics: ["java", "performance"]
 tags: ["virtual-threads", "concurrency", "hikaricp"]
-related: ["db-locks-during-http-calls", "apache-httpclient-defaults", "load-testing-pitfalls", "second-instance-surprises"]
+related: ["db-locks-during-http-calls", "apache-httpclient-defaults", "load-testing-pitfalls", "second-instance-surprises", "oomkilled-but-the-heap-was-fine"]
 ---
 
 > **TL;DR:** Virtual threads make *waiting* cheap, so code that blocks on I/O can run with huge concurrency. They don't make CPU work faster. On JDK 21 to 23, blocking inside `synchronized` can stall them completely (fixed in JDK 24). `ThreadLocal` caches stop caching. And the biggest one: your old thread pool was secretly limiting how hard you hit the database. Remove it, and you need to put a limit back on purpose.

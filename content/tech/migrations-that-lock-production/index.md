@@ -6,7 +6,7 @@ slug: migrations-that-lock-production
 description: "An ADD COLUMN that takes a millisecond and still freezes the table for 13 seconds, defaults and type changes that rewrite every row, indexes and constraints that block writes, and a rename that breaks the version still running. Five PostgreSQL migration traps, measured under live traffic."
 topics: ["databases", "performance"]
 tags: ["postgresql", "migrations", "locking", "zero-downtime"]
-related: ["db-locks-during-http-calls", "foreign-keys-might-not-exist", "transactional-surprises"]
+related: ["db-locks-during-http-calls", "foreign-keys-might-not-exist", "transactional-surprises", "postgres-ignores-your-index"]
 ---
 
 > **TL;DR:** Almost every `ALTER TABLE` takes a lock that blocks other queries. Even an instant one has to **wait** for running queries first, and while it waits, every new query on that table waits behind it. Always set a **`lock_timeout`**. Avoid changes that **rewrite the table** (volatile defaults, most type changes). Build indexes **`CONCURRENTLY`**. Add constraints as **`NOT VALID`**, then `VALIDATE` them. And never rename or drop a column that the running version of the app still uses.

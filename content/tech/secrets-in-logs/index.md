@@ -6,7 +6,7 @@ slug: secrets-in-logs
 description: "A record's toString, a DEBUG switch, a request logging filter, a token in a URL and a database error message: five ordinary ways passwords, tokens and customer data end up in your logs, each reproduced with Spring Boot and PostgreSQL. Plus why regex masking only half-works."
 topics: ["java", "practices"]
 tags: ["logging", "security", "spring", "postgresql"]
-related: ["exceptions-that-hide-the-real-cause", "jackson-json-surprises", "apache-httpclient-defaults", "regex-catastrophic-backtracking"]
+related: ["exceptions-that-hide-the-real-cause", "jackson-json-surprises", "apache-httpclient-defaults", "regex-catastrophic-backtracking", "request-id-lost-in-logs"]
 ---
 
 > **TL;DR:** Nobody writes `log.info(password)`. Secrets get into logs indirectly: a record's `toString()` prints every field, Spring's DEBUG logging prints request bodies with that same `toString()`, a request logging filter prints raw bodies and `Authorization` headers, tokens in URLs are logged by almost everything, and PostgreSQL's error messages quote the data that caused them. Fix it **at the source**: control `toString()`, don't log bodies or auth headers, keep tokens out of URLs, and turn off server error details in the JDBC driver. Masking with a regex in the log pattern helps, but it leaks too.

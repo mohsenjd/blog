@@ -6,7 +6,7 @@ slug: regex-catastrophic-backtracking
 description: "Modern Java quietly fixed the textbook regex disasters, but a validation pattern with a simple {1,20} limit brings them back: 33 characters took 68 seconds. In a Spring Boot app, 220 small requests made it unreachable for almost two minutes. Measured on Java 25, with the fixes."
 topics: ["java", "practices"]
 tags: ["regex", "security", "spring", "validation", "performance"]
-related: ["secrets-in-logs", "exceptions-that-hide-the-real-cause", "java-bugs-code-review"]
+related: ["secrets-in-logs", "exceptions-that-hide-the-real-cause", "java-bugs-code-review", "reading-thread-dumps"]
 ---
 
 > **TL;DR:** Some regular expressions can try an exponential number of ways to match before they fail. Java 9 and later protect you from the classic examples like `(a+)+`, but not when the repetition has a **limit** like `{1,20}`. A title validation with that pattern took **68 seconds** on a 33-character input. In a Spring Boot app, **220 small requests made it unreachable for almost two minutes**, and `@Size` didn't help, because the pattern still runs. Fix the pattern with a **possessive quantifier** (`\w++`), check the length **before** the pattern, and never let users supply their own regex.

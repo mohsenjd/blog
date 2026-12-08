@@ -6,7 +6,7 @@ slug: metrics-tags-crash-the-app
 description: "A customer id as a tag on a Micrometer timer: at 50,000 customers, the Prometheus endpoint was 284 MB, and in a 512 MB heap every scrape failed with OutOfMemoryError. A URL built with string concatenation made the HTTP client metrics count 100 of 10,000 calls. Measured in Spring Boot 3.5, with the fixes."
 topics: ["java", "performance"]
 tags: ["micrometer", "prometheus", "observability", "spring", "metrics"]
-related: ["request-id-lost-in-logs", "oomkilled-but-the-heap-was-fine", "health-checks-that-take-you-down"]
+related: ["request-id-lost-in-logs", "oomkilled-but-the-heap-was-fine", "health-checks-that-take-you-down", "averages-hide-the-outage"]
 ---
 
 > **TL;DR:** Every distinct combination of tag values on a Micrometer metric is a **separate time series**, kept in memory forever and sent on every scrape. Tag a metric with something unbounded, like a customer id, a raw URL or an exception message, and the series grow with your data. I measured it in Spring Boot 3.5: a timer with a percentile histogram tagged by customer reached a **284 MB** Prometheus endpoint at 50,000 customers. In a 512 MB heap, **every scrape failed with `OutOfMemoryError`**, so all the app's metrics were gone, not just that one. And a URL built with **string concatenation** made Spring's HTTP client metrics count **100 of 10,000 calls**. Tag with things that have a **small, fixed set of values**, and put ids in logs or traces instead.

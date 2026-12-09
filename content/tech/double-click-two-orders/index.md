@@ -6,7 +6,7 @@ slug: double-click-two-orders
 description: "I sent 100 double clicks to a Spring Boot order API. The plain version created 200 orders. Checking for an existing order first still let 37 to 44 duplicates through, and 82 with two instances. An idempotency key backed by a unique constraint created exactly 100, every time. Here's the experiment and the fix."
 topics: ["databases", "practices"]
 tags: ["idempotency", "postgresql", "spring", "concurrency", "rest"]
-related: ["second-instance-surprises", "optimistic-locking-lost-updates", "apache-httpclient-defaults"]
+related: ["second-instance-surprises", "optimistic-locking-lost-updates", "apache-httpclient-defaults", "retries-make-outages-worse"]
 ---
 
 > **TL;DR:** A double click, or a client that retries after a timeout, sends the same "place order" request twice. I measured three versions of an order API. The plain one turned **100 double clicks into 200 orders**. The obvious fix, **checking for an existing order first**, still created **37 to 44 duplicates** per 100, and **82** when the two clicks reached different instances. Retries after a timeout got through it **every time**. What worked was an **idempotency key**: the client sends the same key with every attempt, and a **unique constraint** in the database lets only one order exist per key. That gave **exactly 100 orders** in every run.

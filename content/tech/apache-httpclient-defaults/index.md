@@ -6,7 +6,7 @@ slug: apache-httpclient-defaults
 description: "Two connections per host, timeouts that never fire, settings that are silently ignored, and surprise retries. What Apache HttpClient really does out of the box, measured."
 topics: ["java", "performance"]
 tags: ["apache-httpclient", "connection-pool", "timeouts", "http"]
-related: ["db-locks-during-http-calls", "load-testing-pitfalls", "secrets-in-logs", "health-checks-that-take-you-down", "double-click-two-orders", "retries-make-outages-worse"]
+related: ["db-locks-during-http-calls", "load-testing-pitfalls", "secrets-in-logs", "health-checks-that-take-you-down", "double-click-two-orders", "retries-make-outages-worse", "running-out-of-ports"]
 ---
 
 > **TL;DR:** Out of the box, Apache HttpClient 4.x allows only **2 connections per host**, has **no timeouts**, and quietly ignores some settings depending on how you build it. 5.x is better but still surprising, and it **retries on its own**. Set the pool size and all three timeouts yourself, every time. There's a checklist at the end.

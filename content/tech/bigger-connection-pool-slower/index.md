@@ -6,7 +6,7 @@ slug: bigger-connection-pool-slower
 description: "I gave the same Spring Boot app connection pools of 5, 10, 20, 50, 100 and 200, against a PostgreSQL with 2 CPUs. Pool 10 won every round. Pool 200 handled 29% fewer requests, its slowest requests got about 5 times slower, and the database used twice the memory. Here's where the time went."
 topics: ["databases", "performance"]
 tags: ["hikaricp", "postgresql", "connection-pool", "spring"]
-related: ["second-instance-surprises", "transactional-surprises", "db-locks-during-http-calls", "postgres-ignores-your-index", "reading-thread-dumps", "averages-hide-the-outage"]
+related: ["second-instance-surprises", "transactional-surprises", "db-locks-during-http-calls", "postgres-ignores-your-index", "reading-thread-dumps", "averages-hide-the-outage", "cache-stampede"]
 ---
 
 > **TL;DR:** When requests wait for a database connection, a bigger pool looks like the obvious fix. I measured it: against a PostgreSQL with **2 CPUs**, a pool of **10** handled the most requests in every round. A pool of **200** handled **29% fewer**, its p99 latency was **about 5× worse**, and PostgreSQL used **more than twice the memory**. The waiting didn't disappear; it moved from the pool, where it's cheap and orderly, into the database, where it costs CPU, memory and locks. Size the pool for the **database's** cores, not for your traffic.

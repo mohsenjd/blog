@@ -200,11 +200,59 @@
       filters.querySelectorAll('button').forEach(function (b) {
         b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
       });
-      cards.querySelectorAll(':scope > li').forEach(function (li) {
+      cards.querySelectorAll('li[data-topics]').forEach(function (li) {
         var topics = (li.getAttribute('data-topics') || '').split(' ');
         li.hidden = topic !== '' && topics.indexOf(topic) === -1;
       });
+      // hide months with nothing left in them, and keep their counts right
+      cards.querySelectorAll('[data-month-group]').forEach(function (group) {
+        var shown = group.querySelectorAll('li[data-topics]:not([hidden])').length;
+        group.hidden = shown === 0;
+        var count = group.querySelector('.month-label .count');
+        if (count) count.textContent = shown;
+      });
     });
+  }
+
+  // ---------- "New" badge on posts from the last 7 days ----------
+  // Worked out in the browser, so it stays right between site rebuilds.
+  var DAY = 86400000;
+  document.querySelectorAll('[data-new]').forEach(function (badge) {
+    var t = Date.parse(badge.getAttribute('data-new') + 'T00:00:00Z');
+    var age = Date.now() - t;
+    badge.hidden = !(age >= 0 && age < 7 * DAY);
+  });
+
+  // ---------- reading progress: a thin bar, and time left next to the contents ----------
+  var progress = document.querySelector('[data-progress]');
+  var article = document.querySelector('.post-content');
+  if (progress && article) {
+    var bar = progress.firstElementChild;
+    var timeLeft = document.querySelector('[data-time-left]');
+    var minutes = timeLeft ? parseInt(timeLeft.getAttribute('data-minutes'), 10) || 0 : 0;
+    progress.hidden = false;
+    var lastText = '';
+    var paint = function () {
+      var rect = article.getBoundingClientRect();
+      var total = rect.height - window.innerHeight * 0.6;
+      var done = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 1;
+      bar.style.transform = 'scaleX(' + done.toFixed(4) + ')';
+      if (timeLeft && minutes > 1) {
+        var left = Math.ceil(minutes * (1 - done));
+        var text = done <= 0.02 ? '' : left <= 0 ? 'Almost done' : '~' + left + ' min left';
+        if (text !== lastText) {
+          lastText = text;
+          timeLeft.textContent = text;
+          timeLeft.hidden = text === '';
+        }
+      }
+      paintQueued = false;
+    };
+    var paintQueued = false;
+    var queue = function () { if (!paintQueued) { paintQueued = true; requestAnimationFrame(paint); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    paint();
   }
 
   // ---------- search ----------

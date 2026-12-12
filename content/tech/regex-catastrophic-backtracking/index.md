@@ -7,6 +7,12 @@ description: "Modern Java quietly fixed the textbook regex disasters, but a vali
 topics: ["java", "practices"]
 tags: ["regex", "security", "spring", "validation", "performance"]
 related: ["secrets-in-logs", "exceptions-that-hide-the-real-cause", "java-bugs-code-review", "reading-thread-dumps", "tiny-requests-big-damage"]
+tested_with: ["Java 25", "Spring Boot 3.5"]
+results:
+  - value: "68 s"
+    label: "for one 33-character title"
+  - value: "220"
+    label: "small requests to make the app unreachable"
 ---
 
 > **TL;DR:** Some regular expressions can try an exponential number of ways to match before they fail. Java 9 and later protect you from the classic examples like `(a+)+`, but not when the repetition has a **limit** like `{1,20}`. A title validation with that pattern took **68 seconds** on a 33-character input. In a Spring Boot app, **220 small requests made it unreachable for almost two minutes**, and `@Size` didn't help, because the pattern still runs. Fix the pattern with a **possessive quantifier** (`\w++`), check the length **before** the pattern, and never let users supply their own regex.

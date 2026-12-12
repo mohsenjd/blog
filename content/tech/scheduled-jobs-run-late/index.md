@@ -7,6 +7,14 @@ description: "A 25-second report job made a 1-second heartbeat run 24 seconds la
 topics: ["java", "practices"]
 tags: ["spring", "scheduling", "concurrency", "virtual-threads", "shutdown"]
 related: ["second-instance-surprises", "virtual-threads-surprises", "logs-you-never-got"]
+tested_with: ["JDK 25", "Spring Boot 3.5"]
+results:
+  - value: "24 s"
+    label: "late, for a 1-second heartbeat"
+  - value: "19"
+    label: "catch-up runs back to back"
+  - value: "1"
+    label: "thread in the default scheduler"
 ---
 
 > **TL;DR:** Spring Boot's default scheduler for `@Scheduled` has **one thread**. With a 25-second report job on it, a **1-second heartbeat ran 24 seconds late**, then fired **19 times back to back** to catch up; a 5-second cache refresh ran 20 seconds late; a **cron job skipped** its slot entirely. `spring.task.scheduling.pool.size=5` fixed all of it. With **virtual threads** enabled, Spring uses a different scheduler, and a fixed-rate job that took longer than its period **ran 3 copies of itself at once**. A failing job keeps running under `@Scheduled`, but the same job on a plain **`ScheduledExecutorService` stopped after its first exception, forever, without a single log line**. And at shutdown, Spring waits for a running job for up to **30 seconds**, then interrupts it, and may even **start a queued job** just to interrupt it.

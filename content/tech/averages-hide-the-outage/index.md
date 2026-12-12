@@ -7,6 +7,14 @@ description: "Average 35 ms, p99 30 ms, and every single checkout took 3 seconds
 topics: ["performance", "practices"]
 tags: ["observability", "metrics", "latency", "percentiles", "micrometer"]
 related: ["metrics-tags-crash-the-app", "load-testing-pitfalls", "bigger-connection-pool-slower", "retries-make-outages-worse", "cache-stampede", "error-rate-says-zero"]
+tested_with: ["Spring Boot 3.5", "Micrometer + Prometheus"]
+results:
+  - value: "35 ms"
+    label: "average latency on the graph"
+  - value: "3 s"
+    label: "what every checkout actually took"
+  - value: "30 s"
+    label: "incident that vanished at 5-minute resolution"
 ---
 
 > **TL;DR:** A latency graph can be green while users wait. I measured five ways it happens in a Spring Boot app. **The average** and even **one p99 for the whole app** said 35 ms and 30 ms while **every checkout took 3 seconds**. **Averaging p99 across instances** said 289 ms while a quarter of all requests took over a second. **The server's own timing** said 30 ms while clients waited 330 ms in a queue it never saw. And a **30-second incident** where every request took 2 seconds disappeared completely from a 5-minute graph. Graph percentiles **per endpoint**, compute them from **merged histograms**, measure **where the client is**, and look at **request rate** next to latency.

@@ -3,6 +3,8 @@
 {{- $hasToc := and (gt .WordCount 800) (strings.Contains $tocRaw "<li>") }}
 {{- $toc := replaceRE `<nav id="TableOfContents">` `<nav>` $tocRaw | safeHTML }}
 
+{{- $inPath := partial "path-of.html" . }}
+<div class="read-progress" data-progress hidden aria-hidden="true"><span></span></div>
 <div class="container-wide">
   <div class="post-layout{{ if $hasToc }} has-toc{{ end }}">
     <article>
@@ -17,8 +19,13 @@
         <p class="meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
           <span aria-hidden="true">·</span> {{ .ReadingTime }} min read
+          {{- with $inPath }}
+          <span aria-hidden="true">·</span> <a class="path-badge" href="#path-nav-title">Part {{ add .index 1 }} of {{ len .pages }}: {{ .path.title }}</a>
+          {{- end }}
         </p>
       </header>
+
+      {{ partial "lab-card.html" . }}
 
       {{ if $hasToc }}
       <details class="toc toc-mobile">
@@ -32,6 +39,8 @@
       </div>
 
       <footer class="post-footer">
+        {{ partial "path-nav.html" . }}
+
         {{ with .Params.tags }}
         <ul class="tag-list" aria-label="Tags">
           {{ range . }}<li><a href="{{ printf "/tags/%s/" (urlize .) | relURL }}">#{{ . }}</a></li>{{ end }}
@@ -78,6 +87,7 @@
     <aside class="toc toc-side" aria-label="Table of contents">
       <p class="label">On this page</p>
       {{ $toc }}
+      <p class="toc-left" data-time-left data-minutes="{{ .ReadingTime }}" hidden></p>
     </aside>
     {{ end }}
   </div>

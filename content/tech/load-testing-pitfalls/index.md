@@ -7,6 +7,10 @@ description: "A tiny bookstore API, a stdlib-only Python load tester, and four l
 topics: ["performance"]
 tags: ["load-testing", "latency", "python"]
 related: ["apache-httpclient-defaults", "db-locks-during-http-calls", "virtual-threads-surprises", "second-instance-surprises", "health-checks-that-take-you-down", "averages-hide-the-outage", "jdk25-aot-cache-startup"]
+tested_with: ["Python standard library"]
+results:
+  - value: "20%"
+    label: "of the time frozen, hidden by a common test setup"
 ---
 
 > **TL;DR:** Throughput hits a ceiling, and after that more load only adds waiting. Opening a new connection per request can break your *load tester* before it breaks your server. Averages lie. And the most common kind of load test, "N clients sending requests back to back", can completely hide a server that freezes 20% of the time. Use a fixed request rate, and measure from when each request *should* have started.

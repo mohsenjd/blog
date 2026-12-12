@@ -1,0 +1,44 @@
+{{- /*
+  A horizontal bar chart: plain HTML and CSS, no JavaScript, no external requests.
+
+  {{< bars title="Requests per second by pool size" unit=" req/s" note="Average of three rounds." >}}
+  5   | 5183
+  *10 | 6959 | 6,959 req/s (best)
+  20  | 6020
+  {{< /bars >}}
+
+  One row per line: label | value [| text shown instead of the value].
+  A leading * highlights that row. Bars are scaled to the largest value.
+*/ -}}
+{{- $rows := slice }}
+{{- $max := 0.0 }}
+{{- range split (trim .Inner "\n ") "\n" }}
+  {{- $line := trim . " \t" }}
+  {{- if $line }}
+    {{- $parts := split $line "|" }}
+    {{- $label := trim (index $parts 0) " " }}
+    {{- $hl := hasPrefix $label "*" }}
+    {{- $label = strings.TrimPrefix "*" $label }}
+    {{- $v := float (replace (trim (index $parts 1) " ") "," "") }}
+    {{- $text := "" }}
+    {{- if ge (len $parts) 3 }}{{ $text = trim (index $parts 2) " " }}{{ end }}
+    {{- if eq $text "" }}{{ $text = printf "%s%s" (lang.FormatNumberCustom (cond (eq $v (math.Floor $v)) 0 1) $v) ($.Get "unit") }}{{ end }}
+    {{- if gt $v $max }}{{ $max = $v }}{{ end }}
+    {{- $rows = $rows | append (dict "label" $label "v" $v "text" $text "hl" $hl) }}
+  {{- end }}
+{{- end }}
+<figure class="bars">
+  {{- with .Get "title" }}<figcaption class="bars-title">{{ . | markdownify }}</figcaption>{{ end }}
+  <table>
+    <tbody>
+      {{- range $rows }}
+      {{- $pct := cond (gt $max 0.0) (div (mul .v 100.0) $max) 0.0 }}
+      <tr{{ if .hl }} class="hl"{{ end }}>
+        <th scope="row">{{ .label | markdownify }}</th>
+        <td><span class="bar" style="--w: {{ printf "%.2f" (math.Max $pct 0.6) }}%"></span><span class="bar-value">{{ .text }}</span></td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+  {{- with .Get "note" }}<p class="bars-note">{{ . | markdownify }}</p>{{ end }}
+</figure>

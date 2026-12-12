@@ -7,6 +7,11 @@ description: "The backend was healthy, yet every call failed in microseconds. I 
 topics: ["java", "performance"]
 tags: ["http", "tcp", "httpclient", "resttemplate", "connection-pool"]
 related: ["retries-make-outages-worse", "apache-httpclient-defaults", "reading-thread-dumps"]
+results:
+  - value: "2–10 s"
+    label: "to run out of ports, three common mistakes"
+  - value: "4,000"
+    label: "threads left by a new HttpClient per call"
 ---
 
 > **TL;DR:** Every new TCP connection uses a local **port**, and after it's closed, that port stays blocked for a while in **`TIME_WAIT`**. Open and close connections fast enough to one backend and you run out: calls fail **instantly** with `BindException: Can't assign requested address`, while the backend is perfectly healthy. I measured nine ways to make HTTP calls from Java at full speed. Calling **`disconnect()`**, **not reading the response body**, and creating **a new Apache client per call** each ran out of ports within **2 to 10 seconds**. **`RestTemplate`** with its defaults did it within 20 seconds with 50 threads. **A new JDK `HttpClient` per call** didn't run out of ports; it left **4,000 threads** behind and stalled. Clients that **reused connections** did 50,000–100,000 calls per second with almost no sockets left behind. Create **one** client, **read and close** every response, and size its **pool** for your concurrency.

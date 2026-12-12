@@ -7,6 +7,14 @@ description: "Ten 404s on an endpoint that forgot to close its connection broke 
 topics: ["spring-jpa", "databases"]
 tags: ["hikaricp", "connection-pool", "spring-boot", "jpa", "postgresql"]
 related: ["bigger-connection-pool-slower", "db-locks-during-http-calls", "transactional-surprises"]
+tested_with: ["Spring Boot 3.5", "HikariCP 6.3", "PostgreSQL 18"]
+results:
+  - value: "10"
+    label: "requests to break the app for good"
+  - value: "9 ✓ 10 ✗"
+    label: "concurrent orders with REQUIRES_NEW"
+  - value: "13 ms → 11 s"
+    label: "a simple lookup, with open-in-view"
 ---
 
 > **TL;DR:** Spring Boot's default connection pool has **10 connections**, and anything that holds one longer than it should eats into those 10. A raw JDBC endpoint that skipped `close()` on its "not found" path took **exactly 10 requests** to break the app **permanently**: every later request waited **30 seconds** and failed, and PostgreSQL showed all 10 connections as perfectly normal `idle` sessions. A `@Transactional` order that wrote an audit row with **`REQUIRES_NEW`** needed two connections per request: **9 concurrent orders worked in 0.2 s; 10 all failed after 30 s**. With **`open-in-view`** (on by default), a controller with **no `@Transactional` at all** held a connection through a 2-second HTTP call, and other requests went from 13 ms to 11 seconds. A Spring Data **`Stream`** that was never closed did **not** leak. Hikari's **leak detection** pointed at the right line for the raw leak, pointed at the repository call (not the slow part) for `open-in-view`, and was **silently disabled** when set below 2 seconds.
@@ -138,6 +146,11 @@ spring.jpa.open-in-view=false
   price requests: p50 2,013 ms, max 2,091 ms
   GET /books/1 each second (ms): 88  13  13  2  10  10 ... 13  4  3  11
 ```
+
+{{< bars title="Median time for the 2-second price request, under the same load" unit=" ms" >}}
+open-in-view on (default) | 8083
+*open-in-view off | 2013
+{{< /bars >}}
 
 With open-in-view, a 13 ms lookup took **11 seconds** after 20 seconds of this, and was still climbing toward the 30-second timeout. Every request in the app that needed the database was queuing behind price lookups that weren't using the database at all. With `open-in-view=false`, the connection went back to the pool right after `findById`, and the probe never noticed the load.
 

@@ -7,6 +7,12 @@ description: "I followed 40 orders through a Spring Boot app and a second servic
 topics: ["java", "practices"]
 tags: ["logging", "observability", "tracing", "spring", "mdc"]
 related: ["secrets-in-logs", "virtual-threads-surprises", "exceptions-that-hide-the-real-cause", "metrics-tags-crash-the-app", "logs-you-never-got"]
+tested_with: ["Java 25", "Spring Boot 3.5", "Micrometer Tracing"]
+results:
+  - value: "40"
+    label: "orders followed through two services"
+  - value: "Half"
+    label: "of anonymous orders logged with someone else's email"
 ---
 
 > **TL;DR:** A request id in the logs is the cheapest way to follow one request through a system, and it breaks in more places than you'd think. I sent 40 orders through a Spring Boot app that calls a second service. With the usual MDC filter, the id was in the controller's logs and **nowhere else**: it was missing in **every** `@Async` method, `CompletableFuture` and virtual thread, and the second service made up its own. Worse, **half the anonymous orders were logged with another customer's email**, left behind on a reused thread. **Micrometer Tracing** fixed `@Async` and the HTTP call, but **not** `CompletableFuture` or virtual threads, and not your own MDC fields. Every step needs to be handled on purpose, and tested.

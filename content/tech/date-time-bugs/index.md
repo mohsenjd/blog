@@ -7,6 +7,7 @@ description: "A date formatter that jumps a year ahead in late December, times t
 topics: ["java", "databases"]
 tags: ["timezones", "daylight-saving", "spring", "postgresql"]
 related: ["foreign-keys-might-not-exist", "exceptions-that-hide-the-real-cause", "jackson-json-surprises"]
+tested_with: ["JDK 25", "Spring Framework 6.2.7", "PostgreSQL 18"]
 ---
 
 > **TL;DR:** Use `yyyy`, not `YYYY`. A day isn't always 24 hours. Some local times don't exist, and some happen twice. Cron jobs between 1 and 3 AM can skip a day or run twice. `LocalDate.now()` depends on the server's timezone. And a `timestamp` column (without timezone) silently shifts when the server's timezone changes. Store moments as `Instant` / `timestamptz`, pass timezones explicitly, and test the weird dates.

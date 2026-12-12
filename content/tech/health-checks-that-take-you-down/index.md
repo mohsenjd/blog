@@ -7,6 +7,7 @@ description: "A liveness probe that checks the database, restarts that turn a sh
 topics: ["performance", "practices"]
 tags: ["spring", "health-checks", "kubernetes", "hikaricp", "postgresql"]
 related: ["second-instance-surprises", "apache-httpclient-defaults", "load-testing-pitfalls", "oomkilled-but-the-heap-was-fine", "metrics-tags-crash-the-app", "error-rate-says-zero", "jdk25-aot-cache-startup"]
+tested_with: ["Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18"]
 ---
 
 > **TL;DR:** A **liveness** probe answers one question: "is this process broken, so that restarting it would help?" If it checks the database, a short database outage restarts **every instance at once**, and the restarted apps can't even start. A health check that waits for the connection pool fails exactly when the app is busiest. A check of another service with no timeout can use up every web server thread. And a slow startup with no startup probe gets restarted forever. Use Spring Boot's `/actuator/health/liveness` and `/actuator/health/readiness` groups, keep dependencies out of liveness, and give every check a timeout.

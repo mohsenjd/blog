@@ -1,0 +1,52 @@
+# Reading paths: curated series shown on the home page and on each post in them.
+# A post should be in at most one path. Order is reading order.
+- id: databases
+  title: Databases under load
+  blurb: Connection pools, transactions, locks and queries, from the first slow request to the app that stops answering.
+  posts:
+    - bigger-connection-pool-slower
+    - connection-pool-leaks
+    - transactional-surprises
+    - db-locks-during-http-calls
+    - hibernate-n-plus-one
+    - postgres-ignores-your-index
+    - optimistic-locking-lost-updates
+    - migrations-that-lock-production
+    - foreign-keys-might-not-exist
+- id: busy
+  title: When traffic gets real
+  blurb: Retries, caches, HTTP clients and extra instances. What changes when many requests arrive at once.
+  posts:
+    - load-testing-pitfalls
+    - retries-make-outages-worse
+    - cache-stampede
+    - apache-httpclient-defaults
+    - running-out-of-ports
+    - double-click-two-orders
+    - second-instance-surprises
+    - health-checks-that-take-you-down
+- id: observability
+  title: Seeing what's really happening
+  blurb: Graphs, error rates, metrics, logs and thread dumps, and the problems each one quietly hides.
+  posts:
+    - averages-hide-the-outage
+    - error-rate-says-zero
+    - metrics-tags-crash-the-app
+    - logs-you-never-got
+    - request-id-lost-in-logs
+    - secrets-in-logs
+    - reading-thread-dumps
+- id: jvm
+  title: Java and JVM surprises
+  blurb: Code that compiles, passes the tests, and still breaks. From small Java mistakes to how the JVM starts, schedules and uses memory.
+  posts:
+    - java-bugs-code-review
+    - exceptions-that-hide-the-real-cause
+    - date-time-bugs
+    - jackson-json-surprises
+    - regex-catastrophic-backtracking
+    - tiny-requests-big-damage
+    - scheduled-jobs-run-late
+    - virtual-threads-surprises
+    - oomkilled-but-the-heap-was-fine
+    - jdk25-aot-cache-startup

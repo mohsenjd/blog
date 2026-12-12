@@ -2,7 +2,7 @@
 {{- $p := . }}{{ $desc := true }}
 {{- if reflect.IsMap . }}{{ $p = .page }}{{ $desc = .desc }}{{ end -}}
 <article class="post-item">
-  <h3 class="post-item-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+  <h3 class="post-item-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ if in (first 3 (where site.RegularPages "Section" "tech").ByDate.Reverse) $p }}<span class="badge-new" data-new="{{ $p.Date.Format "2006-01-02" }}" hidden>New</span>{{ end }}</h3>
   {{ if $desc }}{{ with $p.Description }}<p class="post-item-desc">{{ . }}</p>{{ end }}{{ end }}
   <p class="meta">
     <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>

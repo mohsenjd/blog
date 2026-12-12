@@ -7,6 +7,7 @@ description: "A remote call inside a locking @Transactional method blocks other 
 topics: ["spring-jpa", "databases"]
 tags: ["spring", "transactions", "locking", "hikaricp"]
 related: ["apache-httpclient-defaults", "foreign-keys-might-not-exist", "load-testing-pitfalls", "virtual-threads-surprises", "hibernate-n-plus-one", "second-instance-surprises", "optimistic-locking-lost-updates", "transactional-surprises", "migrations-that-lock-production", "bigger-connection-pool-slower", "connection-pool-leaks"]
+tested_with: ["Spring Boot 3.5", "H2"]
 ---
 
 > **TL;DR:** If you lock a row and then make an HTTP call inside the same transaction, the lock *and* the database connection are held for the whole call. `@Async` called on `this` doesn't help, and `afterCommit` only half helps: it releases the lock but keeps the connection, and quietly throws away your writes. What works: commit first, then hand the call to a `@TransactionalEventListener(AFTER_COMMIT)` + `@Async` listener in a **separate bean**.

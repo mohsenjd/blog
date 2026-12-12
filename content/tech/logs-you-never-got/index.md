@@ -7,6 +7,14 @@ description: "With a slow log reader, Logback's default AsyncAppender silently d
 topics: ["java", "practices"]
 tags: ["logging", "logback", "observability", "spring-boot", "jvm"]
 related: ["request-id-lost-in-logs", "secrets-in-logs", "error-rate-says-zero", "scheduled-jobs-run-late"]
+tested_with: ["JDK 25", "Spring Boot 3.5", "Logback 1.5"]
+results:
+  - value: "58%"
+    label: "of INFO lines silently dropped"
+  - value: "11.7 s"
+    label: "median response with synchronous logging"
+  - value: "11 s"
+    label: "of logs lost at shutdown"
 ---
 
 > **TL;DR:** Logs are written to something that can be slow: a pipe, a disk, a log collector. I made the log reader slower than the app's log output and measured what Logback does. **Synchronous** logging kept every line, and every request waited for it: median response **11.7 s**, 3,452 failed requests. Logback's **`AsyncAppender` with default settings** kept responses at 1 ms by **silently dropping 58% of INFO lines** in chunks of a few hundred, with no warning anywhere. With frequent **WARN** lines it **blocked** like synchronous logging again; with **`neverBlock`** it dropped **71% of WARNs** instead. A **50,000-entry queue** dropped nothing during the run, and then **lost the last 11 seconds of logs at shutdown**. And separately: after **7,246** identical errors, the JVM started throwing **`NullPointerException`s with no message and no stack trace**, so 22,754 error lines said nothing but the exception name.

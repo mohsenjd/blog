@@ -7,6 +7,7 @@ description: "I froze a Spring Boot app four ways: a deadlock, an empty connecti
 topics: ["java", "performance"]
 tags: ["thread-dump", "jfr", "debugging", "spring", "concurrency"]
 related: ["virtual-threads-surprises", "bigger-connection-pool-slower", "regex-catastrophic-backtracking", "running-out-of-ports"]
+tested_with: ["Java 25", "Spring Boot 3.5", "PostgreSQL"]
 ---
 
 > **TL;DR:** When a Java app stops answering, a thread dump shows what every thread is doing **right now**, and it takes one command: `jcmd <pid> Thread.print`. I froze a Spring Boot bookstore four ways, and each left a clear signature. A **deadlock**: threads `BLOCKED` on a monitor, and the JVM says `Found one Java-level deadlock`. An **empty connection pool**: threads parked in `HikariPool.getConnection`. A **downstream service that never answers**: every request thread waiting in the HTTP client. A **CPU-heavy loop**: threads `RUNNABLE` in the same code, with their `cpu=` time going up as fast as the clock. Look at the request threads, group them by what they're doing, and the cause is usually the biggest group. With **virtual threads**, the usual dump shows none of them: use `Thread.dump_to_file`.

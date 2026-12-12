@@ -7,6 +7,14 @@ description: "Every 10 seconds, a cached bestseller list expired, and 200 reques
 topics: ["performance", "databases"]
 tags: ["caching", "caffeine", "spring", "postgresql", "concurrency"]
 related: ["retries-make-outages-worse", "bigger-connection-pool-slower", "averages-hide-the-outage"]
+tested_with: ["Spring Boot 3.5", "Caffeine", "PostgreSQL 18"]
+results:
+  - value: "~190"
+    label: "identical queries at every expiry"
+  - value: "8.6 s"
+    label: "longest wait for a cached list"
+  - value: "4"
+    label: "queries with sync = true"
 ---
 
 > **TL;DR:** When a popular cache entry expires, every request that arrives before it's reloaded **misses**, and each one runs the same database query. I measured it with a bestseller list cached for 10 seconds, at 1,000 requests per second. A hand-rolled cache sent about **190 identical queries** at every expiry; they took all **200 Tomcat threads**, and requests waited up to **8.6 seconds**. **Spring's `@Cacheable` with Caffeine** did exactly the same: **518 queries** in 35 seconds. Adding **`sync = true`** cut that to **4**: one per expiry, with a short wait for everyone else. **Caffeine's `refreshAfterWrite`** used 5 queries and **no wait at all**. With many keys, expiring them all at the same time made waves of queries; **random jitter** in the expiry time spread them out.
@@ -171,6 +179,13 @@ hand-rolled ConcurrentHashMap                  397          8,624 ms   1,177 ms
 @Cacheable(sync = true)                          4            280 ms      36 ms
 Caffeine refreshAfterWrite                       5            211 ms       7 ms
 ```
+
+{{< bars title="Slowest request in 35 seconds" unit=" ms" >}}
+hand-rolled cache | 8624
+@Cacheable | 6390
+@Cacheable(sync = true) | 280
+*refreshAfterWrite | 211
+{{< /bars >}}
 
 The same cache, the same data, the same expiry time. The difference between the first two rows and the last two is whether **one** thread loads a missing value, or all of them.
 

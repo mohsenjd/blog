@@ -7,6 +7,12 @@ description: "An ADD COLUMN that takes a millisecond and still freezes the table
 topics: ["databases", "performance"]
 tags: ["postgresql", "migrations", "locking", "zero-downtime"]
 related: ["db-locks-during-http-calls", "foreign-keys-might-not-exist", "transactional-surprises", "postgres-ignores-your-index"]
+tested_with: ["PostgreSQL 18"]
+results:
+  - value: "1 ms"
+    label: "for the ADD COLUMN itself"
+  - value: "13 s"
+    label: "the table was frozen anyway"
 ---
 
 > **TL;DR:** Almost every `ALTER TABLE` takes a lock that blocks other queries. Even an instant one has to **wait** for running queries first, and while it waits, every new query on that table waits behind it. Always set a **`lock_timeout`**. Avoid changes that **rewrite the table** (volatile defaults, most type changes). Build indexes **`CONCURRENTLY`**. Add constraints as **`NOT VALID`**, then `VALIDATE` them. And never rename or drop a column that the running version of the app still uses.

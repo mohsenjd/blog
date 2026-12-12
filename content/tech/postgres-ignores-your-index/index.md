@@ -7,6 +7,14 @@ description: "The index exists, but EXPLAIN says Seq Scan. I measured six common
 topics: ["databases", "performance"]
 tags: ["postgresql", "indexes", "sql", "jdbc", "performance"]
 related: ["hibernate-n-plus-one", "migrations-that-lock-production", "bigger-connection-pool-slower"]
+tested_with: ["PostgreSQL 18"]
+results:
+  - value: "0.04 → ~50 ms"
+    label: "with lower(email)"
+  - value: "0.1 → 89 ms"
+    label: "with a BigDecimal parameter"
+  - value: "5 M"
+    label: "orders in the test table"
 ---
 
 > **TL;DR:** An index only helps if the query is written in a way the index can answer. On PostgreSQL 18 with 5 million orders, I measured six common reasons it doesn't: a **function on the column** (`lower(email)`: 0.04 ms → about 50 ms), **`LIKE`** with a non-C collation or a leading `%`, a **`BigDecimal` parameter** from JDBC on a `bigint` column (0.1 ms → 89 ms), a two-column index used **without its first column**, and **statistics that are out of date** after a bulk load. The sixth: sometimes the planner skips the index because the table really is faster. For each one: what `EXPLAIN ANALYZE` showed, and the fix.

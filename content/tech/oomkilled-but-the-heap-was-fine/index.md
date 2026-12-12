@@ -7,6 +7,7 @@ description: "A JVM with -Xmx set to the container limit, a thousand threads, di
 topics: ["java", "performance"]
 tags: ["jvm", "memory", "docker", "kubernetes", "spring"]
 related: ["virtual-threads-surprises", "health-checks-that-take-you-down", "second-instance-surprises", "metrics-tags-crash-the-app", "jdk25-aot-cache-startup", "tiny-requests-big-damage"]
+tested_with: ["Java 25", "Spring Boot 3.5", "Docker"]
 ---
 
 > **TL;DR:** `-Xmx` limits the **heap**, but the container limit applies to the **whole process**: heap, thread stacks, direct buffers, metaspace, JIT code, and memory the JVM doesn't even track. When the total crosses the limit, the kernel kills the process with no Java error, no stack trace and no heap dump. Never set the heap to the container limit, cap the other areas so they fail with a readable `OutOfMemoryError` instead, and measure the real usage with **Native Memory Tracking** under load.

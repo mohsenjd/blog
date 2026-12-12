@@ -7,6 +7,13 @@ description: "A backend was slow for 10 seconds. Without retries, it recovered 1
 topics: ["performance", "practices"]
 tags: ["retries", "resilience", "timeouts", "load-shedding", "http"]
 related: ["apache-httpclient-defaults", "double-click-two-orders", "averages-hide-the-outage", "running-out-of-ports", "cache-stampede"]
+results:
+  - value: "19 s"
+    label: "to recover without retries"
+  - value: "Never"
+    label: "recovered with three retries per call"
+  - value: "10,000"
+    label: "requests in the queue"
 ---
 
 > **TL;DR:** I slowed a backend down for **10 seconds** under steady traffic. With **no retries**, it was healthy again **19 seconds** after the slowdown ended. With **three retries per call**, it **never recovered**: callers sent **4 times** the traffic, the queue grew to **10,000 requests**, and every user request failed until the end of the test, 40 seconds after the original problem was gone. **Backoff with jitter didn't help**: it spread the retries out but sent just as many. A **retry budget** stopped the spiral. What brought the backend back almost instantly was **dropping work the caller had already given up on**: back to normal 1–2 seconds after the slowdown, even with aggressive retries.

@@ -7,6 +7,7 @@ description: "IDs that change in the browser, a boolean the server silently igno
 topics: ["java"]
 tags: ["jackson", "json", "spring", "javascript"]
 related: ["date-time-bugs", "java-bugs-code-review", "exceptions-that-hide-the-real-cause", "secrets-in-logs", "tiny-requests-big-damage"]
+tested_with: ["Spring Boot 3.5", "Jackson 2.19"]
 ---
 
 > **TL;DR:** Big `long` IDs get rounded by JavaScript: send them as strings. A boolean field called `isActive` becomes `"active"`, and Spring Boot silently ignores `"isActive"` coming in. Spring Boot also silently drops misspelled fields. `BigDecimal` can come out as `1E+1`. Incoming time zones get converted to UTC. And one enum value you don't know yet fails the whole request. Also: Spring Boot's `ObjectMapper` is **not** `new ObjectMapper()`, so tests that use the latter test something else.

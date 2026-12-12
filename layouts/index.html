@@ -3,20 +3,48 @@
 <div class="container">
   <section class="intro">{{ .Content }}</section>
 
+  {{- with hugo.Data.paths }}
+  <section class="paths" id="paths" aria-labelledby="paths-heading">
+    <h2 class="label" id="paths-heading">Start here: reading paths</h2>
+    <ul class="path-cards">
+      {{- range . }}
+      {{- $path := . }}
+      {{- $pages := slice }}
+      {{- range .posts }}{{ with site.GetPage (printf "/tech/%s" .) }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+      {{- if $pages }}
+      {{- $mins := 0 }}{{ range $pages }}{{ $mins = add $mins .ReadingTime }}{{ end }}
+      <li class="path-card">
+        <h3 class="path-card-title"><a href="{{ (index $pages 0).RelPermalink }}">{{ $path.title }}</a></h3>
+        <p class="path-card-blurb">{{ $path.blurb }}</p>
+        <p class="meta">{{ len $pages }} posts <span aria-hidden="true">·</span> about {{ $mins }} min <span aria-hidden="true">·</span> <span class="path-card-start" aria-hidden="true">Start →</span></p>
+      </li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
   {{ if $posts }}
   <section aria-labelledby="posts-heading">
-    <h2 class="label" id="posts-heading">Posts</h2>
+    <h2 class="label" id="posts-heading">All posts</h2>
     <div class="filters" role="group" aria-label="Filter posts by topic" data-filters hidden>
       <button type="button" data-topic="" aria-pressed="true">All <span class="count">{{ len $posts }}</span></button>
       {{ range site.Taxonomies.topics.ByCount }}
         <button type="button" data-topic="{{ .Page.Data.Term }}" aria-pressed="false">{{ .Page.Title }} <span class="count">{{ .Count }}</span></button>
       {{ end }}
     </div>
-    <ul class="post-list" data-cards>
-      {{ range $posts.ByDate.Reverse }}
-      <li data-topics="{{ delimit (.Params.topics | default slice) " " }}">{{ partial "post-item.html" . }}</li>
-      {{ end }}
-    </ul>
+    <div data-cards>
+      {{- range ($posts.GroupByDate "January 2006") }}
+      <section class="month-group" data-month-group aria-label="{{ .Key }}">
+        <h3 class="month-label">{{ .Key }} <span class="count">{{ len .Pages }}</span></h3>
+        <ul class="post-list">
+          {{- range .Pages }}
+          <li data-topics="{{ delimit (.Params.topics | default slice) " " }}" data-date="{{ .Date.Format "2006-01-02" }}">{{ partial "post-item.html" . }}</li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
   </section>
   {{ else }}
   <p class="meta">No posts yet.</p>

@@ -7,6 +7,14 @@ description: "A 35-byte JSON number kept a Spring Boot app busy for 44 seconds a
 topics: ["java", "performance"]
 tags: ["security", "spring-boot", "jackson", "tomcat", "bigdecimal"]
 related: ["regex-catastrophic-backtracking", "jackson-json-surprises", "oomkilled-but-the-heap-was-fine"]
+tested_with: ["JDK 25", "Spring Boot 3.5", "Jackson 2.21", "Tomcat 10.1"]
+results:
+  - value: "35 bytes"
+    label: "kept a thread busy for 44 s"
+  - value: "57 s"
+    label: "for a value that passed validation"
+  - value: "956 KB → 960 MB"
+    label: "an upload under the size limit"
 ---
 
 > **TL;DR:** I sent six kinds of small, valid-looking requests to a Spring Boot 3.5 bookstore API with a 512 MB heap. A **35-byte** order with `"quantity": 1e100000000` kept a thread busy for **44 seconds**, used **84 seconds of CPU**, and ended in `OutOfMemoryError`; **4 at once** kept 5 cores busy for over 2 minutes. Worse, a **56-byte** discount of `1e-100000000` **passed** `@DecimalMin("0") @DecimalMax("100")` validation and took **57 seconds**; `@Digits` fixed it. A **956 KB** zip, under Spring's 1 MB upload limit, expanded to **960 MB** and ran out of memory in half a second. `?size=1000000` on a hand-built `PageRequest` returned **83 MB**; 16 at once caused 12 `OutOfMemoryError`s and left the app returning 500s. **400 connections** sending a request body at **one byte per second** blocked every normal request; **virtual threads** fixed that one. The good news: **Jackson's limits** stopped deeply nested JSON and huge strings, and **JDK 25's XML parser** stopped the billion laughs attack, both by default.

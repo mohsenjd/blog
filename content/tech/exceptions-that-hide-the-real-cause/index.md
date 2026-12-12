@@ -7,6 +7,7 @@ description: "Rethrowing without the cause, logging only getMessage(), return in
 topics: ["java"]
 tags: ["exceptions", "logging", "slf4j", "debugging"]
 related: ["java-bugs-code-review", "code-reviews-people-act-on", "secrets-in-logs", "regex-catastrophic-backtracking", "request-id-lost-in-logs"]
+tested_with: ["JDK 25", "SLF4J 2.0.17", "Logback 1.5.18"]
 ---
 
 > **TL;DR:** Most hard debugging sessions aren't hard because the bug is clever. They're hard because the error that explained everything was thrown away on its way to the log. Always pass the cause when you rethrow, log the exception object (not its message), never `return` from `finally`, use try-with-resources, check the results of background tasks, and know that the JVM can drop stack traces for exceptions it sees often.

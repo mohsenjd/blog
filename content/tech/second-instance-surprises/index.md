@@ -7,6 +7,12 @@ description: "Scaling out sounds like a config change: run three copies behind a
 topics: ["performance", "databases"]
 tags: ["scalability", "spring", "postgresql", "caching", "concurrency"]
 related: ["db-locks-during-http-calls", "load-testing-pitfalls", "virtual-threads-surprises", "optimistic-locking-lost-updates", "health-checks-that-take-you-down", "oomkilled-but-the-heap-was-fine", "bigger-connection-pool-slower", "double-click-two-orders", "scheduled-jobs-run-late"]
+tested_with: ["Spring Boot 3.5", "PostgreSQL 18"]
+results:
+  - value: "3×"
+    label: "the same newsletter sent"
+  - value: "30"
+    label: "copies sold of a book with 10 in stock"
 ---
 
 > **TL;DR:** When an app goes from one instance to several, everything that lived *inside* the JVM stops being shared. Scheduled jobs run once per instance. `synchronized` only protects one instance, so stock gets oversold. Local caches go stale on the other instances. Sessions live on only one instance, so carts disappear. And every instance brings its own connection pool, so the database can run out of connections without a single warning in your logs. The fix is almost always the same idea: **move the shared state to a shared place**, usually the database.

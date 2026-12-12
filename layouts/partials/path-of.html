@@ -1,0 +1,13 @@
+{{- /* Returns the reading path a page belongs to, as a dict with path, index (0-based) and pages; or nothing. */ -}}
+{{- $slug := path.Base (strings.TrimSuffix "/" .File.Dir) }}
+{{- $found := false }}
+{{- range hugo.Data.paths }}
+  {{- if and (not $found) (in .posts $slug) }}
+    {{- $pages := slice }}
+    {{- range .posts }}{{ with site.GetPage (printf "/tech/%s" .) }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+    {{- $idx := -1 }}
+    {{- range $i, $p := $pages }}{{ if eq $p.File.Dir $.File.Dir }}{{ $idx = $i }}{{ end }}{{ end }}
+    {{- if ge $idx 0 }}{{ $found = dict "path" . "index" $idx "pages" $pages }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- return $found }}

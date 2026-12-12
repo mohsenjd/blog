@@ -7,6 +7,7 @@ description: "Five small Java mistakes that compile fine, look right, and still 
 topics: ["java", "practices"]
 tags: ["autoboxing", "equals-hashcode", "optional", "code-review"]
 related: ["code-reviews-people-act-on", "exceptions-that-hide-the-real-cause", "regex-catastrophic-backtracking"]
+tested_with: ["JDK 25"]
 ---
 
 > **TL;DR:** A null `Boolean` in an `if`, `Objects.equals(Long, int)`, a `hashCode` that changes, `assert` used as a null check, and a bare `Optional.get()`. All five compile without a warning, and all five will bite you eventually. There's a checklist at the end.

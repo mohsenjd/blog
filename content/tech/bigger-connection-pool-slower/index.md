@@ -7,6 +7,14 @@ description: "I gave the same Spring Boot app connection pools of 5, 10, 20, 50,
 topics: ["databases", "performance"]
 tags: ["hikaricp", "postgresql", "connection-pool", "spring"]
 related: ["second-instance-surprises", "transactional-surprises", "db-locks-during-http-calls", "postgres-ignores-your-index", "reading-thread-dumps", "averages-hide-the-outage", "cache-stampede", "connection-pool-leaks"]
+tested_with: ["Spring Boot 3.5", "HikariCP", "PostgreSQL 17 (2 CPUs)"]
+results:
+  - value: "10"
+    label: "connections won every round"
+  - value: "29%"
+    label: "fewer requests with a pool of 200"
+  - value: "~5×"
+    label: "slower p99 with a pool of 200"
 ---
 
 > **TL;DR:** When requests wait for a database connection, a bigger pool looks like the obvious fix. I measured it: against a PostgreSQL with **2 CPUs**, a pool of **10** handled the most requests in every round. A pool of **200** handled **29% fewer**, its p99 latency was **about 5× worse**, and PostgreSQL used **more than twice the memory**. The waiting didn't disappear; it moved from the pool, where it's cheap and orderly, into the database, where it costs CPU, memory and locks. Size the pool for the **database's** cores, not for your traffic.
@@ -44,6 +52,15 @@ Requests per second, in each of the three rounds:
 | 100 | 5,320 | 5,596 | 5,511 | 203–228 ms |
 | 200 | 4,592 | 5,113 | 5,027 | 406–506 ms |
 
+{{< bars title="Requests per second, average of the three rounds" >}}
+5 | 5183
+*10 | 6959
+20 | 6020
+50 | 5752
+100 | 5476
+200 | 4911
+{{< /bars >}}
+
 Pool 10 won all three rounds. From there, every step up made things **worse**: pool 200 averaged **29% fewer requests** than pool 10, and the slowest 1% of requests took about **5 times as long**.
 
 Pool 5 was too small: PostgreSQL's CPU was only at 116–136% of its 200%. Some connections are always busy with the app or the network between queries, so a pool needs a few more connections than the database has cores. But not 20 times more.
@@ -58,6 +75,13 @@ Here's the part that surprised me most. With a bigger pool, requests **did** wai
 | 50 | 26.9 ms | 7.6 ms | 74.0 ms |
 | 100 | 20.6 ms | 15.9 ms | 173.0 ms |
 | 200 | 7.3 ms | 33.4 ms | 401.8 ms |
+
+{{< bars title="Average time **inside the database** per request (round 3)" unit=" ms" >}}
+*10 | 1.3
+50 | 7.6
+100 | 15.9
+200 | 33.4
+{{< /bars >}}
 
 (Round 3; the other rounds look the same.)
 

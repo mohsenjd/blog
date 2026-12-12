@@ -7,6 +7,12 @@ description: "Why showing 20 books ran 21 queries, why EAGER makes it worse, thr
 topics: ["spring-jpa", "performance"]
 tags: ["hibernate", "n-plus-one", "spring", "postgresql"]
 related: ["foreign-keys-might-not-exist", "db-locks-during-http-calls", "virtual-threads-surprises", "optimistic-locking-lost-updates", "transactional-surprises", "postgres-ignores-your-index"]
+tested_with: ["Spring Boot 3.5", "Hibernate 6.6.15", "PostgreSQL 18"]
+results:
+  - value: "21"
+    label: "queries to show 20 books"
+  - value: "100,000"
+    label: "rows loaded by a popular fix to show 20"
 ---
 
 > **TL;DR:** Loading a list and then touching a lazy relation on each item runs one extra query per item: that's N+1. `EAGER` doesn't fix it, it makes it happen even when you don't need the data. Fix it with a join fetch, an `@EntityGraph`, or batch fetching. Never fetch-join a collection together with pagination: Hibernate quietly loads *everything* and pages in memory. Turn off `open-in-view` so these problems fail loudly, and count queries in your tests.

@@ -7,6 +7,14 @@ description: "JDK 25's AOT cache took a Spring Boot app with JPA, Security and A
 topics: ["performance", "java"]
 tags: ["jdk25", "aot", "startup", "spring-boot", "cds"]
 related: ["health-checks-that-take-you-down", "load-testing-pitfalls", "oomkilled-but-the-heap-was-fine"]
+tested_with: ["JDK 25.0.2", "Spring Boot 3.5"]
+results:
+  - value: "2.3 s → 0.85 s"
+    label: "to healthy, no code changes"
+  - value: "2.7×"
+    label: "faster startup"
+  - value: "0"
+    label: "classes from the cache after a jar rebuild"
 ---
 
 > **TL;DR:** JDK 24 and 25 added an **AOT cache**: one training run records which classes the app loads and links, and later starts load them from a file. On a Spring Boot 3.5 app with JPA, Security, Validation and Actuator, startup went from **2,306 ms to 848 ms** to healthy, **2.7× faster**, with no code changes. Two things decide whether you get that: **extract the fat jar** (a cache built from the fat jar only got to 1,903 ms), and **don't break the cache**. A rebuilt jar, a changed file timestamp, **ZGC**, or a heap above **32 GB** each made the JVM **silently ignore** the cache and start at full cost, with just one warning line. `-XX:AOTMode=on` turns that into a hard failure. A cache trained with **real traffic** didn't make warm-up faster in my tests.
@@ -52,6 +60,14 @@ extracted jar                        1,999 ms        1,764 ms
 extracted + AppCDS (classic CDS)     1,079 ms          905 ms
 extracted + AOT cache                  848 ms          624 ms
 ```
+
+{{< bars title="Time from launch until healthy (median of 10 starts)" unit=" ms" >}}
+fat jar | 2306
+fat jar + AOT cache | 1903
+extracted jar | 1999
+extracted + AppCDS | 1079
+*extracted + AOT cache | 848
+{{< /bars >}}
 
 **2,306 ms → 848 ms.** Spring's own "Started in" went from 2.0 s to 0.6 s. Same app, same jar contents, same JVM; just one flag and one extra file.
 

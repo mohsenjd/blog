@@ -7,6 +7,7 @@ description: "Your migration files say there's a foreign key. Your database migh
 topics: ["databases", "spring-jpa"]
 tags: ["foreign-keys", "hibernate", "postgresql", "mysql"]
 related: ["db-locks-during-http-calls", "date-time-bugs", "hibernate-n-plus-one", "migrations-that-lock-production"]
+tested_with: ["Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18", "MySQL 9.3"]
 ---
 
 > **TL;DR:** The foreign keys in your migration files and the ones in your actual database can drift apart. MySQL will even accept a `FOREIGN KEY` clause and then ignore it. Without the constraint, deleting a parent row leaves **orphans** behind, and Hibernate then either hands you a silent `null` or throws an exception that takes down the whole list. Hibernate's `ddl-auto=validate` won't notice any of it. There are two SQL queries below that will.

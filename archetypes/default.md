@@ -7,4 +7,10 @@ description: ""
 topics: []
 tags: []
 related: []
+# Shown under the title. Only numbers that appear in the post.
+tested_with: []
+results:
+  # - value: "10"
+  #   label: "requests to break the app"
+# Also add the post to a reading path in data/paths.yaml.
 ---

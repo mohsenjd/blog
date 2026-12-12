@@ -6,7 +6,7 @@ slug: bigger-connection-pool-slower
 description: "I gave the same Spring Boot app connection pools of 5, 10, 20, 50, 100 and 200, against a PostgreSQL with 2 CPUs. Pool 10 won every round. Pool 200 handled 29% fewer requests, its slowest requests got about 5 times slower, and the database used twice the memory. Here's where the time went."
 topics: ["databases", "performance"]
 tags: ["hikaricp", "postgresql", "connection-pool", "spring"]
-related: ["second-instance-surprises", "transactional-surprises", "db-locks-during-http-calls", "postgres-ignores-your-index", "reading-thread-dumps", "averages-hide-the-outage", "cache-stampede", "connection-pool-leaks"]
+related: ["second-instance-surprises", "transactional-surprises", "db-locks-during-http-calls", "postgres-ignores-your-index", "reading-thread-dumps", "averages-hide-the-outage", "cache-stampede", "connection-pool-leaks", "jpa-bulk-inserts"]
 tested_with: ["Spring Boot 3.5", "HikariCP", "PostgreSQL 17 (2 CPUs)"]
 results:
   - value: "10"

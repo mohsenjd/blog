@@ -9,6 +9,7 @@
     - transactional-surprises
     - db-locks-during-http-calls
     - hibernate-n-plus-one
+    - jpa-bulk-inserts
     - postgres-ignores-your-index
     - optimistic-locking-lost-updates
     - migrations-that-lock-production

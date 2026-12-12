@@ -6,7 +6,7 @@ slug: optimistic-locking-lost-updates
 description: "Two people edit the same book, both get a success message, and one change silently disappears. Why that happens in JPA, why @DynamicUpdate only half-fixes it, what @Version catches, the two common cases it doesn't (edits across HTTP requests, bulk updates), and how to tell the user. Reproduced with Hibernate 6.6 and PostgreSQL 18."
 topics: ["spring-jpa", "databases"]
 tags: ["jpa", "hibernate", "optimistic-locking", "concurrency", "rest"]
-related: ["second-instance-surprises", "db-locks-during-http-calls", "hibernate-n-plus-one", "transactional-surprises", "double-click-two-orders"]
+related: ["second-instance-surprises", "db-locks-during-http-calls", "hibernate-n-plus-one", "transactional-surprises", "double-click-two-orders", "jpa-bulk-inserts"]
 tested_with: ["Spring Boot 3.5", "Hibernate 6.6.15", "PostgreSQL 18"]
 ---
 

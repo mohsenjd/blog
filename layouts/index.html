@@ -13,14 +13,16 @@
       {{- range .posts }}{{ with site.GetPage (printf "/tech/%s" .) }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
       {{- if $pages }}
       {{- $mins := 0 }}{{ range $pages }}{{ $mins = add $mins .ReadingTime }}{{ end }}
-      <li class="path-card">
+      <li class="path-card" data-path-posts="{{ range $k, $p := $pages }}{{ if $k }} {{ end }}{{ $p.RelPermalink }}{{ end }}">
         <h3 class="path-card-title"><a href="{{ (index $pages 0).RelPermalink }}">{{ $path.title }}</a></h3>
         <p class="path-card-blurb">{{ $path.blurb }}</p>
-        <p class="meta">{{ len $pages }} posts <span aria-hidden="true">·</span> about {{ $mins }} min <span aria-hidden="true">·</span> <span class="path-card-start" aria-hidden="true">Start →</span></p>
+        <p class="meta">{{ len $pages }} posts <span aria-hidden="true">·</span> about {{ $mins }} min <span aria-hidden="true">·</span> <span class="path-card-start" aria-hidden="true" data-path-start>Start →</span></p>
+        <p class="path-card-progress" data-path-progress hidden><span class="path-card-bar"><span></span></span><span class="path-card-count"></span></p>
       </li>
       {{- end }}
       {{- end }}
     </ul>
+    <p class="read-reset" data-read-reset hidden><button type="button" class="link-button">Forget which posts I've read</button> <span class="meta">(stored only in this browser)</span></p>
   </section>
   {{- end }}
 
@@ -34,16 +36,7 @@
       {{ end }}
     </div>
     <div data-cards>
-      {{- range ($posts.GroupByDate "January 2006") }}
-      <section class="month-group" data-month-group aria-label="{{ .Key }}">
-        <h3 class="month-label">{{ .Key }} <span class="count">{{ len .Pages }}</span></h3>
-        <ul class="post-list">
-          {{- range .Pages }}
-          <li data-topics="{{ delimit (.Params.topics | default slice) " " }}" data-date="{{ .Date.Format "2006-01-02" }}">{{ partial "post-item.html" . }}</li>
-          {{- end }}
-        </ul>
-      </section>
-      {{- end }}
+      {{ partial "month-list.html" $posts }}
     </div>
   </section>
   {{ else }}

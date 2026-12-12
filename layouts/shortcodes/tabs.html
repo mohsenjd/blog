@@ -1,0 +1,13 @@
+{{- /* Switchable views of the same thing (4.x / 5.x, before / after).
+  {{< tabs >}}
+  {{< tab "HttpClient 4.x" >}}
+  ```java
+  ...
+  ```
+  {{< /tab >}}
+  {{< tab "HttpClient 5.x" >}} ... {{< /tab >}}
+  {{< /tabs >}}
+  Without JavaScript, every panel is shown with its label above it. */ -}}
+<div class="tabs" data-tabs>
+{{ .Inner }}
+</div>

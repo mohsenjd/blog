@@ -463,4 +463,234 @@
       if (q) openSearch(q);
     } catch (e) {}
   }
+  // ---------- read posts: remembered only in this browser ----------
+  var READ_KEY = 'read-posts';
+  var readSet = function () {
+    try { return JSON.parse(localStorage.getItem(READ_KEY) || '[]'); } catch (e) { return []; }
+  };
+  var isRead = function (url) { return readSet().indexOf(url) !== -1; };
+  var markRead = function (url) {
+    var list = readSet();
+    if (list.indexOf(url) !== -1) return;
+    list.push(url);
+    try { localStorage.setItem(READ_KEY, JSON.stringify(list)); } catch (e) {}
+    showRead();
+  };
+  var showRead = function () {
+    var list = readSet();
+    var has = function (url) { return list.indexOf(url) !== -1; };
+    // post lists: a small "Read" mark
+    document.querySelectorAll('.post-item').forEach(function (item) {
+      var a = item.querySelector('.post-item-title a');
+      if (!a) return;
+      var read = has(a.getAttribute('href'));
+      item.classList.toggle('is-read', read);
+      var mark = item.querySelector('.read-mark');
+      if (read && !mark) {
+        mark = document.createElement('span');
+        mark.className = 'read-mark';
+        mark.textContent = '✓ Read';
+        var meta = item.querySelector('.meta');
+        if (meta) { meta.appendChild(document.createTextNode(' ')); meta.appendChild(mark); }
+      } else if (!read && mark) {
+        mark.remove();
+      }
+    });
+    // path cards: progress, and continue where you left off
+    document.querySelectorAll('[data-path-posts]').forEach(function (card) {
+      var urls = card.getAttribute('data-path-posts').split(' ');
+      var done = urls.filter(has).length;
+      var next = urls.filter(function (u) { return !has(u); })[0];
+      var link = card.querySelector('.path-card-title a');
+      var start = card.querySelector('[data-path-start]');
+      var prog = card.querySelector('[data-path-progress]');
+      if (link) link.setAttribute('href', next || urls[0]);
+      if (start) start.textContent = done === 0 ? 'Start →' : next ? 'Continue →' : 'Read again →';
+      if (prog) {
+        prog.hidden = done === 0;
+        prog.querySelector('.path-card-bar > span').style.width = (100 * done / urls.length) + '%';
+        prog.querySelector('.path-card-count').textContent = next ? done + ' of ' + urls.length + ' read' : 'All ' + urls.length + ' read ✓';
+      }
+    });
+    // path box at the end of a post
+    document.querySelectorAll('.path-steps li').forEach(function (li) {
+      var a = li.querySelector('a');
+      li.classList.toggle('is-read', !!a && has(a.getAttribute('href')));
+    });
+    var reset = document.querySelector('[data-read-reset]');
+    if (reset) reset.hidden = list.length === 0;
+  };
+  var resetBox = document.querySelector('[data-read-reset]');
+  if (resetBox) {
+    resetBox.querySelector('button').addEventListener('click', function () {
+      try { localStorage.removeItem(READ_KEY); } catch (e) {}
+      showRead();
+    });
+  }
+  showRead();
+  // a post counts as read once you've scrolled through 90% of it
+  var postBody = document.querySelector('.post-content');
+  if (postBody && !isRead(location.pathname)) {
+    var readCheck = function () {
+      var r = postBody.getBoundingClientRect();
+      if (r.bottom - window.innerHeight < r.height * 0.1) {
+        markRead(location.pathname);
+        window.removeEventListener('scroll', readCheck);
+      }
+    };
+    window.addEventListener('scroll', readCheck, { passive: true });
+  }
+
+  // ---------- tabs (4.x / 5.x, before / after) ----------
+  document.querySelectorAll('[data-tabs]').forEach(function (box, n) {
+    var panels = Array.prototype.slice.call(box.querySelectorAll(':scope > .tab-panel'));
+    if (panels.length < 2) return;
+    var list = document.createElement('div');
+    list.className = 'tab-list';
+    list.setAttribute('role', 'tablist');
+    var buttons = panels.map(function (panel, i) {
+      var id = 'tabs' + n + '-' + i;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.id = id + '-tab';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', id);
+      b.textContent = panel.getAttribute('data-tab-label');
+      panel.id = id;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', b.id);
+      list.appendChild(b);
+      return b;
+    });
+    var select = function (i, focus) {
+      buttons.forEach(function (b, k) {
+        b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        b.tabIndex = k === i ? 0 : -1;
+        panels[k].hidden = k !== i;
+      });
+      if (focus) buttons[i].focus();
+    };
+    list.addEventListener('click', function (e) {
+      var i = buttons.indexOf(e.target.closest('[role="tab"]'));
+      if (i !== -1) select(i);
+    });
+    list.addEventListener('keydown', function (e) {
+      var i = buttons.indexOf(document.activeElement);
+      if (e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % buttons.length, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); select((i - 1 + buttons.length) % buttons.length, true); }
+    });
+    box.insertBefore(list, box.firstChild);
+    box.classList.add('tabs-ready');
+    select(0);
+  });
+
+  // ---------- fold long blocks: outputs over 16 lines, code over 30 ----------
+  document.querySelectorAll('.post-content figure.code-block').forEach(function (fig) {
+    var pre = fig.querySelector('pre');
+    if (!pre) return;
+    var lines = pre.textContent.replace(/\n$/, '').split('\n').length;
+    var limit = fig.classList.contains('is-output') ? 16 : 30;
+    if (lines <= limit) return;
+    fig.classList.add('is-folded');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fold-button';
+    b.setAttribute('aria-expanded', 'false');
+    b.textContent = 'Show all ' + lines + ' lines';
+    b.addEventListener('click', function () {
+      var open = fig.classList.toggle('is-folded') === false;
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? 'Show less' : 'Show all ' + lines + ' lines';
+      if (!open) fig.scrollIntoView({ block: 'nearest' });
+    });
+    fig.appendChild(b);
+  });
+
+  // ---------- link previews for links to other posts ----------
+  var idxScript = document.querySelector('script[data-search-index]');
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (idxScript && canHover) {
+    var previewData = null, previewLoading = null, tip = null, showTimer = null, current = null;
+    var loadPreviews = function () {
+      if (!previewLoading) {
+        previewLoading = fetch(idxScript.getAttribute('data-search-index'))
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (data) {
+            previewData = {};
+            data.forEach(function (p) { previewData[p.url] = p; });
+          });
+      }
+      return previewLoading;
+    };
+    var text = function (tag, cls, value) {
+      var el = document.createElement(tag);
+      el.className = cls;
+      el.textContent = value;
+      return el;
+    };
+    var hide = function () {
+      clearTimeout(showTimer);
+      if (tip) tip.hidden = true;
+      if (current) current.removeAttribute('aria-describedby');
+      current = null;
+    };
+    var show = function (a) {
+      var url = a.getAttribute('href').split('#')[0];
+      var p = previewData && previewData[url];
+      if (!p) return;
+      if (!tip) {
+        tip = document.createElement('div');
+        tip.className = 'link-preview';
+        tip.id = 'link-preview';
+        tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+      }
+      tip.textContent = '';
+      tip.appendChild(text('p', 'lp-meta', (p.topics || []).join(' · ') + (p.rt ? ' · ' + p.rt + ' min read' : '')));
+      tip.appendChild(text('p', 'lp-title', p.title));
+      if (p.res && p.res.length) {
+        var ul = document.createElement('ul');
+        ul.className = 'lp-stats';
+        p.res.slice(0, 2).forEach(function (r) {
+          var li = document.createElement('li');
+          li.appendChild(text('strong', '', r.value));
+          li.appendChild(document.createTextNode(' ' + r.label));
+          ul.appendChild(li);
+        });
+        tip.appendChild(ul);
+      } else if (p.desc) {
+        tip.appendChild(text('p', 'lp-desc', p.desc.length > 160 ? p.desc.slice(0, 157) + '…' : p.desc));
+      }
+      tip.hidden = false;
+      var r = a.getBoundingClientRect();
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.min(Math.max(8, r.left), document.documentElement.clientWidth - w - 8);
+      var top = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
+      tip.style.left = (left + window.scrollX) + 'px';
+      tip.style.top = (top + window.scrollY) + 'px';
+      current = a;
+      a.setAttribute('aria-describedby', 'link-preview');
+    };
+    var isPostLink = function (a) {
+      if (!a) return false;
+      var href = a.getAttribute('href') || '';
+      return /^\/tech\/[^/]+\/(#.*)?$/.test(href) && href.split('#')[0] !== location.pathname;
+    };
+    var enter = function (e) {
+      var a = e.target.closest && e.target.closest('.post-content a');
+      if (!isPostLink(a) || a === current) return;
+      clearTimeout(showTimer);
+      showTimer = setTimeout(function () { loadPreviews().then(function () { show(a); }, function () {}); }, 300);
+    };
+    var leave = function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (a && (a === current || isPostLink(a))) hide();
+    };
+    document.addEventListener('mouseover', enter);
+    document.addEventListener('mouseout', leave);
+    document.addEventListener('focusin', enter);
+    document.addEventListener('focusout', leave);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    window.addEventListener('scroll', function () { if (current) hide(); }, { passive: true });
+  }
 })();

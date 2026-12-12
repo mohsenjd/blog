@@ -146,6 +146,8 @@ Both clients waited patiently for the full 8 seconds. That sounds harmless, but 
 
 ### The fix: set all three, on purpose
 
+{{< tabs >}}
+{{< tab "HttpClient 4.x" >}}
 In 4.x (values in milliseconds):
 
 ```java
@@ -161,7 +163,8 @@ CloseableHttpClient client = HttpClientBuilder.create()
         .setMaxConnTotal(100)
         .build();
 ```
-
+{{< /tab >}}
+{{< tab "HttpClient 5.x" >}}
 In 5.x the settings moved around a bit. Connection-level timeouts and pool limits live on the connection manager, and request-level ones on `RequestConfig`:
 
 ```java
@@ -182,6 +185,8 @@ CloseableHttpClient client = HttpClients.custom()
                 .build())
         .build();
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 With a 3-second socket timeout, the 8-second call now gives up on time:
 
@@ -236,18 +241,23 @@ Two leaked connections and the per-route limit of 2 was used up. The third reque
 
 **The fix:** always use try-with-resources and consume the body:
 
+{{< tabs >}}
+{{< tab "HttpClient 4.x" >}}
 ```java
 try (CloseableHttpResponse response = client.execute(new HttpGet(url))) {
     String body = EntityUtils.toString(response.getEntity());
     // ...
 }
 ```
-
+{{< /tab >}}
+{{< tab "HttpClient 5.x" >}}
 In 5.x, the simplest safe option is the `execute` overload that takes a response handler. It releases the connection for you:
 
 ```java
 String body = client.execute(new HttpGet(url), response -> EntityUtils.toString(response.getEntity()));
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Peek inside the pool
 

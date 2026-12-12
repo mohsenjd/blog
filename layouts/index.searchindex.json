@@ -27,6 +27,8 @@
       "desc" .Description
       "topics" $topics
       "tags" (.Params.tags | default slice)
+      "rt" .ReadingTime
+      "res" (.Params.results | default slice)
       "sections" $sections) -}}
 {{- end -}}
 {{- $posts | jsonify -}}

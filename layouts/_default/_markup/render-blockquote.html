@@ -1,0 +1,16 @@
+{{- /* Blockquotes. GitHub-style alerts become callouts:
+       > [!TIP]            > [!WARNING] Custom title
+       Types: NOTE, TIP, IMPORTANT, WARNING, CAUTION. Plain quotes are unchanged. */ -}}
+{{- if eq .Type "alert" }}
+{{- $type := .AlertType | lower }}
+{{- $titles := dict "note" "Note" "tip" "Tip" "important" "Important" "warning" "Watch out" "caution" "Careful" }}
+{{- $title := .AlertTitle | default (index $titles $type) | default (title $type) }}
+<aside class="callout callout-{{ $type }}">
+  <p class="callout-title">{{ $title }}</p>
+  {{ .Text }}
+</aside>
+{{- else }}
+<blockquote>
+  {{ .Text }}
+</blockquote>
+{{- end }}

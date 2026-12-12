@@ -11,8 +11,22 @@
     {{ end }}
     <p class="meta">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</p>
   </header>
-  <ul class="post-list">
-    {{ range .Pages.ByDate.Reverse }}<li>{{ partial "post-item.html" . }}</li>{{ end }}
-  </ul>
+  {{- /* reading paths that include posts from this topic or tag */ -}}
+  {{- $here := slice }}{{ range .Pages }}{{ $here = $here | append (path.Base (strings.TrimSuffix "/" .File.Dir)) }}{{ end }}
+  {{- $paths := slice }}
+  {{- range hugo.Data.paths }}{{ if intersect .posts $here }}{{ $paths = $paths | append . }}{{ end }}{{ end }}
+  {{- with $paths }}
+  <nav class="term-paths" aria-label="Reading paths">
+    <span class="meta">In reading paths:</span>
+    <ul class="chips">
+      {{- range . }}{{ $first := site.GetPage (printf "/tech/%s" (index .posts 0)) }}
+      <li><a class="chip" href="{{ with $first }}{{ .RelPermalink }}{{ end }}">{{ .title }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end }}
+  <div data-cards>
+    {{ partial "month-list.html" .Pages }}
+  </div>
 </div>
 {{ end }}

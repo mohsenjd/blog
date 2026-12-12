@@ -111,7 +111,10 @@ With the audit joining the same transaction (`REQUIRED`, the default), the same 
 30 concurrent orders:  30 x 200, slowest 0.5 s
 ```
 
-That changes the behavior, of course: if the order rolls back, so does its audit row. If the audit really must survive a failed order, the options are writing it **after** the commit (`@TransactionalEventListener(phase = AFTER_COMMIT)`), or giving it its own small pool, so it can't take connections from the requests waiting for it. I didn't measure those here. What matters is knowing that every `REQUIRES_NEW` inside a transaction is a request that needs **two** connections at once.
+That changes the behavior, of course: if the order rolls back, so does its audit row. If the audit really must survive a failed order, the options are writing it **after** the commit (`@TransactionalEventListener(phase = AFTER_COMMIT)`), or giving it its own small pool, so it can't take connections from the requests waiting for it. What matters is knowing that every `REQUIRES_NEW` inside a transaction is a request that needs **two** connections at once.
+
+> [!NOTE] Not measured
+> I didn't measure those two alternatives here.
 
 ## 3. `open-in-view`: holding a connection without a transaction
 

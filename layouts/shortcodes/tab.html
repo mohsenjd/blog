@@ -1,0 +1,5 @@
+{{- $label := .Get 0 }}
+<section class="tab-panel" data-tab-label="{{ $label }}">
+  <p class="tab-label">{{ $label }}</p>
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</section>

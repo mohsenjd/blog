@@ -73,7 +73,8 @@ Two small habits make this work every time:
 - **Always pass `e` as the cause** when you throw a new exception from a `catch` block. Every standard exception has a constructor for it, and your own exception classes should too.
 - **Add the context you have.** The low-level exception knows *what* failed (`prices.csv` doesn't exist). The code catching it knows *why it mattered* (we were loading prices). Together they're much more useful than either alone.
 
-> **Reading a long chain:** when a stack trace has several `Caused by:` sections, the **last one** is usually the root cause. The ones above it are layers of code saying "and that's why *I* failed too".
+> [!TIP] Reading a long chain
+> When a stack trace has several `Caused by:` sections, the **last one** is usually the root cause. The ones above it are layers of code saying "and that's why *I* failed too".
 
 ## 2. Logging only `getMessage()`
 

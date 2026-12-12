@@ -5,16 +5,19 @@
     <h1>Topics</h1>
     <p class="meta">Browse by subject, or <a href="{{ "/tags/" | relURL }}">see all tags</a>.</p>
   </header>
-  <ul class="post-list">
-    {{ range .Pages.ByWeight }}
-    <li>
-      <article class="post-item">
-        <h2 class="post-item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-        {{ with .Description }}<p class="post-item-desc">{{ . }}</p>{{ end }}
-        <p class="meta">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</p>
-      </article>
+  <ul class="topic-cards">
+    {{- range .Pages.ByWeight }}
+    <li class="topic-card">
+      <h2 class="topic-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .Pages }}</span></h2>
+      {{ with .Description }}<p class="topic-card-desc">{{ . }}</p>{{ end }}
+      <ul class="topic-card-latest" aria-label="Latest in {{ .Title }}">
+        {{- range first 3 .Pages.ByDate.Reverse }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+      {{ if gt (len .Pages) 3 }}<a class="topic-card-all" href="{{ .RelPermalink }}">All {{ len .Pages }} posts →</a>{{ end }}
     </li>
-    {{ end }}
+    {{- end }}
   </ul>
   {{ else }}
   <header class="page-header">

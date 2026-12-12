@@ -81,7 +81,8 @@ int count = stock.getOrDefault(isbn, 0);
 
 And if "no value" isn't a meaningful state for a field, just use a primitive `boolean`. Jackson sets a missing primitive field to `false`, and the problem is gone.
 
-> 💡 Those friendly NPE messages ("because ... is null") are *helpful NullPointerExceptions*, on by default since JDK 15. If you're on an older JDK, you'll only get a line number, which makes this bug much harder to spot.
+> [!TIP]
+> Those friendly NPE messages ("because ... is null") are *helpful NullPointerExceptions*, on by default since JDK 15. If you're on an older JDK, you'll only get a line number, which makes this bug much harder to spot.
 
 ## 2. `Objects.equals(Long, int)` is always false
 
@@ -243,13 +244,16 @@ NoSuchElementException: No value present
 
 ### How to fix it
 
+{{< tabs >}}
+{{< tab "Throw a 404" >}}
 Say what "not found" means:
 
 ```java
 Book book = bookRepository.findById(id)
         .orElseThrow(() -> new BookNotFoundException(id)); // map this to a 404
 ```
-
+{{< /tab >}}
+{{< tab "Use a fallback" >}}
 Or pick a fallback that makes sense:
 
 ```java
@@ -257,6 +261,8 @@ String title = bookRepository.findById(id)
         .map(Book::getTitle)
         .orElse("Unknown book");
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 If you're truly sure the value exists, `orElseThrow()` with no arguments (Java 10+) does the same as `get()` but makes your intent obvious to whoever reads it next. That's usually you, six months later.
 

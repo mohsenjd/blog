@@ -6,7 +6,7 @@ slug: error-rate-says-zero
 description: "86% of requests timed out, and the server's metrics said 100% success. I measured seven kinds of failure that never reach http.server.requests in a Spring Boot app: errors in a 200 body, swallowed exceptions, client timeouts, requests stuck in Tomcat's queue, refused connections, and a hang where the error rate is simply 0 divided by 0."
 topics: ["performance", "practices"]
 tags: ["observability", "metrics", "micrometer", "spring", "tomcat"]
-related: ["averages-hide-the-outage", "metrics-tags-crash-the-app", "health-checks-that-take-you-down"]
+related: ["averages-hide-the-outage", "metrics-tags-crash-the-app", "health-checks-that-take-you-down", "logs-you-never-got"]
 ---
 
 > **TL;DR:** A server can only count the requests it **finishes**, and it only knows the **status it sent**. I measured seven ways a Spring Boot app reported **0% errors** while clients failed. Errors returned **inside a 200** and exceptions caught with a **fallback** counted as success. **Handled exceptions** (`@ExceptionHandler`) kept their 503 status but were tagged `exception="none"`. **Client timeouts** were recorded as 200: the server finished the work after the client had left. Under **overload**, 86% of clients timed out while the server reported 0 errors and a slowest request of 263 ms, then went on to finish **2,578 requests nobody was waiting for**. **Refused connections** (1,997 of 3,000) left no trace at all. And during a **hang**, nothing completed, so there was no error rate to show: the latency graph stayed at 33 ms for 20 seconds. The fixes: measure from the **caller's side**, watch **saturation** (active requests, busy threads), and report errors where the server can see them.

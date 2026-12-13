@@ -10,6 +10,7 @@
     - db-locks-during-http-calls
     - hibernate-n-plus-one
     - jpa-bulk-inserts
+    - offset-pagination-deep-pages
     - postgres-ignores-your-index
     - optimistic-locking-lost-updates
     - migrations-that-lock-production

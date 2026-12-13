@@ -6,7 +6,7 @@ slug: postgres-ignores-your-index
 description: "The index exists, but EXPLAIN says Seq Scan. I measured six common reasons on PostgreSQL 18 with 5 million orders: a function on the column, LIKE and collations, a BigDecimal parameter from JDBC, the wrong column order, statistics that are out of date, and the case where skipping the index is right."
 topics: ["databases", "performance"]
 tags: ["postgresql", "indexes", "sql", "jdbc", "performance"]
-related: ["hibernate-n-plus-one", "migrations-that-lock-production", "bigger-connection-pool-slower"]
+related: ["hibernate-n-plus-one", "migrations-that-lock-production", "bigger-connection-pool-slower", "offset-pagination-deep-pages"]
 tested_with: ["PostgreSQL 18"]
 results:
   - value: "0.04 → ~50 ms"

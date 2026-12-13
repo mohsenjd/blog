@@ -6,7 +6,7 @@ slug: connection-pool-leaks
 description: "Ten 404s on an endpoint that forgot to close its connection broke the app for good: every request after that waited 30 seconds and failed. Ten concurrent orders with a REQUIRES_NEW audit deadlocked the pool, while nine worked fine. open-in-view held connections through a slow HTTP call without a single @Transactional. I measured each, what Hikari's leak detection shows, and the 2-second minimum that silently turns it off."
 topics: ["spring-jpa", "databases"]
 tags: ["hikaricp", "connection-pool", "spring-boot", "jpa", "postgresql"]
-related: ["bigger-connection-pool-slower", "db-locks-during-http-calls", "transactional-surprises"]
+related: ["bigger-connection-pool-slower", "db-locks-during-http-calls", "transactional-surprises", "open-in-view-holds-connections"]
 tested_with: ["Spring Boot 3.5", "HikariCP 6.3", "PostgreSQL 18"]
 results:
   - value: "10"

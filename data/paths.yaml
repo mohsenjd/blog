@@ -8,6 +8,7 @@
     - connection-pool-leaks
     - transactional-surprises
     - db-locks-during-http-calls
+    - open-in-view-holds-connections
     - hibernate-n-plus-one
     - jpa-bulk-inserts
     - offset-pagination-deep-pages

@@ -6,7 +6,7 @@ slug: oomkilled-but-the-heap-was-fine
 description: "A JVM with -Xmx set to the container limit, a thousand threads, direct buffers, generated classes and memory the JVM doesn't even track: five ways a Java app gets killed by its container while the heap looks healthy, each reproduced in Docker with Java 25 and Spring Boot."
 topics: ["java", "performance"]
 tags: ["jvm", "memory", "docker", "kubernetes", "spring"]
-related: ["virtual-threads-surprises", "health-checks-that-take-you-down", "second-instance-surprises", "metrics-tags-crash-the-app", "jdk25-aot-cache-startup", "tiny-requests-big-damage"]
+related: ["virtual-threads-surprises", "health-checks-that-take-you-down", "second-instance-surprises", "metrics-tags-crash-the-app", "jdk25-aot-cache-startup", "tiny-requests-big-damage", "reading-big-tables-out-of-memory"]
 tested_with: ["Java 25", "Spring Boot 3.5", "Docker"]
 ---
 

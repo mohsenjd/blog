@@ -6,7 +6,7 @@ slug: offset-pagination-deep-pages
 description: "On a 1 million row table, LIMIT 20 OFFSET n went from 0.08 ms on the first page to 104 ms on the last, while keyset pagination stayed at 0.1 ms everywhere. 1% of requests on deep pages cut throughput by 8×. Spring Data's Page ran a count on every request, its built-in keyset scrolling was as slow as OFFSET in the middle of the table, and sorting on a column with ties showed only 636 distinct books in 50 pages of 20."
 topics: ["databases", "spring-jpa"]
 tags: ["postgresql", "pagination", "spring-data", "performance", "sql"]
-related: ["postgres-ignores-your-index", "hibernate-n-plus-one", "jpa-bulk-inserts"]
+related: ["postgres-ignores-your-index", "hibernate-n-plus-one", "jpa-bulk-inserts", "reading-big-tables-out-of-memory"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18"]
 results:
   - value: "0.08 ms → 104 ms"

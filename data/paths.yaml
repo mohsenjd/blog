@@ -12,6 +12,7 @@
     - hibernate-n-plus-one
     - jpa-bulk-inserts
     - offset-pagination-deep-pages
+    - reading-big-tables-out-of-memory
     - postgres-ignores-your-index
     - optimistic-locking-lost-updates
     - migrations-that-lock-production

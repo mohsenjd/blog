@@ -29,6 +29,7 @@
     - running-out-of-ports
     - double-click-two-orders
     - second-instance-surprises
+    - graceful-shutdown-dropped-requests
     - health-checks-that-take-you-down
 - id: observability
   title: Seeing what's really happening

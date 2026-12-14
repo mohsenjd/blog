@@ -6,7 +6,7 @@ slug: graceful-shutdown-dropped-requests
 description: "Stopping one of two Spring Boot instances behind a proxy failed 306 requests with kill -9, 275 with an immediate shutdown, and 334 with graceful shutdown, which Spring Boot 3.4+ turns on by default. Graceful shutdown saved the requests in progress but refused new ones while the proxy was still sending them. Marking the instance not ready and waiting 5 seconds first brought it to 0, and requests longer than 30 seconds were still cut off until the shutdown timeout was raised."
 topics: ["performance", "practices"]
 tags: ["spring-boot", "graceful-shutdown", "deployment", "tomcat", "kubernetes", "health-checks"]
-related: ["health-checks-that-take-you-down", "second-instance-surprises", "retries-make-outages-worse"]
+related: ["health-checks-that-take-you-down", "second-instance-surprises", "retries-make-outages-worse", "async-unbounded-queue"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "Tomcat 10.1"]
 results:
   - value: "334 → 0"

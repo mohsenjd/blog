@@ -6,7 +6,7 @@ slug: scheduled-jobs-run-late
 description: "A 25-second report job made a 1-second heartbeat run 24 seconds late, then fire 19 times in a row to catch up, while a cron job skipped its run entirely. All because Spring's default scheduler has one thread. I measured the defaults, a bigger pool, virtual threads (where a job overlapped itself 3 times), a plain ScheduledExecutorService that silently stopped forever, and what happens to a running job at shutdown."
 topics: ["java", "practices"]
 tags: ["spring", "scheduling", "concurrency", "virtual-threads", "shutdown"]
-related: ["second-instance-surprises", "virtual-threads-surprises", "logs-you-never-got"]
+related: ["second-instance-surprises", "virtual-threads-surprises", "logs-you-never-got", "async-unbounded-queue"]
 tested_with: ["JDK 25", "Spring Boot 3.5"]
 results:
   - value: "24 s"

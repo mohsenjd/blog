@@ -55,5 +55,6 @@
     - tiny-requests-big-damage
     - scheduled-jobs-run-late
     - virtual-threads-surprises
+    - async-unbounded-queue
     - oomkilled-but-the-heap-was-fine
     - jdk25-aot-cache-startup

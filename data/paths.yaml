@@ -16,6 +16,7 @@
     - long-transactions-block-vacuum
     - postgres-ignores-your-index
     - optimistic-locking-lost-updates
+    - deadlocks-update-order
     - migrations-that-lock-production
     - foreign-keys-might-not-exist
 - id: busy

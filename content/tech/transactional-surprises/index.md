@@ -6,7 +6,7 @@ slug: transactional-surprises
 description: "A @Transactional method with no transaction, a failed order that still commits, an exception you caught that rolls everything back anyway, a readOnly change that silently disappears, and REQUIRES_NEW taking the whole app down at exactly 10 concurrent requests. Five Spring traps, each reproduced with PostgreSQL."
 topics: ["spring-jpa", "databases"]
 tags: ["spring", "transactions", "hibernate", "hikaricp", "postgresql"]
-related: ["optimistic-locking-lost-updates", "hibernate-n-plus-one", "db-locks-during-http-calls", "migrations-that-lock-production", "bigger-connection-pool-slower", "connection-pool-leaks", "open-in-view-holds-connections", "long-transactions-block-vacuum"]
+related: ["optimistic-locking-lost-updates", "hibernate-n-plus-one", "db-locks-during-http-calls", "migrations-that-lock-production", "bigger-connection-pool-slower", "connection-pool-leaks", "open-in-view-holds-connections", "long-transactions-block-vacuum", "deadlocks-update-order"]
 tested_with: ["Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18"]
 results:
   - value: "10"

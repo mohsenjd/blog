@@ -25,6 +25,7 @@
   posts:
     - load-testing-pitfalls
     - retries-make-outages-worse
+    - rate-limiting-algorithms
     - cache-stampede
     - apache-httpclient-defaults
     - running-out-of-ports

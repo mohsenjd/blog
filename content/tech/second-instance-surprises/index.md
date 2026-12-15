@@ -6,7 +6,7 @@ slug: second-instance-surprises
 description: "Scaling out sounds like a config change: run three copies behind a load balancer. Then the newsletter goes out three times, 10 books sell 30 copies, prices disagree between requests, carts empty themselves, and the database stops accepting connections. Five surprises, each reproduced with Spring Boot and PostgreSQL, with the fix."
 topics: ["performance", "databases"]
 tags: ["scalability", "spring", "postgresql", "caching", "concurrency"]
-related: ["db-locks-during-http-calls", "load-testing-pitfalls", "virtual-threads-surprises", "optimistic-locking-lost-updates", "health-checks-that-take-you-down", "oomkilled-but-the-heap-was-fine", "bigger-connection-pool-slower", "double-click-two-orders", "scheduled-jobs-run-late", "graceful-shutdown-dropped-requests"]
+related: ["db-locks-during-http-calls", "load-testing-pitfalls", "virtual-threads-surprises", "optimistic-locking-lost-updates", "health-checks-that-take-you-down", "oomkilled-but-the-heap-was-fine", "bigger-connection-pool-slower", "double-click-two-orders", "scheduled-jobs-run-late", "graceful-shutdown-dropped-requests", "rate-limiting-algorithms"]
 tested_with: ["Spring Boot 3.5", "PostgreSQL 18"]
 results:
   - value: "3×"

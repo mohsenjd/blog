@@ -6,7 +6,7 @@ slug: load-testing-pitfalls
 description: "A tiny bookstore API, a stdlib-only Python load tester, and four lessons: throughput plateaus, load testers that break themselves, averages that describe nobody, and the common test setup that hides a server frozen 20% of the time."
 topics: ["performance"]
 tags: ["load-testing", "latency", "python"]
-related: ["apache-httpclient-defaults", "db-locks-during-http-calls", "virtual-threads-surprises", "second-instance-surprises", "health-checks-that-take-you-down", "averages-hide-the-outage", "jdk25-aot-cache-startup"]
+related: ["apache-httpclient-defaults", "db-locks-during-http-calls", "virtual-threads-surprises", "second-instance-surprises", "health-checks-that-take-you-down", "averages-hide-the-outage", "jdk25-aot-cache-startup", "rate-limiting-algorithms"]
 tested_with: ["Python standard library"]
 results:
   - value: "20%"

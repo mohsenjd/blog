@@ -6,7 +6,7 @@ slug: reading-thread-dumps
 description: "I froze a Spring Boot app four ways: a deadlock, an empty connection pool, a supplier that never answers, and a regex eating every CPU. Each one leaves a clear signature in a thread dump. Here's what each looked like, how to tell them apart quickly, and why virtual threads don't show up in the usual dump at all."
 topics: ["java", "performance"]
 tags: ["thread-dump", "jfr", "debugging", "spring", "concurrency"]
-related: ["virtual-threads-surprises", "bigger-connection-pool-slower", "regex-catastrophic-backtracking", "running-out-of-ports"]
+related: ["virtual-threads-surprises", "bigger-connection-pool-slower", "regex-catastrophic-backtracking", "running-out-of-ports", "finding-hot-spots-with-jfr"]
 tested_with: ["Java 25", "Spring Boot 3.5", "PostgreSQL"]
 ---
 

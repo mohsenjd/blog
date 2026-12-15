@@ -6,7 +6,7 @@ slug: regex-catastrophic-backtracking
 description: "Modern Java quietly fixed the textbook regex disasters, but a validation pattern with a simple {1,20} limit brings them back: 33 characters took 68 seconds. In a Spring Boot app, 220 small requests made it unreachable for almost two minutes. Measured on Java 25, with the fixes."
 topics: ["java", "practices"]
 tags: ["regex", "security", "spring", "validation", "performance"]
-related: ["secrets-in-logs", "exceptions-that-hide-the-real-cause", "java-bugs-code-review", "reading-thread-dumps", "tiny-requests-big-damage"]
+related: ["secrets-in-logs", "exceptions-that-hide-the-real-cause", "java-bugs-code-review", "reading-thread-dumps", "tiny-requests-big-damage", "finding-hot-spots-with-jfr"]
 tested_with: ["Java 25", "Spring Boot 3.5"]
 results:
   - value: "68 s"

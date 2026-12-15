@@ -43,6 +43,7 @@
     - request-id-lost-in-logs
     - secrets-in-logs
     - reading-thread-dumps
+    - finding-hot-spots-with-jfr
 - id: jvm
   title: Java and JVM surprises
   blurb: Code that compiles, passes the tests, and still breaks. From small Java mistakes to how the JVM starts, schedules and uses memory.

@@ -6,7 +6,7 @@ slug: secrets-in-logs
 description: "A record's toString, a DEBUG switch, a request logging filter, a token in a URL and a database error message: five ordinary ways passwords, tokens and customer data end up in your logs, each reproduced with Spring Boot and PostgreSQL. Plus why regex masking only half-works."
 topics: ["java", "practices"]
 tags: ["logging", "security", "spring", "postgresql"]
-related: ["exceptions-that-hide-the-real-cause", "jackson-json-surprises", "apache-httpclient-defaults", "regex-catastrophic-backtracking", "request-id-lost-in-logs", "logs-you-never-got"]
+related: ["exceptions-that-hide-the-real-cause", "jackson-json-surprises", "apache-httpclient-defaults", "regex-catastrophic-backtracking", "request-id-lost-in-logs", "logs-you-never-got", "finding-hot-spots-with-jfr"]
 tested_with: ["Spring Boot 3.5", "PostgreSQL 18"]
 ---
 

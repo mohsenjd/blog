@@ -6,7 +6,7 @@ slug: cache-stampede
 description: "Every 10 seconds, a cached bestseller list expired, and 200 requests queried the database for the same result at once. Requests waited up to 8.6 seconds. Spring's @Cacheable with Caffeine did the same. One word, sync = true, cut it to 4 queries; refresh removed even the short wait. Measured, with the fixes."
 topics: ["performance", "databases"]
 tags: ["caching", "caffeine", "spring", "postgresql", "concurrency"]
-related: ["retries-make-outages-worse", "bigger-connection-pool-slower", "averages-hide-the-outage"]
+related: ["retries-make-outages-worse", "bigger-connection-pool-slower", "averages-hide-the-outage", "cacheable-surprises"]
 tested_with: ["Spring Boot 3.5", "Caffeine", "PostgreSQL 18"]
 results:
   - value: "~190"

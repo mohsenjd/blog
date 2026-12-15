@@ -56,5 +56,6 @@
     - scheduled-jobs-run-late
     - virtual-threads-surprises
     - async-unbounded-queue
+    - cacheable-surprises
     - oomkilled-but-the-heap-was-fine
     - jdk25-aot-cache-startup

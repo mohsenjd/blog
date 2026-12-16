@@ -10,6 +10,7 @@
     - db-locks-during-http-calls
     - open-in-view-holds-connections
     - hibernate-n-plus-one
+    - where-in-thousands-of-ids
     - jpa-bulk-inserts
     - offset-pagination-deep-pages
     - reading-big-tables-out-of-memory

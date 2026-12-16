@@ -6,7 +6,7 @@ slug: hibernate-n-plus-one
 description: "Why showing 20 books ran 21 queries, why EAGER makes it worse, three fixes that work, one popular fix that loaded 100,000 rows to show 20, and how Spring's open-in-view default hides the whole thing. Every query counted on Hibernate 6.6 and PostgreSQL 18."
 topics: ["spring-jpa", "performance"]
 tags: ["hibernate", "n-plus-one", "spring", "postgresql"]
-related: ["foreign-keys-might-not-exist", "db-locks-during-http-calls", "virtual-threads-surprises", "optimistic-locking-lost-updates", "transactional-surprises", "postgres-ignores-your-index", "jpa-bulk-inserts", "offset-pagination-deep-pages"]
+related: ["foreign-keys-might-not-exist", "db-locks-during-http-calls", "virtual-threads-surprises", "optimistic-locking-lost-updates", "transactional-surprises", "postgres-ignores-your-index", "jpa-bulk-inserts", "offset-pagination-deep-pages", "jpa-equals-hashcode"]
 tested_with: ["Spring Boot 3.5", "Hibernate 6.6.15", "PostgreSQL 18"]
 results:
   - value: "21"

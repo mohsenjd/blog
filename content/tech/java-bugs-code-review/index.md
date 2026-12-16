@@ -6,7 +6,7 @@ slug: java-bugs-code-review
 description: "Five small Java mistakes that compile fine, look right, and still break at runtime. What each one looks like, why it happens, and how to stop it coming back."
 topics: ["java", "practices"]
 tags: ["autoboxing", "equals-hashcode", "optional", "code-review"]
-related: ["code-reviews-people-act-on", "exceptions-that-hide-the-real-cause", "regex-catastrophic-backtracking"]
+related: ["code-reviews-people-act-on", "exceptions-that-hide-the-real-cause", "regex-catastrophic-backtracking", "jpa-equals-hashcode"]
 tested_with: ["JDK 25"]
 ---
 

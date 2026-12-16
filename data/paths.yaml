@@ -53,6 +53,7 @@
     - exceptions-that-hide-the-real-cause
     - date-time-bugs
     - jackson-json-surprises
+    - jpa-equals-hashcode
     - regex-catastrophic-backtracking
     - tiny-requests-big-damage
     - scheduled-jobs-run-late

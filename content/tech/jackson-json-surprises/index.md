@@ -6,7 +6,7 @@ slug: jackson-json-surprises
 description: "IDs that change in the browser, a boolean the server silently ignores, typos that vanish, prices printed as 1E+1, time zones that disappear, and one new enum value that breaks a whole request. Six Jackson surprises in Spring Boot, each reproduced, with the one-line fix."
 topics: ["java"]
 tags: ["jackson", "json", "spring", "javascript"]
-related: ["date-time-bugs", "java-bugs-code-review", "exceptions-that-hide-the-real-cause", "secrets-in-logs", "tiny-requests-big-damage"]
+related: ["date-time-bugs", "java-bugs-code-review", "exceptions-that-hide-the-real-cause", "secrets-in-logs", "tiny-requests-big-damage", "jpa-equals-hashcode"]
 tested_with: ["Spring Boot 3.5", "Jackson 2.19"]
 ---
 

@@ -6,7 +6,7 @@ slug: deadlocks-update-order
 description: "Orders that took stock from 3 books each, in whatever order they came in, hit only 29 deadlocks in 20 seconds, but ran at 126 orders per second instead of 2,464 with the same updates sorted by id. Every deadlock froze the requests behind it for PostgreSQL's 1-second deadlock_timeout. Retrying saved every order and kept the throughput low. With JPA entities, one Hibernate setting, order_updates, removed the deadlocks."
 topics: ["databases", "spring-jpa"]
 tags: ["postgresql", "deadlocks", "hibernate", "jpa", "transactions", "performance"]
-related: ["optimistic-locking-lost-updates", "transactional-surprises", "double-click-two-orders"]
+related: ["optimistic-locking-lost-updates", "transactional-surprises", "double-click-two-orders", "postgres-job-queue-skip-locked"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18"]
 results:
   - value: "126 → 2,464"

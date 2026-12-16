@@ -17,6 +17,7 @@
     - postgres-ignores-your-index
     - optimistic-locking-lost-updates
     - deadlocks-update-order
+    - postgres-job-queue-skip-locked
     - migrations-that-lock-production
     - foreign-keys-might-not-exist
 - id: busy

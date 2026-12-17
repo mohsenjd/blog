@@ -6,7 +6,7 @@ slug: request-id-lost-in-logs
 description: "I followed 40 orders through a Spring Boot app and a second service. A request id in the logs survived only the controller: it disappeared in @Async, CompletableFuture, virtual threads and the HTTP call, and half the anonymous orders were logged with another customer's email. Micrometer Tracing fixed some of it, not all. Measured, with the fixes."
 topics: ["java", "practices"]
 tags: ["logging", "observability", "tracing", "spring", "mdc"]
-related: ["secrets-in-logs", "virtual-threads-surprises", "exceptions-that-hide-the-real-cause", "metrics-tags-crash-the-app", "logs-you-never-got"]
+related: ["secrets-in-logs", "virtual-threads-surprises", "exceptions-that-hide-the-real-cause", "metrics-tags-crash-the-app", "logs-you-never-got", "parallel-stream-common-pool"]
 tested_with: ["Java 25", "Spring Boot 3.5", "Micrometer Tracing"]
 results:
   - value: "40"

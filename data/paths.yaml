@@ -12,6 +12,7 @@
     - hibernate-n-plus-one
     - where-in-thousands-of-ids
     - jpa-bulk-inserts
+    - hibernate-dirty-checking-slow-batch
     - uuid-primary-keys
     - offset-pagination-deep-pages
     - reading-big-tables-out-of-memory

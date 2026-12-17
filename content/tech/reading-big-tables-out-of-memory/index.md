@@ -6,7 +6,7 @@ slug: reading-big-tables-out-of-memory
 description: "Reading 2 million rows with JDBC and setFetchSize(1000) still loaded every row into memory first and failed with a 256 MB heap, because PostgreSQL's driver ignores the fetch size when autocommit is on. Inside a transaction, the same code used 37 MB and returned its first row in 5 ms. A Spring Data JPA Stream with a fetch size streamed from the database but still ran out of memory after 350,000 rows, read-only or not, until each entity was detached."
 topics: ["databases", "spring-jpa"]
 tags: ["postgresql", "jdbc", "hibernate", "jpa", "memory", "performance"]
-related: ["offset-pagination-deep-pages", "jpa-bulk-inserts", "oomkilled-but-the-heap-was-fine", "long-transactions-block-vacuum"]
+related: ["offset-pagination-deep-pages", "jpa-bulk-inserts", "oomkilled-but-the-heap-was-fine", "long-transactions-block-vacuum", "hibernate-dirty-checking-slow-batch"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18"]
 results:
   - value: "907 MB → 37 MB"

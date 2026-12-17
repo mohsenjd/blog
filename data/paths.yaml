@@ -8,6 +8,7 @@
     - connection-pool-leaks
     - transactional-surprises
     - db-locks-during-http-calls
+    - database-query-timeouts
     - open-in-view-holds-connections
     - hibernate-n-plus-one
     - where-in-thousands-of-ids

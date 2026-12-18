@@ -68,4 +68,5 @@
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine
+    - choosing-a-garbage-collector
     - jdk25-aot-cache-startup

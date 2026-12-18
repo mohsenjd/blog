@@ -6,7 +6,7 @@ slug: jdk25-aot-cache-startup
 description: "JDK 25's AOT cache took a Spring Boot app with JPA, Security and Actuator from 2.3 seconds to 0.85 seconds to healthy. I measured the fat jar vs the extracted jar, AppCDS vs the AOT cache, a cache trained with real traffic, and the things that silently switch the cache off: a rebuilt jar, ZGC, or a heap over 32 GB."
 topics: ["performance", "java"]
 tags: ["jdk25", "aot", "startup", "spring-boot", "cds"]
-related: ["health-checks-that-take-you-down", "load-testing-pitfalls", "oomkilled-but-the-heap-was-fine"]
+related: ["health-checks-that-take-you-down", "load-testing-pitfalls", "oomkilled-but-the-heap-was-fine", "choosing-a-garbage-collector"]
 tested_with: ["JDK 25.0.2", "Spring Boot 3.5"]
 results:
   - value: "2.3 s → 0.85 s"

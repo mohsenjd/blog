@@ -6,7 +6,7 @@ slug: parallel-stream-common-pool
 description: "I made 20 blocking 50 ms calls per request with parallelStream() and CompletableFuture.supplyAsync(). Alone, a request went from 1,073 ms to 161 ms. With 20 requests at once, parallelStream's slowest request took 4.8 s, worse than plain sequential code, supplyAsync took 2.2 s at the median, and an unrelated 1 ms task waited 2 seconds. All of them share one pool of 7 threads on 8 cores, and 1 thread on 2. Virtual threads: 53 ms."
 topics: ["java", "performance"]
 tags: ["concurrency", "forkjoinpool", "completablefuture", "streams", "virtual-threads"]
-related: ["virtual-threads-surprises", "async-unbounded-queue", "request-id-lost-in-logs"]
+related: ["virtual-threads-surprises", "async-unbounded-queue", "request-id-lost-in-logs", "flaky-tests-in-ci"]
 tested_with: ["JDK 25"]
 results:
   - value: "1,073 → 161 ms"

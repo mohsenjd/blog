@@ -6,7 +6,7 @@ slug: date-time-bugs
 description: "A date formatter that jumps a year ahead in late December, times that don't exist, times that happen twice, a nightly job that skips a day, and timestamps that shift five hours when the server moves. Eight time bugs, each reproduced in Java, Spring and PostgreSQL."
 topics: ["java", "databases"]
 tags: ["timezones", "daylight-saving", "spring", "postgresql"]
-related: ["foreign-keys-might-not-exist", "exceptions-that-hide-the-real-cause", "jackson-json-surprises"]
+related: ["foreign-keys-might-not-exist", "exceptions-that-hide-the-real-cause", "jackson-json-surprises", "flaky-tests-in-ci"]
 tested_with: ["JDK 25", "Spring Framework 6.2.7", "PostgreSQL 18"]
 ---
 

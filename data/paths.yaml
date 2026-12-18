@@ -55,6 +55,7 @@
   blurb: Code that compiles, passes the tests, and still breaks. From small Java mistakes to how the JVM starts, schedules and uses memory.
   posts:
     - java-bugs-code-review
+    - flaky-tests-in-ci
     - exceptions-that-hide-the-real-cause
     - date-time-bugs
     - jackson-json-surprises

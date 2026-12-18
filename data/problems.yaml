@@ -1,0 +1,170 @@
+# "Find by problem" page: symptoms, and the posts that explain them.
+# post: the post's folder name under content/tech. why: one line, specific to this symptom.
+- id: slow
+  title: It got slow
+  blurb: Requests or jobs take longer than they should, often only with real data.
+  posts:
+    - post: hibernate-n-plus-one
+      why: One page of 20 books ran 21 queries.
+    - post: hibernate-dirty-checking-slow-batch
+      why: A batch job slows down as it runs, because every query checks every loaded entity first.
+    - post: offset-pagination-deep-pages
+      why: Deep pages read and throw away every row before them.
+    - post: postgres-ignores-your-index
+      why: The index exists, but the query can't use it.
+    - post: uuid-primary-keys
+      why: Random UUID keys scatter inserts and reads across the whole index.
+    - post: jpa-bulk-inserts
+      why: Saving many rows one at a time, with a round trip for each.
+    - post: bigger-connection-pool-slower
+      why: More database connections made everything slower.
+    - post: parallel-stream-common-pool
+      why: Concurrency through one small shared thread pool, fine alone, slow under load.
+    - post: where-in-thousands-of-ids
+      why: Huge IN lists, and splitting them into many small queries.
+    - post: choosing-a-garbage-collector
+      why: The median is fine, but the slowest requests wait for garbage collection.
+    - post: regex-catastrophic-backtracking
+      why: A regular expression that keeps a CPU busy for over a minute.
+
+- id: hangs
+  title: The app hangs or stops answering
+  blurb: Requests wait, time out, or never come back, while the app looks alive.
+  posts:
+    - post: reading-thread-dumps
+      why: How to see what every thread is waiting for, in 30 seconds.
+    - post: connection-pool-leaks
+      why: Connections that never come back to the pool, until every request waits.
+    - post: open-in-view-holds-connections
+      why: A database connection held for the whole request, by default.
+    - post: db-locks-during-http-calls
+      why: A row lock held while waiting for another service.
+    - post: deadlocks-update-order
+      why: Two transactions waiting for each other's rows.
+    - post: health-checks-that-take-you-down
+      why: Health checks that restart the app or get stuck themselves.
+    - post: virtual-threads-surprises
+      why: Virtual threads that stop the connection pool from protecting the database.
+    - post: scheduled-jobs-run-late
+      why: One slow scheduled job blocking every other one.
+
+- id: duplicates
+  title: Something happened twice, or not at all
+  blurb: Duplicate orders, emails sent twice, updates that silently disappear.
+  posts:
+    - post: double-click-two-orders
+      why: Checking first doesn't stop two requests from both inserting.
+    - post: postgres-job-queue-skip-locked
+      why: Workers taking the same job from a table.
+    - post: optimistic-locking-lost-updates
+      why: Two edits, both told they succeeded, one lost.
+    - post: second-instance-surprises
+      why: Scheduled jobs and in-memory state, once per instance.
+    - post: scheduled-jobs-run-late
+      why: Jobs that catch up by running many times in a row, or skip a run.
+    - post: transactional-surprises
+      why: Rollbacks that don't happen, and commits that do.
+    - post: where-in-thousands-of-ids
+      why: Splitting a list of ids into chunks returned duplicate rows.
+
+- id: memory
+  title: It ran out of memory
+  blurb: OutOfMemoryError, or the container was killed while the heap looked fine.
+  posts:
+    - post: oomkilled-but-the-heap-was-fine
+      why: Where a Java process uses memory outside the heap.
+    - post: reading-big-tables-out-of-memory
+      why: Reading a big table loads all of it, even with a fetch size.
+    - post: cacheable-surprises
+      why: A cache with no size limit.
+    - post: async-unbounded-queue
+      why: A background queue that never says no.
+    - post: tiny-requests-big-damage
+      why: Small requests that make the app use huge amounts of memory or CPU.
+    - post: metrics-tags-crash-the-app
+      why: One metric tag per customer.
+
+- id: load
+  title: It falls over under load
+  blurb: Fine in normal traffic, failing during peaks, deploys or a slow dependency.
+  posts:
+    - post: retries-make-outages-worse
+      why: Retries that keep a short slowdown going.
+    - post: cache-stampede
+      why: Hundreds of requests rebuilding the same cache entry at once.
+    - post: rate-limiting-algorithms
+      why: Rate limits that let bursts through, or reject normal users.
+    - post: apache-httpclient-defaults
+      why: Two connections per host, and timeouts that never fire.
+    - post: running-out-of-ports
+      why: Every outgoing call failing, with a healthy backend.
+    - post: database-query-timeouts
+      why: Timeouts that stop waiting but leave the query running.
+    - post: graceful-shutdown-dropped-requests
+      why: Failed requests on every deploy, with graceful shutdown on.
+    - post: load-testing-pitfalls
+      why: Load tests whose results don't describe real users.
+
+- id: database
+  title: The database is struggling
+  blurb: Locks, growing tables, missing constraints and migrations.
+  posts:
+    - post: long-transactions-block-vacuum
+      why: One idle transaction stops PostgreSQL from cleaning up.
+    - post: migrations-that-lock-production
+      why: Schema changes that block every query on a table.
+    - post: foreign-keys-might-not-exist
+      why: Foreign keys in the migration files, but not in the database.
+    - post: deadlocks-update-order
+      why: Deadlocks from updating rows in a different order.
+    - post: postgres-job-queue-skip-locked
+      why: A table used as a queue, and the locking that makes it work.
+
+- id: wrong-data
+  title: The data looks wrong
+  blurb: Wrong times, odd JSON, entities that compare strangely.
+  posts:
+    - post: date-time-bugs
+      why: Dates and times that shift, overflow or compare wrongly.
+    - post: jackson-json-surprises
+      why: JSON that changes without anyone changing the code.
+    - post: jpa-equals-hashcode
+      why: Entities that can't be found in their own set.
+    - post: java-bugs-code-review
+      why: Small Java mistakes that compile and still break.
+    - post: foreign-keys-might-not-exist
+      why: Orphan rows, and what Hibernate does with them.
+
+- id: blind
+  title: I can't see what happened
+  blurb: Logs, metrics and errors that don't show the real problem.
+  posts:
+    - post: exceptions-that-hide-the-real-cause
+      why: Errors whose real cause is lost on the way to the log.
+    - post: logs-you-never-got
+      why: Log lines that were dropped, blocked or cut.
+    - post: request-id-lost-in-logs
+      why: A request id that disappears in background threads.
+    - post: error-rate-says-zero
+      why: Failures the error rate never counts.
+    - post: averages-hide-the-outage
+      why: Latency graphs that hide slow requests.
+    - post: finding-hot-spots-with-jfr
+      why: Finding where the time goes, with Java Flight Recorder.
+    - post: secrets-in-logs
+      why: Passwords and tokens that end up in logs.
+
+- id: before-production
+  title: Catching it before production
+  blurb: Tests, reviews and checks that miss problems, and how to make them find them.
+  posts:
+    - post: flaky-tests-in-ci
+      why: Tests that pass on one machine and fail in CI.
+    - post: load-testing-pitfalls
+      why: Load tests that hide the problem they're looking for.
+    - post: code-reviews-people-act-on
+      why: Review comments that lead to changes.
+    - post: java-bugs-code-review
+      why: Bugs worth looking for in every review.
+    - post: jdk25-aot-cache-startup
+      why: Faster startup, and the check that catches a broken cache.

@@ -28,16 +28,14 @@
 
   {{ if $posts }}
   <section aria-labelledby="posts-heading">
-    <h2 class="label" id="posts-heading">All posts</h2>
-    <div class="filters" role="group" aria-label="Filter posts by topic" data-filters hidden>
-      <button type="button" data-topic="" aria-pressed="true">All <span class="count">{{ len $posts }}</span></button>
-      {{ range site.Taxonomies.topics.ByCount }}
-        <button type="button" data-topic="{{ .Page.Data.Term }}" aria-pressed="false">{{ .Page.Title }} <span class="count">{{ .Count }}</span></button>
-      {{ end }}
-    </div>
-    <div data-cards>
-      {{ partial "month-list.html" $posts }}
-    </div>
+    <h2 class="label" id="posts-heading">Latest posts</h2>
+    <ul class="post-list">
+      {{- range first 8 $posts.ByDate.Reverse }}<li>{{ partial "post-item.html" . }}</li>{{ end }}
+    </ul>
+    <p class="more-links">
+      <a href="{{ "/posts/" | relURL }}">All {{ len $posts }} posts, by topic →</a>
+      <a href="{{ "/problems/" | relURL }}">Find by problem →</a>
+    </p>
   </section>
   {{ else }}
   <p class="meta">No posts yet.</p>

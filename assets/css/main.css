@@ -234,6 +234,7 @@ main { flex: 1; }
   align-items: center;
   min-height: 44px;
   padding: 0 0.6rem;
+  white-space: nowrap;
   color: var(--muted);
   text-decoration: none;
 }
@@ -1294,4 +1295,32 @@ kbd {
   .tab-panel[hidden] { display: block !important; }
   .tabs-ready .tab-label { display: block; }
   .code-block.is-folded pre { max-height: none; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ---------- all posts (by topic) and find by problem ---------- */
+.jump-nav { margin: 0 0 1.5rem; font-family: var(--font-sans); font-size: 0.85rem; }
+.jump-nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+.jump-nav a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.75rem;
+  color: var(--text); text-decoration: none;
+  border: 1px solid var(--border); border-radius: 999px;
+}
+.jump-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.jump-nav .count { margin-left: 0.35rem; font-size: 0.85em; color: var(--muted); }
+.topic-group, .problem-group { margin: 0 0 2.25rem; scroll-margin-top: 1rem; }
+.topic-group-title { margin: 0 0 0.3rem; font-size: 1.25rem; }
+.topic-group-title a { color: var(--text); text-decoration: none; }
+.topic-group-title a:hover { color: var(--accent); }
+.topic-group-title .count { margin-left: 0.2rem; font-size: 0.75em; font-weight: 400; color: var(--muted); }
+.topic-group-desc { margin: 0 0 0.75rem; font-size: 0.95rem; color: var(--muted); }
+.problem-why { margin: 0 0 0.3rem; font-size: 0.95rem; line-height: 1.5; }
+.more-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: -0.5rem 0 2rem; font-family: var(--font-sans); font-weight: 600; }
+.more-links a { color: var(--accent); text-decoration: none; }
+.more-links a:hover { text-decoration: underline; }
+@media (max-width: 480px) {
+  .nav-links { font-size: 0.85rem; }
+  .nav-links a { padding: 0 0.4rem; }
+}
+@media (max-width: 400px) {
+  .nav-links .nav-optional { display: none; }
 }

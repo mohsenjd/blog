@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "tech" }}
+<div class="container">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    <p class="meta">{{ len $posts }} posts, grouped by their main topic, newest first. Looking for a fix? <a href="{{ "/problems/" | relURL }}">Find by problem</a>.</p>
+  </header>
+
+  {{- $groups := slice }}
+  {{- range site.Taxonomies.topics.ByCount }}{{ $groups = $groups | append .Page }}{{ end }}
+  {{- $groups = sort $groups "Weight" }}
+
+  <nav class="jump-nav" aria-label="Jump to a topic">
+    <ul>
+      {{- range $groups }}
+      {{- $t := .Data.Term }}
+      {{- $main := slice }}{{ range $posts }}{{ if eq (index .Params.topics 0) $t }}{{ $main = $main | append . }}{{ end }}{{ end }}
+      {{- if $main }}<li><a href="#topic-{{ $t }}">{{ .Title }} <span class="count">{{ len $main }}</span></a></li>{{ end }}
+      {{- end }}
+    </ul>
+  </nav>
+
+  {{- range $groups }}
+  {{- $t := .Data.Term }}
+  {{- $main := slice }}{{ range $posts.ByDate.Reverse }}{{ if eq (index .Params.topics 0) $t }}{{ $main = $main | append . }}{{ end }}{{ end }}
+  {{- if $main }}
+  <section class="topic-group" id="topic-{{ $t }}" aria-labelledby="topic-{{ $t }}-heading">
+    <h2 class="topic-group-title" id="topic-{{ $t }}-heading"><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len $main }}</span></h2>
+    {{ with .Description }}<p class="topic-group-desc">{{ . }}</p>{{ end }}
+    <ul class="post-list compact">
+      {{- range $main }}<li>{{ partial "post-item.html" (dict "page" . "desc" false) }}</li>{{ end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{- end }}
+</div>
+{{ end }}

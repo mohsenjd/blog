@@ -16,6 +16,7 @@
     - hibernate-dirty-checking-slow-batch
     - uuid-primary-keys
     - offset-pagination-deep-pages
+    - count-star-is-slow
     - reading-big-tables-out-of-memory
     - long-transactions-block-vacuum
     - postgres-ignores-your-index

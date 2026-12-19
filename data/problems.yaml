@@ -10,6 +10,8 @@
       why: A batch job slows down as it runs, because every query checks every loaded entity first.
     - post: offset-pagination-deep-pages
       why: Deep pages read and throw away every row before them.
+    - post: count-star-is-slow
+      why: The page loads in under 1 ms, but the total count above it reads millions of rows.
     - post: postgres-ignores-your-index
       why: The index exists, but the query can't use it.
     - post: uuid-primary-keys
@@ -119,6 +121,8 @@
       why: Deadlocks from updating rows in a different order.
     - post: postgres-job-queue-skip-locked
       why: A table used as a queue, and the locking that makes it work.
+    - post: count-star-is-slow
+      why: Counts that get slower as rows change, and estimates that guess wrong.
 
 - id: wrong-data
   title: The data looks wrong

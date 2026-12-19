@@ -27,6 +27,7 @@
     - prepared-statement-generic-plans
     - jsonb-indexes-and-updates
     - optimistic-locking-lost-updates
+    - write-skew-isolation-levels
     - deadlocks-update-order
     - postgres-job-queue-skip-locked
     - migrations-that-lock-production

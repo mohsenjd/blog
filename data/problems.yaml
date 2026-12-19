@@ -72,6 +72,8 @@
   title: Something happened twice, or not at all
   blurb: Duplicate orders, emails sent twice, updates that silently disappear.
   posts:
+    - post: write-skew-isolation-levels
+      why: Two requests both checked the limit first, and both got through.
     - post: double-click-two-orders
       why: Checking first doesn't stop two requests from both inserting.
     - post: soft-delete-surprises
@@ -166,6 +168,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: write-skew-isolation-levels
+      why: A customer ended up with 4 reservations under a limit of 3, with no error.
     - post: soft-delete-surprises
       why: Deleted rows still show up in native queries, and links to them throw or turn null.
     - post: date-time-bugs

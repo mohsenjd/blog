@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: postgres-text-search
+      why: A search box that reads the whole table, and matches art inside party.
     - post: index-write-cost
       why: Inserts took 4 times as long with 9 indexes as with 1.
     - post: exception-cost
@@ -168,6 +170,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: postgres-text-search
+      why: Searching for art finds party and heart, and mystery misses mysteries.
     - post: write-skew-isolation-levels
       why: A customer ended up with 4 reservations under a limit of 3, with no error.
     - post: soft-delete-surprises

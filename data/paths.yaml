@@ -26,6 +26,7 @@
     - postgres-ignores-your-index
     - prepared-statement-generic-plans
     - jsonb-indexes-and-updates
+    - postgres-text-search
     - optimistic-locking-lost-updates
     - write-skew-isolation-levels
     - deadlocks-update-order

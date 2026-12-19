@@ -6,7 +6,7 @@ slug: index-write-cost
 description: "I inserted a million books into PostgreSQL 18 with 1 to 9 indexes. With 9, inserts took 4.3 times as long and wrote 4.1 times as much WAL. Then I updated 100,000 rows at a time. When the changed column wasn't indexed, 81–88% of updates were HOT and touched no index at all. When it was an indexed updated_at column, 0% were, each round took 3.5 times as long, and the indexes grew 46% in three rounds."
 topics: ["databases", "performance"]
 tags: ["postgresql", "indexes", "hot-updates", "wal", "fillfactor"]
-related: ["uuid-primary-keys", "jpa-bulk-inserts", "postgres-ignores-your-index"]
+related: ["uuid-primary-keys", "jpa-bulk-inserts", "postgres-ignores-your-index", "postgres-text-search"]
 tested_with: ["PostgreSQL 18"]
 results:
   - value: "4.3×"

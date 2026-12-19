@@ -6,7 +6,7 @@ slug: jsonb-indexes-and-updates
 description: "I put one million books' attributes in a PostgreSQL 18 JSONB column and tried four indexes. A GIN index sped up @> queries but did nothing for ->> comparisons or number ranges, which needed expression B-tree indexes. GIN made inserts 3 times slower. Changing one key in an 8 KB document took 46 times longer than changing a normal column, and wrote about 40 times more WAL."
 topics: ["databases", "performance"]
 tags: ["postgresql", "jsonb", "indexes", "gin", "wal"]
-related: ["postgres-ignores-your-index", "count-star-is-slow", "jackson-json-surprises"]
+related: ["postgres-ignores-your-index", "count-star-is-slow", "jackson-json-surprises", "postgres-text-search"]
 tested_with: ["PostgreSQL 18"]
 results:
   - value: "0 of 3"

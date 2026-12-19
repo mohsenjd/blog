@@ -12,6 +12,8 @@
       why: Deep pages read and throw away every row before them.
     - post: count-star-is-slow
       why: The page loads in under 1 ms, but the total count above it reads millions of rows.
+    - post: jsonb-indexes-and-updates
+      why: A GIN index on a JSONB column, and queries on it that still read the whole table.
     - post: postgres-ignores-your-index
       why: The index exists, but the query can't use it.
     - post: uuid-primary-keys
@@ -123,6 +125,8 @@
       why: A table used as a queue, and the locking that makes it work.
     - post: count-star-is-slow
       why: Counts that get slower as rows change, and estimates that guess wrong.
+    - post: jsonb-indexes-and-updates
+      why: Changing one key in a big JSONB document rewrites all of it.
 
 - id: wrong-data
   title: The data looks wrong

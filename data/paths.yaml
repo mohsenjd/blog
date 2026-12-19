@@ -20,6 +20,7 @@
     - reading-big-tables-out-of-memory
     - long-transactions-block-vacuum
     - postgres-ignores-your-index
+    - jsonb-indexes-and-updates
     - optimistic-locking-lost-updates
     - deadlocks-update-order
     - postgres-job-queue-skip-locked

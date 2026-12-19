@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: deleting-old-rows
+      why: Right after a big DELETE, a query that took under 1 ms took 1.4 seconds.
     - post: hibernate-n-plus-one
       why: One page of 20 books ran 21 queries.
     - post: hibernate-dirty-checking-slow-batch
@@ -121,6 +123,8 @@
   title: The database is struggling
   blurb: Locks, growing tables, missing constraints and migrations.
   posts:
+    - post: deleting-old-rows
+      why: Deleting half the table freed no disk space, and dropping a partition blocked queries.
     - post: database-restart-connection-pool
       why: The database restarted, and the app came back 4 to 5 seconds after it.
     - post: long-transactions-block-vacuum

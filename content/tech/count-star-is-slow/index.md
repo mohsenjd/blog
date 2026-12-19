@@ -6,7 +6,7 @@ slug: count-star-is-slow
 description: "On a 5-million-row PostgreSQL 18 table, fetching a page of 20 rows took 0.6 ms, and counting the matching rows for the \"3,500,000 results\" label took 350 ms. VACUUM made the count about 11 times faster by allowing an index-only scan, and updating 0.5% of the rows made it about twice as slow again. The planner's estimate came back in under 1 ms but was wrong by up to 73,000 rows when two columns were related. Counting only up to 1,001 took 0.6 ms, except when nothing matched, where it was slower than the full count."
 topics: ["databases", "performance"]
 tags: ["postgresql", "count", "pagination", "vacuum", "statistics"]
-related: ["offset-pagination-deep-pages", "postgres-ignores-your-index", "long-transactions-block-vacuum", "jsonb-indexes-and-updates"]
+related: ["offset-pagination-deep-pages", "postgres-ignores-your-index", "long-transactions-block-vacuum", "jsonb-indexes-and-updates", "deleting-old-rows"]
 tested_with: ["PostgreSQL 18"]
 results:
   - value: "0.6 ms vs 350 ms"

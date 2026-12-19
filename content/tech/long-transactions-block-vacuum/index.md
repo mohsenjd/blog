@@ -6,7 +6,7 @@ slug: long-transactions-block-vacuum
 description: "An idle transaction that had read from one table stopped VACUUM from cleaning up a different, busy table. In two minutes, 10,000 rows took 166 MB, 3.3 million dead rows piled up, writes halved and full scans got more than 100 times slower. VACUUM fixed nothing until the transaction ended, and the table stayed 166 MB afterwards. Which transactions do this, which don't, and the two settings that end them."
 topics: ["databases"]
 tags: ["postgresql", "vacuum", "transactions", "performance", "jdbc"]
-related: ["reading-big-tables-out-of-memory", "transactional-surprises", "migrations-that-lock-production", "postgres-job-queue-skip-locked", "database-query-timeouts", "count-star-is-slow"]
+related: ["reading-big-tables-out-of-memory", "transactional-surprises", "migrations-that-lock-production", "postgres-job-queue-skip-locked", "database-query-timeouts", "count-star-is-slow", "deleting-old-rows"]
 tested_with: ["JDK 25", "PostgreSQL 18"]
 results:
   - value: "712 kB → 166 MB"

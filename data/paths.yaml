@@ -26,6 +26,7 @@
     - postgres-job-queue-skip-locked
     - migrations-that-lock-production
     - foreign-keys-might-not-exist
+    - soft-delete-surprises
 - id: busy
   title: When traffic gets real
   blurb: Retries, caches, HTTP clients and extra instances. What changes when many requests arrive at once.

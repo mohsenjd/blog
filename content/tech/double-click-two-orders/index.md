@@ -6,7 +6,7 @@ slug: double-click-two-orders
 description: "I sent 100 double clicks to a Spring Boot order API. The plain version created 200 orders. Checking for an existing order first still let 37 to 44 duplicates through, and 82 with two instances. An idempotency key backed by a unique constraint created exactly 100, every time. Here's the experiment and the fix."
 topics: ["databases", "practices"]
 tags: ["idempotency", "postgresql", "spring", "concurrency", "rest"]
-related: ["second-instance-surprises", "optimistic-locking-lost-updates", "apache-httpclient-defaults", "retries-make-outages-worse", "deadlocks-update-order", "postgres-job-queue-skip-locked"]
+related: ["second-instance-surprises", "optimistic-locking-lost-updates", "apache-httpclient-defaults", "retries-make-outages-worse", "deadlocks-update-order", "postgres-job-queue-skip-locked", "soft-delete-surprises"]
 tested_with: ["Spring Boot 3.5", "PostgreSQL 18"]
 results:
   - value: "200"

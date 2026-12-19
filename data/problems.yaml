@@ -58,6 +58,8 @@
   posts:
     - post: double-click-two-orders
       why: Checking first doesn't stop two requests from both inserting.
+    - post: soft-delete-surprises
+      why: A deleted customer can't sign up again, or two active customers share one email.
     - post: postgres-job-queue-skip-locked
       why: Workers taking the same job from a table.
     - post: optimistic-locking-lost-updates
@@ -132,6 +134,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: soft-delete-surprises
+      why: Deleted rows still show up in native queries, and links to them throw or turn null.
     - post: date-time-bugs
       why: Dates and times that shift, overflow or compare wrongly.
     - post: jackson-json-surprises

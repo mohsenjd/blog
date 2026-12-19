@@ -6,6 +6,7 @@
   posts:
     - bigger-connection-pool-slower
     - connection-pool-leaks
+    - database-restart-connection-pool
     - transactional-surprises
     - db-locks-during-http-calls
     - database-query-timeouts

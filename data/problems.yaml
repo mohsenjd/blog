@@ -35,6 +35,8 @@
   title: The app hangs or stops answering
   blurb: Requests wait, time out, or never come back, while the app looks alive.
   posts:
+    - post: database-restart-connection-pool
+      why: During a database outage, every request waits up to 30 seconds for a connection.
     - post: completablefuture-timeouts
       why: The timeout fired, but the work kept running and holding its thread.
     - post: reading-thread-dumps
@@ -119,6 +121,8 @@
   title: The database is struggling
   blurb: Locks, growing tables, missing constraints and migrations.
   posts:
+    - post: database-restart-connection-pool
+      why: The database restarted, and the app came back 4 to 5 seconds after it.
     - post: long-transactions-block-vacuum
       why: One idle transaction stops PostgreSQL from cleaning up.
     - post: migrations-that-lock-production

@@ -6,7 +6,7 @@ slug: health-checks-that-take-you-down
 description: "A liveness probe that checks the database, restarts that turn a short outage into a long one, a health check stuck waiting for the connection pool, a check of another service with no timeout, and a slow startup that never finishes. Five ways health checks cause outages, each reproduced with Spring Boot and PostgreSQL."
 topics: ["performance", "practices"]
 tags: ["spring", "health-checks", "kubernetes", "hikaricp", "postgresql"]
-related: ["second-instance-surprises", "apache-httpclient-defaults", "load-testing-pitfalls", "oomkilled-but-the-heap-was-fine", "metrics-tags-crash-the-app", "error-rate-says-zero", "jdk25-aot-cache-startup", "graceful-shutdown-dropped-requests"]
+related: ["second-instance-surprises", "apache-httpclient-defaults", "load-testing-pitfalls", "oomkilled-but-the-heap-was-fine", "metrics-tags-crash-the-app", "error-rate-says-zero", "jdk25-aot-cache-startup", "graceful-shutdown-dropped-requests", "database-restart-connection-pool"]
 tested_with: ["Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18"]
 ---
 

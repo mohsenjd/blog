@@ -64,6 +64,7 @@
     - java-bugs-code-review
     - flaky-tests-in-ci
     - exceptions-that-hide-the-real-cause
+    - exception-cost
     - date-time-bugs
     - jackson-json-surprises
     - jpa-equals-hashcode

@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: exception-cost
+      why: Parsing with try/catch got 15 times slower when half the input was invalid.
     - post: prepared-statement-generic-plans
       why: Fast in psql, but 50 times slower from the app on some connections.
     - post: hibernate-cartesian-product
@@ -106,6 +108,8 @@
   title: It falls over under load
   blurb: Fine in normal traffic, failing during peaks, deploys or a slow dependency.
   posts:
+    - post: exception-cost
+      why: When every request fails, building and logging stack traces costs CPU too.
     - post: completablefuture-timeouts
       why: A 3-second slowdown fills the thread pool with jobs nobody is waiting for.
     - post: retries-make-outages-worse

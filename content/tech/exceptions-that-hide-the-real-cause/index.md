@@ -6,7 +6,7 @@ slug: exceptions-that-hide-the-real-cause
 description: "Rethrowing without the cause, logging only getMessage(), return in finally, tasks that fail silently, and a JVM optimisation that deletes stack traces. Eight ways the real error disappears, each reproduced with a tiny Java program, plus how to keep it."
 topics: ["java"]
 tags: ["exceptions", "logging", "slf4j", "debugging"]
-related: ["java-bugs-code-review", "code-reviews-people-act-on", "secrets-in-logs", "regex-catastrophic-backtracking", "request-id-lost-in-logs"]
+related: ["java-bugs-code-review", "code-reviews-people-act-on", "secrets-in-logs", "regex-catastrophic-backtracking", "request-id-lost-in-logs", "exception-cost"]
 tested_with: ["JDK 25", "SLF4J 2.0.17", "Logback 1.5.18"]
 ---
 

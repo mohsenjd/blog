@@ -43,6 +43,8 @@
   title: The app hangs or stops answering
   blurb: Requests wait, time out, or never come back, while the app looks alive.
   posts:
+    - post: overload-queue-or-reject
+      why: Every request waits in a queue behind thousands whose clients already gave up.
     - post: database-restart-connection-pool
       why: During a database outage, every request waits up to 30 seconds for a connection.
     - post: completablefuture-timeouts
@@ -108,6 +110,8 @@
   title: It falls over under load
   blurb: Fine in normal traffic, failing during peaks, deploys or a slow dependency.
   posts:
+    - post: overload-queue-or-reject
+      why: A 10-second spike, and requests kept failing for 8 to 10 seconds after it ended.
     - post: exception-cost
       why: When every request fails, building and logging stack traces costs CPU too.
     - post: completablefuture-timeouts

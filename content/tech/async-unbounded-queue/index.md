@@ -6,7 +6,7 @@ slug: async-unbounded-queue
 description: "Spring Boot's default @Async executor has 8 threads and a queue with no limit. Sending 300 emails per second to a method that handles 150 queued 9,000 of them in a minute, with a 58-second wait at the end, a growing heap and no error. Setting max-size did nothing, setting only queue-capacity let the threads grow to 56 instead, and on shutdown, 3,427 queued emails were dropped with one INFO log line."
 topics: ["java", "performance"]
 tags: ["spring-boot", "async", "executor", "concurrency", "virtual-threads", "backpressure"]
-related: ["virtual-threads-surprises", "scheduled-jobs-run-late", "graceful-shutdown-dropped-requests", "cacheable-surprises", "parallel-stream-common-pool", "completablefuture-timeouts"]
+related: ["virtual-threads-surprises", "scheduled-jobs-run-late", "graceful-shutdown-dropped-requests", "cacheable-surprises", "parallel-stream-common-pool", "completablefuture-timeouts", "overload-queue-or-reject"]
 tested_with: ["JDK 25", "Spring Boot 3.5"]
 results:
   - value: "58 s"

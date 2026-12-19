@@ -36,6 +36,7 @@
   blurb: Retries, caches, HTTP clients and extra instances. What changes when many requests arrive at once.
   posts:
     - load-testing-pitfalls
+    - overload-queue-or-reject
     - retries-make-outages-worse
     - rate-limiting-algorithms
     - cache-stampede

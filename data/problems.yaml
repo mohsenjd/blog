@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: prepared-statement-generic-plans
+      why: Fast in psql, but 50 times slower from the app on some connections.
     - post: hibernate-cartesian-product
       why: Join-fetching three collections returned 1,000,000 rows for 1,000 books.
     - post: deleting-old-rows
@@ -127,6 +129,8 @@
   title: The database is struggling
   blurb: Locks, growing tables, missing constraints and migrations.
   posts:
+    - post: prepared-statement-generic-plans
+      why: A prepared statement switched to one plan for all values, and it was a full scan.
     - post: deleting-old-rows
       why: Deleting half the table freed no disk space, and dropping a partition blocked queries.
     - post: database-restart-connection-pool

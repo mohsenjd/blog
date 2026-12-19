@@ -6,7 +6,7 @@ slug: database-query-timeouts
 description: "I gave an 8-second PostgreSQL query five different 2-second timeouts from Java. The driver's socketTimeout returned after 2 s, but the query ran on the server for the full 8 s and the connection was broken. setQueryTimeout and statement_timeout stopped it at 2 s and kept the connection usable. Spring's transaction timeout cancelled a slow query, but let a transaction that spent 3 s in Java after its last query commit without any error."
 topics: ["databases", "practices"]
 tags: ["postgresql", "jdbc", "timeouts", "spring", "transactions"]
-related: ["db-locks-during-http-calls", "apache-httpclient-defaults", "long-transactions-block-vacuum", "completablefuture-timeouts", "database-restart-connection-pool"]
+related: ["db-locks-during-http-calls", "apache-httpclient-defaults", "long-transactions-block-vacuum", "completablefuture-timeouts", "database-restart-connection-pool", "prepared-statement-generic-plans"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "PostgreSQL 18", "pgjdbc 42.7"]
 results:
   - value: "2 s vs 8 s"

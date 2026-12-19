@@ -23,6 +23,7 @@
     - long-transactions-block-vacuum
     - deleting-old-rows
     - postgres-ignores-your-index
+    - prepared-statement-generic-plans
     - jsonb-indexes-and-updates
     - optimistic-locking-lost-updates
     - deadlocks-update-order

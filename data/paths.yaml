@@ -12,6 +12,7 @@
     - database-query-timeouts
     - open-in-view-holds-connections
     - hibernate-n-plus-one
+    - hibernate-cartesian-product
     - where-in-thousands-of-ids
     - jpa-bulk-inserts
     - hibernate-dirty-checking-slow-batch

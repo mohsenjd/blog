@@ -6,7 +6,7 @@ slug: where-in-thousands-of-ids
 description: "I looked up thousands of ids in a 1-million-row PostgreSQL table from JDBC. An IN list with 65,536 parameters failed before reaching the database. = ANY with an array handled 200,000 ids in 81 ms. Splitting into chunks of 1,000 was up to 3.7× slower and returned 18,622 duplicate rows. And 200 different list sizes left 200 prepared statements and 11 MB of memory on the database connection."
 topics: ["databases", "performance"]
 tags: ["postgresql", "jdbc", "sql", "prepared-statements", "hibernate"]
-related: ["hibernate-n-plus-one", "postgres-ignores-your-index", "jpa-bulk-inserts", "uuid-primary-keys"]
+related: ["hibernate-n-plus-one", "postgres-ignores-your-index", "jpa-bulk-inserts", "uuid-primary-keys", "hibernate-cartesian-product"]
 tested_with: ["JDK 25", "PostgreSQL 18", "pgjdbc 42.7"]
 results:
   - value: "65,536"

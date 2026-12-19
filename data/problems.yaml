@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: hibernate-cartesian-product
+      why: Join-fetching three collections returned 1,000,000 rows for 1,000 books.
     - post: deleting-old-rows
       why: Right after a big DELETE, a query that took under 1 ms took 1.4 seconds.
     - post: hibernate-n-plus-one
@@ -83,6 +85,8 @@
   title: It ran out of memory
   blurb: OutOfMemoryError, or the container was killed while the heap looked fine.
   posts:
+    - post: hibernate-cartesian-product
+      why: One query allocated 820 MB to load 35,000 child rows.
     - post: oomkilled-but-the-heap-was-fine
       why: Where a Java process uses memory outside the heap.
     - post: reading-big-tables-out-of-memory

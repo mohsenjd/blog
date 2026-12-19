@@ -6,7 +6,7 @@ slug: jpa-bulk-inserts
 description: "Saving 100,000 books with Spring Data's saveAll took 174 seconds over a 1 ms network with IDENTITY ids, and hibernate.jdbc.batch_size changed nothing. Sequence ids with batching took 4 seconds. An allocationSize of 1 or a UUID set in the constructor brought it back to 93 seconds, each for a different reason. I measured each case, plus flush and clear, JDBC batches and COPY."
 topics: ["spring-jpa", "databases"]
 tags: ["hibernate", "jpa", "postgresql", "jdbc", "performance"]
-related: ["hibernate-n-plus-one", "optimistic-locking-lost-updates", "bigger-connection-pool-slower", "offset-pagination-deep-pages", "reading-big-tables-out-of-memory", "where-in-thousands-of-ids", "uuid-primary-keys", "hibernate-dirty-checking-slow-batch"]
+related: ["hibernate-n-plus-one", "optimistic-locking-lost-updates", "bigger-connection-pool-slower", "offset-pagination-deep-pages", "reading-big-tables-out-of-memory", "where-in-thousands-of-ids", "uuid-primary-keys", "hibernate-dirty-checking-slow-batch", "index-write-cost"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18"]
 results:
   - value: "174 s → 4 s"

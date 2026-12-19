@@ -17,6 +17,7 @@
     - jpa-bulk-inserts
     - hibernate-dirty-checking-slow-batch
     - uuid-primary-keys
+    - index-write-cost
     - offset-pagination-deep-pages
     - count-star-is-slow
     - reading-big-tables-out-of-memory

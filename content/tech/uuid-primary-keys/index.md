@@ -6,7 +6,7 @@ slug: uuid-primary-keys
 description: "I inserted 5 million rows into PostgreSQL 18 with bigint, random UUID (v4) and time-ordered UUID (v7) primary keys, with a 64 MB cache. Random UUIDs read 1.5 million index pages during the inserts, left the index 71% full and 27% bigger than with v7, and made reading the 10,000 newest rows take 841 ms instead of 9 ms. UUIDv7 behaved almost like bigint, apart from its size."
 topics: ["databases", "performance"]
 tags: ["postgresql", "uuid", "indexes", "primary-keys", "btree"]
-related: ["jpa-bulk-inserts", "postgres-ignores-your-index", "where-in-thousands-of-ids"]
+related: ["jpa-bulk-inserts", "postgres-ignores-your-index", "where-in-thousands-of-ids", "index-write-cost"]
 tested_with: ["PostgreSQL 18"]
 results:
   - value: "841 ms vs 9 ms"

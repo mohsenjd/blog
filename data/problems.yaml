@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: index-write-cost
+      why: Inserts took 4 times as long with 9 indexes as with 1.
     - post: exception-cost
       why: Parsing with try/catch got 15 times slower when half the input was invalid.
     - post: prepared-statement-generic-plans
@@ -137,6 +139,8 @@
   title: The database is struggling
   blurb: Locks, growing tables, missing constraints and migrations.
   posts:
+    - post: index-write-cost
+      why: One indexed updated_at column made every update write to all 9 indexes.
     - post: prepared-statement-generic-plans
       why: A prepared statement switched to one plan for all values, and it was a full scan.
     - post: deleting-old-rows

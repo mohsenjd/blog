@@ -68,6 +68,7 @@
     - scheduled-jobs-run-late
     - virtual-threads-surprises
     - async-unbounded-queue
+    - completablefuture-timeouts
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine

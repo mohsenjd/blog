@@ -35,6 +35,8 @@
   title: The app hangs or stops answering
   blurb: Requests wait, time out, or never come back, while the app looks alive.
   posts:
+    - post: completablefuture-timeouts
+      why: The timeout fired, but the work kept running and holding its thread.
     - post: reading-thread-dumps
       why: How to see what every thread is waiting for, in 30 seconds.
     - post: connection-pool-leaks
@@ -94,6 +96,8 @@
   title: It falls over under load
   blurb: Fine in normal traffic, failing during peaks, deploys or a slow dependency.
   posts:
+    - post: completablefuture-timeouts
+      why: A 3-second slowdown fills the thread pool with jobs nobody is waiting for.
     - post: retries-make-outages-worse
       why: Retries that keep a short slowdown going.
     - post: cache-stampede

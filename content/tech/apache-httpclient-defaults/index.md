@@ -6,7 +6,7 @@ slug: apache-httpclient-defaults
 description: "Two connections per host, timeouts that never fire, settings that are silently ignored, and surprise retries. What Apache HttpClient really does out of the box, measured."
 topics: ["java", "performance"]
 tags: ["apache-httpclient", "connection-pool", "timeouts", "http"]
-related: ["db-locks-during-http-calls", "load-testing-pitfalls", "secrets-in-logs", "health-checks-that-take-you-down", "double-click-two-orders", "retries-make-outages-worse", "running-out-of-ports", "database-query-timeouts"]
+related: ["db-locks-during-http-calls", "load-testing-pitfalls", "secrets-in-logs", "health-checks-that-take-you-down", "double-click-two-orders", "retries-make-outages-worse", "running-out-of-ports", "database-query-timeouts", "completablefuture-timeouts"]
 tested_with: ["JDK 25", "Apache HttpClient 4.5.14 and 5.4.4"]
 ---
 

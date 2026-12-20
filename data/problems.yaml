@@ -74,6 +74,8 @@
   title: Something happened twice, or not at all
   blurb: Duplicate orders, emails sent twice, updates that silently disappear.
   posts:
+    - post: thread-safe-collections-arent-thread-safe-code
+      why: A cache ran its loader 8 times per key instead of once.
     - post: write-skew-isolation-levels
       why: Two requests both checked the limit first, and both got through.
     - post: double-click-two-orders
@@ -170,6 +172,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: thread-safe-collections-arent-thread-safe-code
+      why: Counts came out 4 percent low from a thread-safe map, with no error.
     - post: postgres-text-search
       why: Searching for art finds party and heart, and mystery misses mysteries.
     - post: write-skew-isolation-levels

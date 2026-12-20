@@ -78,6 +78,7 @@
     - virtual-threads-surprises
     - async-unbounded-queue
     - completablefuture-timeouts
+    - thread-safe-collections-arent-thread-safe-code
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine

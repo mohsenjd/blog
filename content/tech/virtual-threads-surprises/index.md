@@ -6,7 +6,7 @@ slug: virtual-threads-surprises
 description: "Virtual threads made 10,000 blocking tasks 39x faster in my tests, then made 81% of database requests fail. Five experiments on JDK 23 and 25: what they speed up, what they don't, the synchronized trap that JDK 24 fixed, ThreadLocal caches, and the connection pool that stops protecting you."
 topics: ["java", "performance"]
 tags: ["virtual-threads", "concurrency", "hikaricp"]
-related: ["db-locks-during-http-calls", "apache-httpclient-defaults", "load-testing-pitfalls", "second-instance-surprises", "oomkilled-but-the-heap-was-fine", "request-id-lost-in-logs", "reading-thread-dumps", "scheduled-jobs-run-late", "async-unbounded-queue", "parallel-stream-common-pool"]
+related: ["db-locks-during-http-calls", "apache-httpclient-defaults", "load-testing-pitfalls", "second-instance-surprises", "oomkilled-but-the-heap-was-fine", "request-id-lost-in-logs", "reading-thread-dumps", "scheduled-jobs-run-late", "async-unbounded-queue", "parallel-stream-common-pool", "threadlocal-leaks-in-thread-pools"]
 tested_with: ["JDK 25", "JDK 23"]
 results:
   - value: "39×"

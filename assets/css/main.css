@@ -1017,6 +1017,23 @@ kbd {
 .bars tr.hl .bar-value { color: var(--text); font-weight: 700; }
 .bars-note { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--muted); }
 
+/* Charts grow in when scrolled into view (see main.js). Without JS, or with reduced
+   motion, neither class is ever added and the chart is simply drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  .bars-wait .bar { width: 0; }
+  .bars-wait .bar-value { opacity: 0; }
+  .bars-grow .bar {
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .bars-grow .bar-value { animation: bar-value-in 0.5s ease both; animation-delay: calc(var(--i, 0) * 90ms + 350ms); }
+  .bars-grow tr:nth-child(1) { --i: 0; } .bars-grow tr:nth-child(2) { --i: 1; }
+  .bars-grow tr:nth-child(3) { --i: 2; } .bars-grow tr:nth-child(4) { --i: 3; }
+  .bars-grow tr:nth-child(5) { --i: 4; } .bars-grow tr:nth-child(6) { --i: 5; }
+  .bars-grow tr:nth-child(n+7) { --i: 6; }
+}
+@keyframes bar-value-in { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+
 /* reading paths: cards on the home page */
 .paths { margin-bottom: 2.25rem; }
 .path-cards {

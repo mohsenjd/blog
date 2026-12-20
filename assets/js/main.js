@@ -693,4 +693,28 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
     window.addEventListener('scroll', function () { if (current) hide(); }, { passive: true });
   }
+
+  // ---------- bar charts: grow in when scrolled into view ----------
+  // Progressive enhancement: charts are fully drawn without JavaScript, and when the
+  // reader prefers reduced motion. The class is only added once we know we can reveal them.
+  var charts = document.querySelectorAll('.bars');
+  if (charts.length && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    charts.forEach(function (c) {
+      var rect = c.getBoundingClientRect();
+      // charts already on screen at load don't need to wait
+      if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) return;
+      c.classList.add('bars-wait');
+    });
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('bars-wait');
+        entry.target.classList.add('bars-grow');
+        seen.unobserve(entry.target);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('.bars.bars-wait').forEach(function (c) { seen.observe(c); });
+  }
+
 })();

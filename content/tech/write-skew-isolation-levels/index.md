@@ -6,7 +6,7 @@ slug: write-skew-isolation-levels
 description: "A rule like 'at most 3 reservations per customer' is checked with a count and then an insert. With two requests at once, READ COMMITTED and REPEATABLE READ both let 1,000 of 1,000 customers go over the limit. SERIALIZABLE stopped every one by failing one request in each pair, and cost no throughput once the retries were in place. Locking the customer row also worked, but was about 37% slower. In a free-running test, 3 to 8 customers per run went over the limit at READ COMMITTED and REPEATABLE READ."
 topics: ["databases", "practices"]
 tags: ["postgresql", "transactions", "isolation", "concurrency", "jdbc"]
-related: ["double-click-two-orders", "optimistic-locking-lost-updates", "transactional-surprises"]
+related: ["double-click-two-orders", "optimistic-locking-lost-updates", "transactional-surprises", "get-or-create-upsert"]
 tested_with: ["JDK 25", "PostgreSQL 18", "pgjdbc 42.7"]
 results:
   - value: "1,000 of 1,000"

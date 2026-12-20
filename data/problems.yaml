@@ -74,6 +74,8 @@
   title: Something happened twice, or not at all
   blurb: Duplicate orders, emails sent twice, updates that silently disappear.
   posts:
+    - post: get-or-create-upsert
+      why: Two requests both found nothing, and both tried to create it.
     - post: thread-safe-collections-arent-thread-safe-code
       why: A cache ran its loader 8 times per key instead of once.
     - post: write-skew-isolation-levels
@@ -147,6 +149,8 @@
   title: The database is struggling
   blurb: Locks, growing tables, missing constraints and migrations.
   posts:
+    - post: get-or-create-upsert
+      why: ON CONFLICT used an id on every call and left 200,000 dead rows.
     - post: index-write-cost
       why: One indexed updated_at column made every update write to all 9 indexes.
     - post: prepared-statement-generic-plans

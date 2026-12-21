@@ -10,11 +10,11 @@
     </div>
 
     <section aria-labelledby="contact-heading" class="contact">
-      <h2 class="label" id="contact-heading">Get in touch</h2>
+      <h2 class="label" id="contact-heading">{{ i18n "aboutContact" }}</h2>
       <ul class="inline-links">
-        {{ with site.Params.email }}<li><a href="mailto:{{ . }}">Email</a></li>{{ end }}
+        {{ with site.Params.email }}<li><a href="mailto:{{ . }}">{{ i18n "aboutEmail" }}</a></li>{{ end }}
         {{ with site.Params.github }}<li><a href="https://github.com/{{ . }}" rel="me">GitHub</a></li>{{ end }}
-        <li><a href="{{ "/index.xml" | relURL }}">RSS feed</a></li>
+        <li><a href="{{ "/index.xml" | relLangURL }}">{{ i18n "aboutRss" }}</a></li>
       </ul>
     </section>
   </article>

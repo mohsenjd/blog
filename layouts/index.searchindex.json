@@ -1,7 +1,7 @@
 {{- /* Search index: one entry per post, split into sections at each h2,
        so a result can link straight to the matching section. */ -}}
 {{- $posts := slice -}}
-{{- range (where site.RegularPages "Section" "tech").ByDate.Reverse -}}
+{{- range sort (partial "posts-all.html" .) "Date" "desc" -}}
   {{- $sections := slice -}}
   {{- range $i, $part := split .Content "<h2" -}}
     {{- if eq $i 0 -}}
@@ -23,7 +23,8 @@
   {{- $posts = $posts | append (dict
       "title" .Title
       "url" .RelPermalink
-      "date" (.Date.Format "Jan 2, 2006")
+      "date" (.Date | time.Format ":date_medium")
+      "lang" (cond (ne .Language.Lang site.Language.Lang) .Language.Lang "")
       "desc" .Description
       "topics" $topics
       "tags" (.Params.tags | default slice)

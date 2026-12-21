@@ -2,12 +2,12 @@
   <div class="container-wide">
     <p>© {{ now.Year }} {{ site.Title }}</p>
     <ul class="footer-links">
-      <li><a href="{{ "/posts/" | relURL }}">Posts</a></li>
-      <li><a href="{{ "/problems/" | relURL }}">By problem</a></li>
-      <li><a href="{{ "/topics/" | relURL }}">Topics</a></li>
-      <li><a href="{{ "/tags/" | relURL }}">Tags</a></li>
-      <li><a href="{{ "/about/" | relURL }}">About</a></li>
-      <li><a href="{{ "/index.xml" | relURL }}">RSS</a></li>
+      <li><a href="{{ "/posts/" | relLangURL }}">{{ i18n "navPosts" }}</a></li>
+      <li><a href="{{ "/problems/" | relLangURL }}">{{ i18n "navProblems" }}</a></li>
+      <li><a href="{{ "/topics/" | relLangURL }}">{{ i18n "navTopics" }}</a></li>
+      <li><a href="{{ "/tags/" | relLangURL }}">{{ i18n "navTags" }}</a></li>
+      <li><a href="{{ "/about/" | relLangURL }}">{{ i18n "navAbout" }}</a></li>
+      <li><a href="{{ "/index.xml" | relLangURL }}">{{ i18n "navRss" }}</a></li>
       {{ with site.Params.github }}<li><a href="https://github.com/{{ . }}" rel="me">GitHub</a></li>{{ end }}
     </ul>
   </div>

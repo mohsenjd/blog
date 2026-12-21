@@ -1,0 +1,8 @@
+{{- /* A problem group's title or blurb in the current language. English comes from
+       data/problems.yaml; other languages from i18n (keys problem_<id>_title / _blurb),
+       falling back to English. */ -}}
+{{- $t := index .g .field }}
+{{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang }}
+  {{- with i18n (printf "problem_%s_%s" .g.id .field) }}{{ $t = . }}{{ end }}
+{{- end }}
+{{- return $t }}

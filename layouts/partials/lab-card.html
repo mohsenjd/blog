@@ -1,9 +1,9 @@
 {{- /* Key numbers and what the experiment ran on, under the post title. */ -}}
 {{- $hasSetup := strings.Contains .Content `id="the-setup"` }}
 {{- if or .Params.results .Params.tested_with }}
-<aside class="lab-card" aria-label="Key numbers">
+<aside class="lab-card" aria-label="{{ i18n "labTitle" }}">
   {{- with .Params.results }}
-  <p class="label lab-card-label">Measured</p>
+  <p class="label lab-card-label">{{ i18n "labMeasured" }}</p>
   <ul class="lab-stats">
     {{- range . }}
     <li><span class="lab-value">{{ .value }}</span><span class="lab-label">{{ .label }}</span></li>
@@ -12,9 +12,9 @@
   {{- end }}
   {{- with .Params.tested_with }}
   <p class="lab-stack">
-    <span class="lab-stack-title">Tested with</span>
+    <span class="lab-stack-title">{{ i18n "labTestedWith" }}</span>
     {{ range $i, $t := . }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}<span class="lab-chip">{{ $t }}</span>{{ end }}
-    {{- if $hasSetup }}<a class="lab-setup" href="#the-setup">How it was measured&nbsp;↓</a>{{ end }}
+    {{- if $hasSetup }}<a class="lab-setup" href="#the-setup">{{ i18n "labHowMeasured" }}&nbsp;↓</a>{{ end }}
   </p>
   {{- end }}
 </aside>

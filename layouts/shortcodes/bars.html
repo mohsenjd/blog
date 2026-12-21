@@ -22,7 +22,7 @@
     {{- $v := float (replace (trim (index $parts 1) " ") "," "") }}
     {{- $text := "" }}
     {{- if ge (len $parts) 3 }}{{ $text = trim (index $parts 2) " " }}{{ end }}
-    {{- if eq $text "" }}{{ $text = printf "%s%s" (lang.FormatNumberCustom (cond (eq $v (math.Floor $v)) 0 1) $v) ($.Get "unit") }}{{ end }}
+    {{- if eq $text "" }}{{ $num := lang.FormatNumberCustom (cond (eq $v (math.Floor $v)) 0 1) $v }}{{ $num = replace (replace (replace $num "," "\x00") "." (i18n "decimalSeparator")) "\x00" (i18n "thousandsSeparator") }}{{ $text = printf "%s%s" $num ($.Get "unit") }}{{ end }}
     {{- if gt $v $max }}{{ $max = $v }}{{ end }}
     {{- $rows = $rows | append (dict "label" $label "v" $v "text" $text "hl" $hl) }}
   {{- end }}

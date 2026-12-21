@@ -2,6 +2,16 @@
   'use strict';
   var root = document.documentElement;
 
+  // ---------- translated strings (emitted by the page as JSON; English if missing) ----------
+  var STR = {};
+  try { STR = JSON.parse(document.getElementById('i18n-data').textContent) || {}; } catch (e) {}
+  // t('key', a, b): fills %d / %s in order
+  function t(key, fallback) {
+    var s = STR[key] || fallback || key;
+    var args = Array.prototype.slice.call(arguments, 2), i = 0;
+    return s.replace(/%[ds]/g, function () { return args[i++]; });
+  }
+
   // ---------- theme toggle ----------
   // Works from the *effective* theme, so the first click always does something,
   // even when the page is following the system setting.
@@ -27,7 +37,7 @@
       a.className = 'heading-anchor';
       a.href = '#' + h.id;
       a.textContent = '#';
-      a.setAttribute('aria-label', 'Link to this section');
+      a.setAttribute('aria-label', t('headingAnchor', 'Link to this section'));
       h.appendChild(a);
     });
   }
@@ -51,21 +61,21 @@
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'copy-button';
-      button.textContent = 'Copy';
-      button.setAttribute('aria-label', 'Copy code to clipboard');
+      button.textContent = t('codeCopy', 'Copy');
+      button.setAttribute('aria-label', t('codeCopyLabel', 'Copy code to clipboard'));
       button.addEventListener('click', function () {
         var code = pre.querySelector('code') || pre;
         var done = function (label) {
           button.textContent = label;
-          setTimeout(function () { button.textContent = 'Copy'; }, 1800);
+          setTimeout(function () { button.textContent = t('codeCopy', 'Copy'); }, 1800);
         };
         if (navigator.clipboard) {
           navigator.clipboard.writeText(code.innerText).then(
-            function () { done('Copied!'); },
-            function () { done('Failed'); }
+            function () { done(t('codeCopied', 'Copied!')); },
+            function () { done(t('codeFailed', 'Failed')); }
           );
         } else {
-          done('Failed');
+          done(t('codeFailed', 'Failed'));
         }
       });
       wrapper.appendChild(button);
@@ -96,7 +106,7 @@
       var reset = document.createElement('button');
       reset.type = 'button';
       reset.className = 'link-button checklist-reset';
-      reset.textContent = 'Reset';
+      reset.textContent = t('checklistReset', 'Reset');
       status.appendChild(count);
       status.appendChild(bar);
       status.appendChild(reset);
@@ -123,8 +133,8 @@
           b.closest('li').classList.toggle('is-done', b.checked);
         });
         count.textContent = done.length === boxes.length
-          ? 'All ' + boxes.length + ' done'
-          : done.length + ' of ' + boxes.length + ' done';
+          ? t('checklistAllDone', 'All %d done', boxes.length)
+          : t('checklistDone', '%d of %d done', done.length, boxes.length);
         fill.style.width = (done.length / boxes.length * 100) + '%';
         status.classList.toggle('is-complete', done.length === boxes.length);
         reset.hidden = done.length === 0;
@@ -239,7 +249,7 @@
       bar.style.transform = 'scaleX(' + done.toFixed(4) + ')';
       if (timeLeft && minutes > 1) {
         var left = Math.ceil(minutes * (1 - done));
-        var text = done <= 0.02 ? '' : left <= 0 ? 'Almost done' : '~' + left + ' min left';
+        var text = done <= 0.02 ? '' : left <= 0 ? t('tocAlmostDone', 'Almost done') : t('tocTimeLeft', '~%d min left', left);
         if (text !== lastText) {
           lastText = text;
           timeLeft.textContent = text;
@@ -380,17 +390,17 @@
       if (!res) { statusEl.textContent = ''; hints.hidden = false; return; }
       hints.hidden = true;
       if (!res.items.length) {
-        statusEl.textContent = 'No posts match “' + query.trim() + '”. Try a different word.';
+        statusEl.textContent = t('searchNoMatch', 'No posts match “%s”. Try a different word.', query.trim());
         hints.hidden = false;
         return;
       }
-      statusEl.textContent = res.items.length + (res.items.length === 1 ? ' post matches' : ' posts match');
+      statusEl.textContent = res.items.length === 1 ? t('searchMatchOne', '1 post matches') : t('searchMatchMany', '%d posts match', res.items.length);
       res.items.forEach(function (item) {
         var p = item.post.raw, s = item.section && item.section.raw;
         var href = p.url + (s && s.id ? '#' + s.id : '');
         var li = document.createElement('li');
         var html = '<a href="' + escapeHtml(href) + '" role="option" aria-selected="false">' +
-          '<span class="sr-meta">' + escapeHtml((p.topics || []).join(' · ')) + '</span>' +
+          '<span class="sr-meta">' + escapeHtml((p.topics || []).join(' · ')) + (p.lang ? ' <span class="badge-lang" title="' + escapeHtml(t('onlyInEnglishTitle', 'Only in English')) + '">' + escapeHtml(t('onlyInEnglish', 'EN')) + '</span>' : '') + '</span>' +
           '<span class="sr-title">' + highlight(p.title, res.terms) + '</span>';
         if (s && s.h) html += '<span class="sr-section">' + highlight(s.h, res.terms) + '</span>';
         var text = s && s.t ? s.t : p.desc;
@@ -407,12 +417,12 @@
       if (typeof prefill === 'string') input.value = prefill;
       input.focus();
       input.select();
-      if (!posts) statusEl.textContent = 'Loading…';
+      if (!posts) statusEl.textContent = t('searchLoading', 'Loading…');
       loadIndex().then(function () {
-        if (statusEl.textContent === 'Loading…') statusEl.textContent = '';
+        if (statusEl.textContent === t('searchLoading', 'Loading…')) statusEl.textContent = '';
         render();
       }, function () {
-        statusEl.textContent = 'Search is unavailable right now.';
+        statusEl.textContent = t('searchUnavailable', 'Search is unavailable right now.');
       });
     };
 
@@ -489,7 +499,7 @@
       if (read && !mark) {
         mark = document.createElement('span');
         mark.className = 'read-mark';
-        mark.textContent = '✓ Read';
+        mark.textContent = '✓ ' + t('badgeRead', 'Read');
         var meta = item.querySelector('.meta');
         if (meta) { meta.appendChild(document.createTextNode(' ')); meta.appendChild(mark); }
       } else if (!read && mark) {
@@ -505,11 +515,11 @@
       var start = card.querySelector('[data-path-start]');
       var prog = card.querySelector('[data-path-progress]');
       if (link) link.setAttribute('href', next || urls[0]);
-      if (start) start.textContent = done === 0 ? 'Start →' : next ? 'Continue →' : 'Read again →';
+      if (start) start.textContent = done === 0 ? t('pathStart', 'Start →') : next ? t('pathContinue', 'Continue →') : t('pathReadAgain', 'Read again →');
       if (prog) {
         prog.hidden = done === 0;
         prog.querySelector('.path-card-bar > span').style.width = (100 * done / urls.length) + '%';
-        prog.querySelector('.path-card-count').textContent = next ? done + ' of ' + urls.length + ' read' : 'All ' + urls.length + ' read ✓';
+        prog.querySelector('.path-card-count').textContent = next ? t('pathProgress', '%d of %d read', done, urls.length) : t('pathAllRead', 'All %d read ✓', urls.length);
       }
     });
     // path box at the end of a post
@@ -596,11 +606,11 @@
     b.type = 'button';
     b.className = 'fold-button';
     b.setAttribute('aria-expanded', 'false');
-    b.textContent = 'Show all ' + lines + ' lines';
+    b.textContent = t('codeShowAll', 'Show all %d lines', lines);
     b.addEventListener('click', function () {
       var open = fig.classList.toggle('is-folded') === false;
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      b.textContent = open ? 'Show less' : 'Show all ' + lines + ' lines';
+      b.textContent = open ? t('codeShowLess', 'Show less') : t('codeShowAll', 'Show all %d lines', lines);
       if (!open) fig.scrollIntoView({ block: 'nearest' });
     });
     fig.appendChild(b);
@@ -646,7 +656,7 @@
         document.body.appendChild(tip);
       }
       tip.textContent = '';
-      tip.appendChild(text('p', 'lp-meta', (p.topics || []).join(' · ') + (p.rt ? ' · ' + p.rt + ' min read' : '')));
+      tip.appendChild(text('p', 'lp-meta', (p.topics || []).join(' · ') + (p.rt ? ' · ' + t('readingTimeFmt', '%d min read', p.rt) : '')));
       tip.appendChild(text('p', 'lp-title', p.title));
       if (p.res && p.res.length) {
         var ul = document.createElement('ul');

@@ -3,7 +3,7 @@
        Types: NOTE, TIP, IMPORTANT, WARNING, CAUTION. Plain quotes are unchanged. */ -}}
 {{- if eq .Type "alert" }}
 {{- $type := .AlertType | lower }}
-{{- $titles := dict "note" "Note" "tip" "Tip" "important" "Important" "warning" "Watch out" "caution" "Careful" }}
+{{- $titles := dict "note" (i18n "calloutNote") "tip" (i18n "calloutTip") "important" (i18n "calloutImportant") "warning" (i18n "calloutWarning") "caution" (i18n "calloutCaution") }}
 {{- $title := .AlertTitle | default (index $titles $type) | default (title $type) }}
 <aside class="callout callout-{{ $type }}">
   <p class="callout-title">{{ $title }}</p>

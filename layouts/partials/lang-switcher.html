@@ -1,0 +1,16 @@
+{{- /* Language links. On a post, each link goes to that post's translation if it exists,
+       and otherwise to the home page in that language. */ -}}
+{{- $here := . }}
+<nav class="lang-switch" aria-label="{{ i18n "language" }}">
+  {{- range hugo.Sites }}
+  {{- $lang := .Language }}
+  {{- $url := "" }}
+  {{- if eq $lang.Lang site.Language.Lang }}
+    <span class="lang-current" aria-current="true" lang="{{ $lang.Locale | default $lang.Lang }}">{{ upper $lang.Lang }}</span>
+  {{- else }}
+    {{- range $here.AllTranslations }}{{ if eq .Language.Lang $lang.Lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+    {{- if not $url }}{{ $url = "/" }}{{ if ne $lang.Lang hugo.Sites.Default.Language.Lang }}{{ $url = printf "/%s/" $lang.Lang }}{{ end }}{{ end }}
+    <a href="{{ $url }}" hreflang="{{ $lang.Locale | default $lang.Lang }}" lang="{{ $lang.Locale | default $lang.Lang }}" title="{{ $lang.Label }}">{{ upper $lang.Lang }}</a>
+  {{- end }}
+  {{- end }}
+</nav>

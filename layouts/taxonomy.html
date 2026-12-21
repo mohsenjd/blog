@@ -2,27 +2,27 @@
 <div class="container">
   {{ if eq .Data.Plural "topics" }}
   <header class="page-header">
-    <h1>Topics</h1>
-    <p class="meta">Browse by subject, or <a href="{{ "/tags/" | relURL }}">see all tags</a>.</p>
+    <h1>{{ i18n "navTopics" }}</h1>
+    <p class="meta">{{ i18n "topicsIntro" }} <a href="{{ "/tags/" | relLangURL }}">{{ i18n "topicsSeeTags" }}</a>.</p>
   </header>
   <ul class="topic-cards">
     {{- range .Pages.ByWeight }}
     <li class="topic-card">
       <h2 class="topic-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .Pages }}</span></h2>
       {{ with .Description }}<p class="topic-card-desc">{{ . }}</p>{{ end }}
-      <ul class="topic-card-latest" aria-label="Latest in {{ .Title }}">
+      <ul class="topic-card-latest" aria-label="{{ printf (i18n "topicLatestIn") .Title }}">
         {{- range first 3 .Pages.ByDate.Reverse }}
         <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
         {{- end }}
       </ul>
-      {{ if gt (len .Pages) 3 }}<a class="topic-card-all" href="{{ .RelPermalink }}">All {{ len .Pages }} posts →</a>{{ end }}
+      {{ if gt (len .Pages) 3 }}<a class="topic-card-all" href="{{ .RelPermalink }}">{{ printf (i18n "topicAllPosts") (len .Pages) }}</a>{{ end }}
     </li>
     {{- end }}
   </ul>
   {{ else }}
   <header class="page-header">
-    <h1>Tags</h1>
-    <p class="meta">{{ len .Data.Terms }} keywords. Looking for something broader? <a href="{{ "/topics/" | relURL }}">Browse topics</a>.</p>
+    <h1>{{ i18n "navTags" }}</h1>
+    <p class="meta">{{ printf (i18n "tagsKeywords") (len .Data.Terms) }} <a href="{{ "/topics/" | relLangURL }}">{{ i18n "tagsBrowseTopics" }}</a>.</p>
   </header>
   <ul class="tag-list tag-cloud">
     {{ range .Data.Terms.Alphabetical }}

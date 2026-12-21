@@ -1,0 +1,8 @@
+{{- /* A reading path's title or blurb in the current language. English comes from
+       data/paths.yaml; other languages from i18n (keys path_<id>_title / path_<id>_blurb),
+       falling back to English when a translation is missing. */ -}}
+{{- $t := index .path .field }}
+{{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang }}
+  {{- with i18n (printf "path_%s_%s" .path.id .field) }}{{ $t = . }}{{ end }}
+{{- end }}
+{{- return $t }}

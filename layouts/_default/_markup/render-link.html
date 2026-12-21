@@ -1,0 +1,15 @@
+{{- /* Links in the page text. In French and German pages, a link to another post goes to its
+       translation when there is one (and to the English original when there isn't), and
+       other links to pages of this site keep the language prefix. External links are untouched. */ -}}
+{{- $dest := .Destination }}
+{{- if and (hasPrefix $dest "/") (not (hasPrefix $dest "//")) (ne site.Language.Lang hugo.Sites.Default.Language.Lang) }}
+  {{- if hasPrefix $dest "/tech/" }}
+    {{- $rest := strings.TrimPrefix "/tech/" $dest }}
+    {{- $slug := index (split $rest "/") 0 }}
+    {{- $frag := "" }}{{ with findRESubmatch `(#.*)$` $dest }}{{ $frag = index (index . 0) 1 }}{{ end }}
+    {{- with site.GetPage (printf "/tech/%s" $slug) }}{{ $dest = printf "%s%s" .RelPermalink $frag }}{{ end }}
+  {{- else }}
+    {{- $dest = $dest | relLangURL }}
+  {{- end }}
+{{- end -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>{{- "" -}}

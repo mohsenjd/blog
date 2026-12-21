@@ -6,7 +6,7 @@ slug: retries-make-outages-worse
 description: "A backend was slow for 10 seconds. Without retries, it recovered 19 seconds later. With three retries per call, it never recovered: the queue grew to 10,000 requests while the original problem was long gone. Backoff with jitter didn't change that. Here's what did, measured."
 topics: ["performance", "practices"]
 tags: ["retries", "resilience", "timeouts", "load-shedding", "http"]
-related: ["apache-httpclient-defaults", "double-click-two-orders", "averages-hide-the-outage", "running-out-of-ports", "cache-stampede", "graceful-shutdown-dropped-requests", "rate-limiting-algorithms", "overload-queue-or-reject"]
+related: ["apache-httpclient-defaults", "double-click-two-orders", "averages-hide-the-outage", "running-out-of-ports", "cache-stampede", "graceful-shutdown-dropped-requests", "rate-limiting-algorithms", "overload-queue-or-reject", "jdk-httpclient-timeouts"]
 results:
   - value: "19 s"
     label: "to recover without retries"

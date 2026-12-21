@@ -6,7 +6,7 @@ slug: completablefuture-timeouts
 description: "I gave a 5-second job a 1-second timeout in six different ways on JDK 25. orTimeout, completeOnTimeout and cancel(true) on a CompletableFuture all returned control after 1 s, and the job ran for the full 5 s every time. A plain Future's cancel(true) interrupted it at 1 s. During a 3-second slowdown, abandoned jobs made 86 requests time out instead of 50. With HttpClient, orTimeout left the request running and the whole 4 MB response was still sent."
 topics: ["java", "performance"]
 tags: ["java", "concurrency", "completablefuture", "timeouts", "httpclient"]
-related: ["async-unbounded-queue", "database-query-timeouts", "apache-httpclient-defaults"]
+related: ["async-unbounded-queue", "database-query-timeouts", "apache-httpclient-defaults", "jdk-httpclient-timeouts"]
 tested_with: ["JDK 25"]
 results:
   - value: "1 s vs 5 s"

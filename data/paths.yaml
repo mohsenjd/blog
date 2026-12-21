@@ -45,6 +45,7 @@
     - rate-limiting-algorithms
     - cache-stampede
     - apache-httpclient-defaults
+    - jdk-httpclient-timeouts
     - running-out-of-ports
     - double-click-two-orders
     - second-instance-surprises

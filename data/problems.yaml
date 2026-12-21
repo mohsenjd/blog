@@ -47,6 +47,8 @@
   title: The app hangs or stops answering
   blurb: Requests wait, time out, or never come back, while the app looks alive.
   posts:
+    - post: jdk-httpclient-timeouts
+      why: With defaults, a call to a server that never answers waits forever.
     - post: overload-queue-or-reject
       why: Every request waits in a queue behind thousands whose clients already gave up.
     - post: database-restart-connection-pool
@@ -226,6 +228,8 @@
   title: Catching it before production
   blurb: Tests, reviews and checks that miss problems, and how to make them find them.
   posts:
+    - post: jdk-httpclient-timeouts
+      why: A request timeout that stops counting once the headers arrive.
     - post: flaky-tests-in-ci
       why: Tests that pass on one machine and fail in CI.
     - post: load-testing-pitfalls

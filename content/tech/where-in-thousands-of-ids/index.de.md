@@ -1,7 +1,7 @@
 ---
 title: "WHERE id IN (...) scheitert mit 65.536 IDs: IN-Listen, = ANY und Chunks, gemessen"
 date: 2026-12-16T00:03:00Z
-draft: true
+draft: false
 slug: where-in-thousands-of-ids
 description: "Ich habe per JDBC Tausende IDs in einer PostgreSQL-Tabelle mit einer Million Zeilen nachgeschlagen. Eine IN-Liste mit 65.536 Parametern scheiterte, bevor sie die Datenbank erreichte. = ANY mit einem Array verarbeitete 200.000 IDs in 81 ms. Das Aufteilen in Chunks zu 1.000 war bis zu 3,7-mal langsamer und lieferte 18.622 doppelte Zeilen. Und 200 verschiedene Listengrößen hinterließen 200 Prepared Statements und 11 MB Speicher auf der Datenbankverbindung."
 topics: ["databases", "performance"]

@@ -1,7 +1,7 @@
 ---
 title: "WHERE id IN (...) échoue avec 65 536 identifiants : listes IN, = ANY et lots, mesurés"
 date: 2026-12-16T00:03:00Z
-draft: true
+draft: false
 slug: where-in-thousands-of-ids
 description: "J'ai cherché des milliers d'identifiants dans une table PostgreSQL d'un million de lignes depuis JDBC. Une liste IN de 65 536 paramètres a échoué avant même d'atteindre la base. = ANY avec un tableau a traité 200 000 identifiants en 81 ms. Découper en lots de 1 000 était jusqu'à 3,7 fois plus lent et a renvoyé 18 622 lignes en double. Et 200 tailles de liste différentes ont laissé 200 requêtes préparées et 11 Mo de mémoire sur la connexion à la base."
 topics: ["databases", "performance"]

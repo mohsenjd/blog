@@ -1,7 +1,7 @@
 ---
 title: "NOT IN a deux pièges : un seul NULL vide le résultat, et une falaise de plan le rend 6 000 fois plus lent"
 date: 2026-12-21T00:03:00Z
-draft: true
+draft: false
 slug: not-in-null-trap
 description: "J'ai cherché les 100 000 membres d'une bibliothèque sans aucun emprunt avec NOT IN, NOT EXISTS et LEFT JOIN dans PostgreSQL 18. NOT EXISTS a pris 31 ms. NOT IN a pris 3 minutes 26 secondes sur une sous-requête de 275 000 lignes, et n'a jamais fini en 100 s à partir de 300 000 lignes, parce qu'avec work_mem par défaut le planificateur a cessé de hacher la sous-requête. Ensuite, un seul NULL dans la table des emprunts a fait renvoyer à NOT IN 0 ligne au lieu de 10 002, sans aucune erreur."
 topics: ["databases", "performance"]

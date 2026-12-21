@@ -9,18 +9,18 @@
   <div class="post-layout{{ if $hasToc }} has-toc{{ end }}">
     <article>
       <header class="post-header">
-        <nav class="label post-topics" aria-label="Breadcrumb">
-          <a href="{{ "/" | relURL }}">Posts</a>
+        <nav class="label post-topics" aria-label="{{ i18n "crumbLabel" }}">
+          <a href="{{ "/" | relLangURL }}">{{ i18n "crumbPosts" }}</a>
           {{- with .Params.topics }}<span class="crumb-sep" aria-hidden="true">/</span>
           {{- range $i, $t := . }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}{{ with site.GetPage (printf "/topics/%s" $t) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end -}}
           {{ end -}}
         </nav>
         <h1>{{ .Title }}</h1>
         <p class="meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-          <span aria-hidden="true">·</span> {{ .ReadingTime }} min read
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+          <span aria-hidden="true">·</span> {{ i18n "readingTime" .ReadingTime }}
           {{- with $inPath }}
-          <span aria-hidden="true">·</span> <a class="path-badge" href="#path-nav-title">Part {{ add .index 1 }} of {{ len .pages }}: {{ .path.title }}</a>
+          <span aria-hidden="true">·</span> <a class="path-badge" href="#path-nav-title">{{ printf (i18n "partOf") (add .index 1) (len .pages) (partial "path-text.html" (dict "path" .path "field" "title")) }}</a>
           {{- end }}
         </p>
       </header>
@@ -29,7 +29,7 @@
 
       {{ if $hasToc }}
       <details class="toc toc-mobile">
-        <summary>Contents</summary>
+        <summary>{{ i18n "tocContents" }}</summary>
         {{ $toc }}
       </details>
       {{ end }}
@@ -42,8 +42,8 @@
         {{ partial "path-nav.html" . }}
 
         {{ with .Params.tags }}
-        <ul class="tag-list" aria-label="Tags">
-          {{ range . }}<li><a href="{{ printf "/tags/%s/" (urlize .) | relURL }}">#{{ . }}</a></li>{{ end }}
+        <ul class="tag-list" aria-label="{{ i18n "tagsLabel" }}">
+          {{ range . }}<li><a href="{{ printf "/tags/%s/" (urlize .) | relLangURL }}">#{{ . }}</a></li>{{ end }}
         </ul>
         {{ end }}
 
@@ -52,13 +52,13 @@
                to an unpublished draft simply doesn't appear. */ -}}
         {{ $related := slice }}
         {{ range .Params.related }}
-          {{ with site.GetPage (printf "/%s/%s" $.Section .) }}
+          {{ with partial "post-by-slug.html" . }}
             {{ $related = $related | append . }}
           {{ end }}
         {{ end }}
         {{ with $related }}
         <section class="related" aria-labelledby="related-heading">
-          <h2 class="label" id="related-heading">Keep reading</h2>
+          <h2 class="label" id="related-heading">{{ i18n "keepReading" }}</h2>
           <ul class="post-list compact">
             {{ range . }}<li>{{ partial "post-item.html" (dict "page" . "desc" false) }}</li>{{ end }}
           </ul>
@@ -66,26 +66,27 @@
         {{ end }}
 
         {{- /* Older / newer post in the same section */ -}}
-        {{ $list := (where site.RegularPages "Section" .Section).ByDate }}
+        {{ $list := (where hugo.Sites.Default.RegularPages "Section" .Section).ByDate }}
+        {{ $self := . }}
         {{ $idx := -1 }}
-        {{ range $i, $p := $list }}{{ if eq $p $ }}{{ $idx = $i }}{{ end }}{{ end }}
+        {{ range $i, $p := $list }}{{ if eq $p.Path $self.Path }}{{ $idx = $i }}{{ end }}{{ end }}
         {{ $older := false }}{{ $newer := false }}
-        {{ if gt $idx 0 }}{{ $older = index $list (sub $idx 1) }}{{ end }}
-        {{ if and (ge $idx 0) (lt (add $idx 1) (len $list)) }}{{ $newer = index $list (add $idx 1) }}{{ end }}
+        {{ if gt $idx 0 }}{{ $older = partial "post-by-slug.html" (path.Base (index $list (sub $idx 1)).Path) }}{{ end }}
+        {{ if and (ge $idx 0) (lt (add $idx 1) (len $list)) }}{{ $newer = partial "post-by-slug.html" (path.Base (index $list (add $idx 1)).Path) }}{{ end }}
         {{ if or $older $newer }}
-        <nav class="pager" aria-label="More posts">
-          {{ with $older }}<a class="prev" href="{{ .RelPermalink }}"><small>← Older</small>{{ .Title }}</a>{{ end }}
-          {{ with $newer }}<a class="next" href="{{ .RelPermalink }}"><small>Newer →</small>{{ .Title }}</a>{{ end }}
+        <nav class="pager" aria-label="{{ i18n "pagerLabel" }}">
+          {{ with $older }}<a class="prev" href="{{ .RelPermalink }}"><small>{{ i18n "pagerOlder" }}</small>{{ .Title }}</a>{{ end }}
+          {{ with $newer }}<a class="next" href="{{ .RelPermalink }}"><small>{{ i18n "pagerNewer" }}</small>{{ .Title }}</a>{{ end }}
         </nav>
         {{ end }}
       </footer>
     </article>
 
-    <a href="#main-content" class="to-top" data-to-top hidden aria-label="Back to top">↑</a>
+    <a href="#main-content" class="to-top" data-to-top hidden aria-label="{{ i18n "backToTop" }}">↑</a>
 
     {{ if $hasToc }}
-    <aside class="toc toc-side" aria-label="Table of contents">
-      <p class="label">On this page</p>
+    <aside class="toc toc-side" aria-label="{{ i18n "tocLabel" }}">
+      <p class="label">{{ i18n "tocOnThisPage" }}</p>
       {{ $toc }}
       <p class="toc-left" data-time-left data-minutes="{{ .ReadingTime }}" hidden></p>
     </aside>

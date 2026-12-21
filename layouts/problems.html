@@ -2,29 +2,31 @@
 <div class="container">
   <header class="page-header">
     <h1>{{ .Title }}</h1>
-    <p class="meta">Start from what went wrong. Each post reproduces the problem and measures the fixes. Some posts appear under more than one problem.</p>
+    <p class="meta">{{ i18n "problemsIntro" }}</p>
   </header>
 
   {{- with hugo.Data.problems }}
-  <nav class="jump-nav" aria-label="Jump to a problem">
+  <nav class="jump-nav" aria-label="{{ i18n "problemsJump" }}">
     <ul>
-      {{- range . }}<li><a href="#{{ .id }}">{{ .title }}</a></li>{{ end }}
+      {{- range . }}<li><a href="#{{ .id }}">{{ partial "problem-text.html" (dict "g" . "field" "title") }}</a></li>{{ end }}
     </ul>
   </nav>
 
   {{- range . }}
   <section class="problem-group" id="{{ .id }}" aria-labelledby="{{ .id }}-heading">
-    <h2 class="topic-group-title" id="{{ .id }}-heading">{{ .title }}</h2>
-    {{ with .blurb }}<p class="topic-group-desc">{{ . }}</p>{{ end }}
+    <h2 class="topic-group-title" id="{{ .id }}-heading">{{ partial "problem-text.html" (dict "g" . "field" "title") }}</h2>
+    <p class="topic-group-desc">{{ partial "problem-text.html" (dict "g" . "field" "blurb") }}</p>
     <ul class="post-list compact problem-list">
+      {{- $gid := .id }}
       {{- range .posts }}
       {{- $why := .why }}
-      {{- with site.GetPage (printf "/tech/%s" .post) }}
+      {{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang }}{{ with i18n (printf "why__%s__%s" $gid .post) }}{{ $why = . }}{{ end }}{{ end }}
+      {{- with partial "post-by-slug.html" .post }}
       <li>
         <article class="post-item">
-          <h3 class="post-item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <h3 class="post-item-title"><a href="{{ .RelPermalink }}"{{ if ne .Language.Lang site.Language.Lang }} hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ end }}>{{ .Title }}</a>{{ if ne .Language.Lang site.Language.Lang }}<span class="badge-lang" title="{{ i18n "onlyInEnglishTitle" }}">{{ i18n "onlyInEnglish" }}</span>{{ end }}</h3>
           <p class="problem-why">{{ $why }}</p>
-          <p class="meta">{{ .ReadingTime }} min read</p>
+          <p class="meta">{{ i18n "readingTime" .ReadingTime }}</p>
         </article>
       </li>
       {{- else }}{{ errorf "problems.yaml: no post %q" .post }}

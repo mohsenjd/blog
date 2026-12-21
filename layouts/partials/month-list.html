@@ -1,7 +1,8 @@
 {{- /* Posts grouped by month. Pass the pages. Works with the topic filter (data-cards). */ -}}
-{{- range (.GroupByDate "January 2006") }}
-<section class="month-group" data-month-group aria-label="{{ .Key }}">
-  <h3 class="month-label">{{ .Key }} <span class="count">{{ len .Pages }}</span></h3>
+{{- range (.GroupByDate "2006-01") }}
+{{- $label := (time.AsTime (printf "%s-01" .Key)) | time.Format "January 2006" }}
+<section class="month-group" data-month-group aria-label="{{ $label }}">
+  <h3 class="month-label">{{ $label }} <span class="count">{{ len .Pages }}</span></h3>
   <ul class="post-list">
     {{- range .Pages.ByDate.Reverse }}
     <li data-topics="{{ delimit (.Params.topics | default slice) " " }}">{{ partial "post-item.html" . }}</li>

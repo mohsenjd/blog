@@ -2,15 +2,15 @@
 {{- with partial "path-of.html" . }}
 {{- $n := len .pages }}{{ $i := .index }}
 <nav class="path-nav" aria-labelledby="path-nav-title">
-  <p class="label">Reading path · part {{ add $i 1 }} of {{ $n }}</p>
-  <h2 class="path-nav-title" id="path-nav-title">{{ .path.title }}</h2>
+  <p class="label">{{ printf (i18n "pathNavLabel") (add $i 1) $n }}</p>
+  <h2 class="path-nav-title" id="path-nav-title">{{ partial "path-text.html" (dict "path" .path "field" "title") }}</h2>
   {{- if lt (add $i 1) $n }}{{ with index .pages (add $i 1) }}
-  <a class="path-next" href="{{ .RelPermalink }}"><small>Next in this path →</small>{{ .Title }}</a>
+  <a class="path-next" href="{{ .RelPermalink }}"><small>{{ i18n "pathNavNext" }}</small>{{ .Title }}</a>
   {{- end }}{{ else }}
-  <p class="meta">That's the end of this path. <a href="{{ "/" | relURL }}#paths">Pick another one</a>.</p>
+  <p class="meta">{{ i18n "pathNavEnd" }} <a href="{{ "/" | relLangURL }}#paths">{{ i18n "pathNavPickAnother" }}</a>.</p>
   {{- end }}
   <details class="path-all">
-    <summary>All {{ $n }} posts in this path</summary>
+    <summary>{{ printf (i18n "pathNavAll") $n }}</summary>
     <ol class="path-steps">
     {{- range $k, $p := .pages }}
     <li{{ if eq $k $i }} class="current"{{ else if lt $k $i }} class="done"{{ end }}>

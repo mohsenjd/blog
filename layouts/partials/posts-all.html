@@ -1,0 +1,9 @@
+{{- /* Every post, once, for the current language: the translation where there is one,
+       the English original where there isn't. */ -}}
+{{- $all := slice }}
+{{- range (where hugo.Sites.Default.RegularPages "Section" "tech") }}
+  {{- $p := . }}
+  {{- with site.GetPage .Path }}{{ $p = . }}{{ end }}
+  {{- $all = $all | append $p }}
+{{- end }}
+{{- return $all }}

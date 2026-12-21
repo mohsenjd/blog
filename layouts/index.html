@@ -1,44 +1,50 @@
 {{ define "main" }}
-{{- $posts := where site.RegularPages "Section" "tech" }}
+{{- $posts := partial "posts-all.html" . }}
+{{- $translated := where site.RegularPages "Section" "tech" }}
+{{- $isDefault := eq site.Language.Lang hugo.Sites.Default.Language.Lang }}
 <div class="container">
   <section class="intro">{{ .Content }}</section>
 
   {{- with hugo.Data.paths }}
   <section class="paths" id="paths" aria-labelledby="paths-heading">
-    <h2 class="label" id="paths-heading">Start here: reading paths</h2>
+    <h2 class="label" id="paths-heading">{{ i18n "homePathsHeading" }}</h2>
     <ul class="path-cards">
       {{- range . }}
       {{- $path := . }}
       {{- $pages := slice }}
-      {{- range .posts }}{{ with site.GetPage (printf "/tech/%s" .) }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+      {{- range .posts }}{{ with partial "post-by-slug.html" . }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
       {{- if $pages }}
       {{- $mins := 0 }}{{ range $pages }}{{ $mins = add $mins .ReadingTime }}{{ end }}
       <li class="path-card" data-path-posts="{{ range $k, $p := $pages }}{{ if $k }} {{ end }}{{ $p.RelPermalink }}{{ end }}">
-        <h3 class="path-card-title"><a href="{{ (index $pages 0).RelPermalink }}">{{ $path.title }}</a></h3>
-        <p class="path-card-blurb">{{ $path.blurb }}</p>
-        <p class="meta">{{ len $pages }} posts <span aria-hidden="true">·</span> about {{ $mins }} min <span aria-hidden="true">·</span> <span class="path-card-start" aria-hidden="true" data-path-start>Start →</span></p>
+        <h3 class="path-card-title"><a href="{{ (index $pages 0).RelPermalink }}">{{ partial "path-text.html" (dict "path" $path "field" "title") }}</a></h3>
+        <p class="path-card-blurb">{{ partial "path-text.html" (dict "path" $path "field" "blurb") }}</p>
+        <p class="meta">{{ i18n "pathPosts" (len $pages) }} <span aria-hidden="true">·</span> {{ printf (i18n "pathAbout") $mins }} <span aria-hidden="true">·</span> <span class="path-card-start" aria-hidden="true" data-path-start>{{ i18n "pathStart" }}</span></p>
         <p class="path-card-progress" data-path-progress hidden><span class="path-card-bar"><span></span></span><span class="path-card-count"></span></p>
       </li>
       {{- end }}
       {{- end }}
     </ul>
-    <p class="read-reset" data-read-reset hidden><button type="button" class="link-button">Forget which posts I've read</button> <span class="meta">(stored only in this browser)</span></p>
+    <p class="read-reset" data-read-reset hidden><button type="button" class="link-button">{{ i18n "pathForget" }}</button> <span class="meta">{{ i18n "pathForgetNote" }}</span></p>
   </section>
   {{- end }}
 
   {{ if $posts }}
   <section aria-labelledby="posts-heading">
-    <h2 class="label" id="posts-heading">Latest posts</h2>
+    <h2 class="label" id="posts-heading">{{ i18n "homeLatest" }}</h2>
+    {{ if not $isDefault }}<p class="meta">{{ i18n "homeNotTranslated" }}</p>{{ end }}
+    {{- $latest := cond $isDefault $posts $translated }}
+    {{- with $latest }}
     <ul class="post-list">
-      {{- range first 8 $posts.ByDate.Reverse }}<li>{{ partial "post-item.html" . }}</li>{{ end }}
+      {{- range first 8 (sort . "Date" "desc") }}<li>{{ partial "post-item.html" . }}</li>{{ end }}
     </ul>
+    {{- end }}
     <p class="more-links">
-      <a href="{{ "/posts/" | relURL }}">All {{ len $posts }} posts, by topic →</a>
-      <a href="{{ "/problems/" | relURL }}">Find by problem →</a>
+      <a href="{{ "/posts/" | relLangURL }}">{{ printf (i18n "homeAllPosts") (len $posts) }}</a>
+      <a href="{{ "/problems/" | relLangURL }}">{{ i18n "homeFindByProblem" }}</a>
     </p>
   </section>
   {{ else }}
-  <p class="meta">No posts yet.</p>
+  <p class="meta">{{ i18n "homeNoPosts" }}</p>
   {{ end }}
 </div>
 {{ end }}

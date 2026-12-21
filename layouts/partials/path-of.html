@@ -4,9 +4,9 @@
 {{- range hugo.Data.paths }}
   {{- if and (not $found) (in .posts $slug) }}
     {{- $pages := slice }}
-    {{- range .posts }}{{ with site.GetPage (printf "/tech/%s" .) }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+    {{- range .posts }}{{ with partial "post-by-slug.html" . }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
     {{- $idx := -1 }}
-    {{- range $i, $p := $pages }}{{ if eq $p.File.Dir $.File.Dir }}{{ $idx = $i }}{{ end }}{{ end }}
+    {{- range $i, $p := $pages }}{{ if eq $p.Path $.Path }}{{ $idx = $i }}{{ end }}{{ end }}
     {{- if ge $idx 0 }}{{ $found = dict "path" . "index" $idx "pages" $pages }}{{ end }}
   {{- end }}
 {{- end }}

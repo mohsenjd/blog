@@ -3,9 +3,31 @@ defaultContentLanguage = "en"
 title = "Coffee Coded"
 enableRobotsTXT = true
 
+# English is the default and lives at the site root. French and German live under
+# /fr/ and /de/. A post is translated by adding index.fr.md / index.de.md next to
+# its index.md; posts without a translation stay English and are linked as such.
+defaultContentLanguageInSubdir = false
+
 [languages.en]
+  weight = 1
   label = "English"
-  locale = "en_US"
+  locale = "en-US"
+  [languages.en.params]
+    description = "Java backend notes: the surprises behind the defaults."
+
+[languages.fr]
+  weight = 2
+  label = "Français"
+  locale = "fr-FR"
+  [languages.fr.params]
+    description = "Notes sur le backend Java : les surprises cachées derrière les valeurs par défaut."
+
+[languages.de]
+  weight = 3
+  label = "Deutsch"
+  locale = "de-DE"
+  [languages.de.params]
+    description = "Notizen zum Java-Backend: die Überraschungen hinter den Standardeinstellungen."
 
 # Topics: a few broad subjects. Tags: specific keywords.
 [taxonomies]

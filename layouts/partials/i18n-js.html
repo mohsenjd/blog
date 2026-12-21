@@ -1,0 +1,5 @@
+{{- /* The few strings the page script needs, as JSON. */ -}}
+{{- $keys := slice "codeCopy" "codeCopyLabel" "codeCopied" "codeFailed" "codeShowAll" "codeShowLess" "checklistReset" "checklistDone" "checklistAllDone" "headingAnchor" "tocTimeLeft" "tocAlmostDone" "searchLoading" "searchUnavailable" "searchNoMatch" "searchMatchOne" "searchMatchMany" "pathStart" "pathContinue" "pathReadAgain" "pathProgress" "pathAllRead" "badgeRead" "onlyInEnglish" "onlyInEnglishTitle" "readingTimeFmt" }}
+{{- $d := dict }}
+{{- range $keys }}{{ $d = merge $d (dict . (i18n .)) }}{{ end }}
+<script type="application/json" id="i18n-data">{{ $d | jsonify | safeJS }}</script>

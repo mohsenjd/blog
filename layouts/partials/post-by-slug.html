@@ -1,0 +1,5 @@
+{{- /* The post with this folder name, in the current language; or the English one when it
+       hasn't been translated yet. Pass the folder name. Returns a page, or nothing. */ -}}
+{{- $p := site.GetPage (printf "/tech/%s" .) }}
+{{- if not $p }}{{ $p = hugo.Sites.Default.GetPage (printf "/tech/%s" .) }}{{ end }}
+{{- return $p }}

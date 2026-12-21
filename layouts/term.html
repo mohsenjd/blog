@@ -2,25 +2,25 @@
 <div class="container">
   <header class="page-header">
     {{ if eq .Data.Plural "topics" }}
-      <p class="label"><a href="{{ "/topics/" | relURL }}">Topics</a></p>
+      <p class="label"><a href="{{ "/topics/" | relLangURL }}">{{ i18n "navTopics" }}</a></p>
       <h1>{{ .Title }}</h1>
       {{ with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
     {{ else }}
-      <p class="label"><a href="{{ "/tags/" | relURL }}">Tags</a></p>
+      <p class="label"><a href="{{ "/tags/" | relLangURL }}">{{ i18n "navTags" }}</a></p>
       <h1>#{{ .Data.Term }}</h1>
     {{ end }}
-    <p class="meta">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</p>
+    <p class="meta">{{ i18n "postCount" (len .Pages) }}{{ if ne site.Language.Lang hugo.Sites.Default.Language.Lang }} · {{ i18n "termFewTranslated" }} <a href="{{ with hugo.Sites.Default.GetPage .Path }}{{ .RelPermalink }}{{ end }}" hreflang="en">{{ i18n "termSeeEnglish" }}</a>{{ end }}</p>
   </header>
   {{- /* reading paths that include posts from this topic or tag */ -}}
   {{- $here := slice }}{{ range .Pages }}{{ $here = $here | append (path.Base (strings.TrimSuffix "/" .File.Dir)) }}{{ end }}
   {{- $paths := slice }}
   {{- range hugo.Data.paths }}{{ if intersect .posts $here }}{{ $paths = $paths | append . }}{{ end }}{{ end }}
   {{- with $paths }}
-  <nav class="term-paths" aria-label="Reading paths">
-    <span class="meta">In reading paths:</span>
+  <nav class="term-paths" aria-label="{{ i18n "termPathsLabel" }}">
+    <span class="meta">{{ i18n "termInPaths" }}</span>
     <ul class="chips">
-      {{- range . }}{{ $first := site.GetPage (printf "/tech/%s" (index .posts 0)) }}
-      <li><a class="chip" href="{{ with $first }}{{ .RelPermalink }}{{ end }}">{{ .title }}</a></li>
+      {{- range . }}{{ $first := partial "post-by-slug.html" (index .posts 0) }}
+      <li><a class="chip" href="{{ with $first }}{{ .RelPermalink }}{{ end }}">{{ partial "path-text.html" (dict "path" . "field" "title") }}</a></li>
       {{- end }}
     </ul>
   </nav>

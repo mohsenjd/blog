@@ -1,13 +1,16 @@
-{{- /* One post in a list. Pass a page, or (dict "page" . "desc" false) to hide the description. */ -}}
+{{- /* One post in a list. Pass a page, or (dict "page" . "desc" false) to hide the description.
+       A page in another language than the site (an untranslated post, shown in its English original)
+       gets a small "EN" mark. */ -}}
 {{- $p := . }}{{ $desc := true }}
 {{- if reflect.IsMap . }}{{ $p = .page }}{{ $desc = .desc }}{{ end -}}
+{{- $recent := slice }}{{ range first 3 (where hugo.Sites.Default.RegularPages "Section" "tech").ByDate.Reverse }}{{ $recent = $recent | append .Path }}{{ end -}}
 <article class="post-item">
-  <h3 class="post-item-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ if in (first 3 (where site.RegularPages "Section" "tech").ByDate.Reverse) $p }}<span class="badge-new" data-new="{{ $p.Date.Format "2006-01-02" }}" hidden>New</span>{{ end }}</h3>
+  <h3 class="post-item-title"><a href="{{ $p.RelPermalink }}"{{ if ne $p.Language.Lang site.Language.Lang }} hreflang="{{ $p.Language.Lang }}" lang="{{ $p.Language.Lang }}"{{ end }}>{{ $p.Title }}</a>{{ if ne $p.Language.Lang site.Language.Lang }}<span class="badge-lang" title="{{ i18n "onlyInEnglishTitle" }}">{{ i18n "onlyInEnglish" }}</span>{{ end }}{{ if in $recent $p.Path }}<span class="badge-new" data-new="{{ $p.Date.Format "2006-01-02" }}" hidden>{{ i18n "badgeNew" }}</span>{{ end }}</h3>
   {{ if $desc }}{{ with $p.Description }}<p class="post-item-desc">{{ . }}</p>{{ end }}{{ end }}
   {{ if $desc }}{{ with $p.Params.results }}{{ with index . 0 }}<p class="post-item-stat"><span class="post-item-stat-value">{{ .value }}</span> {{ .label }}</p>{{ end }}{{ end }}{{ end }}
   <p class="meta">
-    <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>
-    <span aria-hidden="true">·</span> {{ $p.ReadingTime }} min read
+    <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_medium" }}</time>
+    <span aria-hidden="true">·</span> {{ i18n "readingTime" $p.ReadingTime }}
     {{- with $p.Params.topics }}
     <span aria-hidden="true">·</span> {{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ with site.GetPage (printf "/topics/%s" $t) }}{{ .Title }}{{ end }}{{ end }}
     {{- end }}

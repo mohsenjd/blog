@@ -1129,6 +1129,29 @@ kbd {
 }
 .badge-new[hidden] { display: none; }
 
+/* "EN": a post that isn't translated yet, shown in its English original */
+.badge-lang {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  vertical-align: 0.15em;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border: 1px solid var(--border, currentColor);
+  border-radius: 999px;
+}
+
+/* language links in the header */
+.lang-switch { display: flex; align-items: center; gap: 0.1rem; margin-left: 0.25rem; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; }
+.lang-switch a, .lang-switch .lang-current { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.4rem; text-decoration: none; }
+.lang-switch a { color: var(--muted); }
+.lang-switch a:hover { color: var(--text); }
+.lang-switch .lang-current { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (max-width: 40rem) { .lang-switch a, .lang-switch .lang-current { padding: 0 0.3rem; } }
+
 /* reading progress */
 .read-progress {
   position: fixed;
@@ -1151,7 +1174,7 @@ kbd {
 .toc-left[hidden] { display: none; }
 
 @media print {
-  .read-progress, .path-nav, .lab-setup, .badge-new { display: none !important; }
+  .read-progress, .path-nav, .lab-setup, .badge-new, .lang-switch { display: none !important; }
   .lab-card { background: none; border-color: #ccc; }
   .bars .bar { background: #999 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

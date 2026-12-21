@@ -9,7 +9,7 @@
     "bash" "Shell" "xml" "XML" "kotlin" "Kotlin" "javascript" "JavaScript" }}
 {{- $isOutput := eq $lang "" }}
 {{- $label := "" }}
-{{- if $isOutput }}{{ $label = "Output" }}
+{{- if $isOutput }}{{ $label = i18n "codeOutput" }}
 {{- else if ne $lang "text" }}{{ $label = index $names $lang | default (title $lang) }}
 {{- end }}
 <figure class="code-block{{ if $isOutput }} is-output{{ end }}"{{ with $lang }} data-lang="{{ . }}"{{ end }}>

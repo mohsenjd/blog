@@ -1,3 +1,10 @@
+{{- /* One small coffee drink per language: English = latte glass, French = café au lait bowl,
+       German = espresso cup. Drawn with currentColor so they follow the theme. */ -}}
+{{- $icons := dict
+  "en" `<svg class="lang-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="steam" d="M9 5c-1-1 1-2 0-3M13 5c-1-1 1-2 0-3"/><path d="M6 7h10l-1.2 12a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path class="fill" d="M6.5 12h9"/><path d="M6.3 10h9.4" /></svg>`
+  "fr" `<svg class="lang-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="steam" d="M9 7c-1-1 1-2 0-3M13 7c-1-1 1-2 0-3"/><path d="M3 10h18a9 8 0 0 1-9 8 9 8 0 0 1-9-8z"/><path d="M8 20.5h8"/><path class="fill" d="M6 12.5h12"/></svg>`
+  "de" `<svg class="lang-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="steam" d="M9 8c-1-1 1-2 0-3M12.5 8c-1-1 1-2 0-3"/><path d="M5 11h11v3.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 12h1.5a2 2 0 0 1 0 4H15.8"/><path d="M3.5 21h15"/></svg>`
+}}
 {{- /* Language links. On a post, each link goes to that post's translation if it exists,
        and otherwise to the home page in that language. */ -}}
 {{- $here := . }}
@@ -6,11 +13,11 @@
   {{- $lang := .Language }}
   {{- $url := "" }}
   {{- if eq $lang.Lang site.Language.Lang }}
-    <span class="lang-current" aria-current="true" lang="{{ $lang.Locale | default $lang.Lang }}">{{ upper $lang.Lang }}</span>
+    <span class="lang-current" aria-current="true" lang="{{ $lang.Locale | default $lang.Lang }}" title="{{ $lang.Label }}">{{ index $icons $lang.Lang | safeHTML }}<span class="lang-code">{{ upper $lang.Lang }}</span></span>
   {{- else }}
     {{- range $here.AllTranslations }}{{ if eq .Language.Lang $lang.Lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
     {{- if not $url }}{{ $url = "/" }}{{ if ne $lang.Lang hugo.Sites.Default.Language.Lang }}{{ $url = printf "/%s/" $lang.Lang }}{{ end }}{{ end }}
-    <a href="{{ $url }}" hreflang="{{ $lang.Locale | default $lang.Lang }}" lang="{{ $lang.Locale | default $lang.Lang }}" title="{{ $lang.Label }}">{{ upper $lang.Lang }}</a>
+    <a href="{{ $url }}" hreflang="{{ $lang.Locale | default $lang.Lang }}" lang="{{ $lang.Locale | default $lang.Lang }}" title="{{ $lang.Label }}">{{ index $icons $lang.Lang | safeHTML }}<span class="lang-code">{{ upper $lang.Lang }}</span></a>
   {{- end }}
   {{- end }}
 </nav>

@@ -6,7 +6,7 @@ slug: soft-delete-surprises
 description: "I added soft delete to a bookstore schema and tested what breaks. Only 1 of 4 unique-constraint setups both let a deleted customer sign up again and blocked duplicates. With 94% of rows deleted, a partial index made 20,000 lookups 24 times faster and was 7 times smaller. In Hibernate 6.6, @SQLRestriction hid deleted rows from find and JPQL but not from native SQL, a lazy link to a deleted customer threw ObjectNotFoundException, and an eager one quietly became null."
 topics: ["databases", "spring-jpa"]
 tags: ["postgresql", "hibernate", "soft-delete", "indexes", "constraints"]
-related: ["foreign-keys-might-not-exist", "double-click-two-orders", "postgres-ignores-your-index", "get-or-create-upsert"]
+related: ["foreign-keys-might-not-exist", "double-click-two-orders", "postgres-ignores-your-index", "get-or-create-upsert", "not-in-null-trap"]
 tested_with: ["JDK 25", "Hibernate 6.6", "PostgreSQL 18", "pgjdbc 42.7"]
 results:
   - value: "1 of 4"

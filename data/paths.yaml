@@ -28,6 +28,7 @@
     - jsonb-indexes-and-updates
     - get-or-create-upsert
     - postgres-text-search
+    - not-in-null-trap
     - optimistic-locking-lost-updates
     - write-skew-isolation-levels
     - deadlocks-update-order

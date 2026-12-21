@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: not-in-null-trap
+      why: NOT IN went from 44 ms to 206 seconds when the subquery grew 10 percent.
     - post: postgres-text-search
       why: A search box that reads the whole table, and matches art inside party.
     - post: index-write-cost
@@ -182,6 +184,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: not-in-null-trap
+      why: One NULL made NOT IN return no rows at all, with no error.
     - post: java-collections-surprises
       why: A map full of entries that could not be found, and a list loop that skipped one.
     - post: threadlocal-leaks-in-thread-pools

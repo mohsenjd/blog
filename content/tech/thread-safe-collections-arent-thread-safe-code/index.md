@@ -6,7 +6,7 @@ slug: thread-safe-collections-arent-thread-safe-code
 description: "I counted 8,000,000 events from 8 threads. A HashMap lost 4% of them, which is expected. A synchronizedMap lost 4% too, and so did a ConcurrentHashMap, when I used get and then put. merge() lost none. A get-then-put cache loaded each of 200 values about 8 times instead of once. A shared SimpleDateFormat returned a wrong result for 72% of 800,000 calls, and threw exceptions on top of that."
 topics: ["java", "practices"]
 tags: ["concurrency", "concurrenthashmap", "threads", "simpledateformat", "java"]
-related: ["double-click-two-orders", "cache-stampede", "date-time-bugs"]
+related: ["double-click-two-orders", "cache-stampede", "date-time-bugs", "java-collections-surprises"]
 tested_with: ["JDK 25"]
 results:
   - value: "4–5%"

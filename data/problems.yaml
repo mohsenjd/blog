@@ -184,6 +184,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: bigdecimal-surprises
+      why: Adding 0.10 a million times gave 100000.00000133, and 2.0 was not equal to 2.00.
     - post: not-in-null-trap
       why: One NULL made NOT IN return no rows at all, with no error.
     - post: java-collections-surprises

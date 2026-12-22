@@ -84,6 +84,7 @@
     - thread-safe-collections-arent-thread-safe-code
     - threadlocal-leaks-in-thread-pools
     - java-collections-surprises
+    - bigdecimal-surprises
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine

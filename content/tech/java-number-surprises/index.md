@@ -6,7 +6,7 @@ slug: java-number-surprises
 description: "I ran the integer and double behaviours that surprise people on JDK 25. Boxed Integers compared with == were equal for only 128 of 1,000 values. 100,000 × 100,000 gave 1,410,065,408. Math.abs(Integer.MIN_VALUE) is negative. -7 % 3 is -1. NaN is not equal to itself, except in equals. And adding 70,000 to a short gave 4,474."
 topics: ["java", "practices"]
 tags: ["integer", "overflow", "boxing", "modulo", "double"]
-related: ["java-string-surprises", "bigdecimal-surprises", "java-collections-surprises"]
+related: ["java-string-surprises", "bigdecimal-surprises", "java-collections-surprises", "enum-persistence-surprises"]
 tested_with: ["JDK 25"]
 results:
   - value: "128 of 1,000"

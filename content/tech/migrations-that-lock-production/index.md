@@ -6,7 +6,7 @@ slug: migrations-that-lock-production
 description: "An ADD COLUMN that takes a millisecond and still freezes the table for 13 seconds, defaults and type changes that rewrite every row, indexes and constraints that block writes, and a rename that breaks the version still running. Five PostgreSQL migration traps, measured under live traffic."
 topics: ["databases", "performance"]
 tags: ["postgresql", "migrations", "locking", "zero-downtime"]
-related: ["db-locks-during-http-calls", "foreign-keys-might-not-exist", "transactional-surprises", "postgres-ignores-your-index", "long-transactions-block-vacuum", "deleting-old-rows"]
+related: ["db-locks-during-http-calls", "foreign-keys-might-not-exist", "transactional-surprises", "postgres-ignores-your-index", "long-transactions-block-vacuum", "deleting-old-rows", "enum-persistence-surprises"]
 tested_with: ["PostgreSQL 18"]
 results:
   - value: "1 ms"

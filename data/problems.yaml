@@ -186,6 +186,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: spring-bean-scope-surprises
+      why: A singleton field returned another call's user in 1,996 of 2,000 concurrent calls.
     - post: enum-persistence-surprises
       why: Adding one enum constant made 600 of 900 stored rows read back as the wrong status.
     - post: java-number-surprises

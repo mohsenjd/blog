@@ -6,7 +6,7 @@ slug: threadlocal-leaks-in-thread-pools
 description: "A ThreadLocal in a thread pool outlives the task that set it. With no cleanup, 100% of anonymous tasks saw the previous user. With cleanup after success, 12–15% still did, because failed tasks skipped it. With try/finally, 0 did. An InheritableThreadLocal gave all 1,000 later tasks the value from when the pool's threads started. And 50 forgotten 4 MB values kept 255 MB of heap alive after the work was done."
 topics: ["java", "practices"]
 tags: ["threadlocal", "thread-pool", "context", "memory", "scopedvalue"]
-related: ["request-id-lost-in-logs", "virtual-threads-surprises", "oomkilled-but-the-heap-was-fine"]
+related: ["request-id-lost-in-logs", "virtual-threads-surprises", "oomkilled-but-the-heap-was-fine", "spring-bean-scope-surprises"]
 tested_with: ["JDK 25"]
 results:
   - value: "100% → 0%"

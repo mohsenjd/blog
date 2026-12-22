@@ -6,7 +6,7 @@ slug: cacheable-surprises
 description: "Spring's @Cacheable with Spring Boot's defaults kept every entry forever: 1 GB of heap for 500,000 books, with or without Caffeine on the classpath. A bounded cache of 100,000 entries kept 94% of the hits in under a third of the memory. And then the quiet bugs: an @CacheEvict that removed nothing, a cached 'not found' that hid a new book, two methods sharing keys until a ClassCastException, a caller's edit that every other caller saw, and calls that skipped the cache entirely."
 topics: ["java", "performance"]
 tags: ["spring-boot", "caching", "caffeine", "memory", "spring"]
-related: ["async-unbounded-queue", "cache-stampede", "oomkilled-but-the-heap-was-fine"]
+related: ["async-unbounded-queue", "cache-stampede", "oomkilled-but-the-heap-was-fine", "spring-bean-scope-surprises"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "Caffeine 3.1"]
 results:
   - value: "1,048 MB"

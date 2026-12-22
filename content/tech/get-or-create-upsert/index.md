@@ -6,7 +6,7 @@ slug: get-or-create-upsert
 description: "I ran 'find the tag, or create it' from 8 threads. SELECT-then-INSERT failed with unique violations in every run (3 to 10 per 40,000 calls). INSERT ... ON CONFLICT DO NOTHING never failed, but burned an id for every call: 200,000 calls on 500 rows took the sequence to 200,500. DO UPDATE burned ids too, and left 200,000 dead rows and a table 155 times larger. Counters: read-then-write lost 8.3–8.5% of increments; the upsert lost none."
 topics: ["databases", "spring-jpa"]
 tags: ["postgresql", "upsert", "on-conflict", "concurrency", "sequences"]
-related: ["double-click-two-orders", "write-skew-isolation-levels", "soft-delete-surprises"]
+related: ["double-click-two-orders", "write-skew-isolation-levels", "soft-delete-surprises", "postgres-sequence-gaps"]
 tested_with: ["JDK 25", "PostgreSQL 18", "pgjdbc 42.7"]
 results:
   - value: "3–10"

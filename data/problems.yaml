@@ -78,6 +78,8 @@
   title: Something happened twice, or not at all
   blurb: Duplicate orders, emails sent twice, updates that silently disappear.
   posts:
+    - post: postgres-sequence-gaps
+      why: A poller that read "id greater than the last one seen" never saw the row with id 1.
     - post: get-or-create-upsert
       why: Two requests both found nothing, and both tried to create it.
     - post: thread-safe-collections-arent-thread-safe-code

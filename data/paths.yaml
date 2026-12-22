@@ -33,6 +33,7 @@
     - write-skew-isolation-levels
     - deadlocks-update-order
     - postgres-job-queue-skip-locked
+    - postgres-sequence-gaps
     - migrations-that-lock-production
     - foreign-keys-might-not-exist
     - soft-delete-surprises

@@ -6,7 +6,7 @@ slug: postgres-job-queue-skip-locked
 description: "I ran 1,000 jobs through a PostgreSQL table with 8 workers, four ways. Select-then-update ran 944 jobs twice. FOR UPDATE ran each job once, but took 13.6 s, slower than one worker would. FOR UPDATE SKIP LOCKED took 1.6 s with no duplicates. Then a worker died mid-job: holding the lock put the job back automatically, a 'running' status left it stuck, and a sweep for stuck jobs ran a slow job twice."
 topics: ["databases", "practices"]
 tags: ["postgresql", "skip-locked", "job-queue", "locking", "concurrency"]
-related: ["deadlocks-update-order", "long-transactions-block-vacuum", "double-click-two-orders"]
+related: ["deadlocks-update-order", "long-transactions-block-vacuum", "double-click-two-orders", "postgres-sequence-gaps"]
 tested_with: ["JDK 25", "PostgreSQL 18", "pgjdbc 42.7"]
 results:
   - value: "944"

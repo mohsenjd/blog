@@ -87,6 +87,7 @@
     - java-collections-surprises
     - bigdecimal-surprises
     - java-string-surprises
+    - java-number-surprises
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine

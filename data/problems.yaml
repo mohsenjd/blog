@@ -186,6 +186,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: java-number-surprises
+      why: 100,000 times 100,000 gave 1,410,065,408, and equal Integers were not == above 127.
     - post: java-string-surprises
       why: split dropped trailing fields, and a Turkish locale made "FILE".toLowerCase() differ from "file".
     - post: bigdecimal-surprises

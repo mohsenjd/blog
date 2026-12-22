@@ -6,7 +6,7 @@ slug: bigdecimal-surprises
 description: "I ran the decimal-number behaviours that surprise people. Adding 0.10 a million times with a double gave 100000.00000133; BigDecimal gave exactly 100000.00. new BigDecimal(0.1) has 55 digits. 2.0 and 2.00 are not equal, so 0 of 1,000 HashMap lookups succeeded. Dividing 1 by 3 throws. And splitting 100.00 three ways loses a cent."
 topics: ["java", "practices"]
 tags: ["bigdecimal", "double", "rounding", "numeric", "hashmap"]
-related: ["java-collections-surprises", "jackson-json-surprises", "date-time-bugs"]
+related: ["java-collections-surprises", "jackson-json-surprises", "date-time-bugs", "java-string-surprises"]
 tested_with: ["JDK 25", "PostgreSQL 18"]
 results:
   - value: "100000.00000133"

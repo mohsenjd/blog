@@ -85,6 +85,7 @@
     - threadlocal-leaks-in-thread-pools
     - java-collections-surprises
     - bigdecimal-surprises
+    - java-string-surprises
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine

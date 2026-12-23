@@ -6,7 +6,7 @@ slug: choosing-a-garbage-collector
 description: "I ran the same Java workload, a 600 MB cache and 2,000 requests per second, for 60 seconds with each of JDK 25's main garbage collectors, three times each. The median request took 0.9 ms with all of them. The slowest took up to 695 ms with Serial, 213 ms with Parallel, 153 ms with G1 and 86 ms with ZGC, whose own pauses never passed 0.2 ms. With 1 CPU, the JVM picked Serial by itself."
 topics: ["java", "performance"]
 tags: ["jvm", "garbage-collection", "g1", "zgc", "latency"]
-related: ["oomkilled-but-the-heap-was-fine", "finding-hot-spots-with-jfr", "jdk25-aot-cache-startup", "java-object-memory-cost"]
+related: ["oomkilled-but-the-heap-was-fine", "finding-hot-spots-with-jfr", "jdk25-aot-cache-startup", "java-object-memory-cost", "java-allocation-cost"]
 tested_with: ["JDK 25"]
 results:
   - value: "0.9 ms"

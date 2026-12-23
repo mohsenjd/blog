@@ -6,7 +6,7 @@ slug: java-string-surprises
 description: "I ran the String behaviours that surprise people. \"a,b,,\".split(\",\") returns 2 items, not 4. An emoji has length 2. Under a Turkish default locale, \"FILE\".toLowerCase() is not \"file\". Cutting a string in the middle of an emoji silently turned it into a question mark. And building a string with += took 268 ms for 80,000 characters, against 0.15 ms for a StringBuilder."
 topics: ["java", "practices"]
 tags: ["string", "unicode", "locale", "split", "regex"]
-related: ["regex-catastrophic-backtracking", "java-collections-surprises", "bigdecimal-surprises", "java-number-surprises"]
+related: ["regex-catastrophic-backtracking", "java-collections-surprises", "bigdecimal-surprises", "java-number-surprises", "java-allocation-cost"]
 tested_with: ["JDK 25"]
 results:
   - value: "2 instead of 4"

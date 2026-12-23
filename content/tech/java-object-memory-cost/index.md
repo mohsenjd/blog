@@ -6,7 +6,7 @@ slug: java-object-memory-cost
 description: "I measured the heap used by a million of each common Java object on JDK 25. A boxed Integer costs 16 bytes, so a list of a million of them takes 20 bytes per number against 4 for an int[]. A 12-character String costs 56 bytes. A HashMap<Integer,Integer> costs 72 bytes per entry for 8 bytes of data. An empty ArrayList is 24 bytes and a one-entry HashMap is 160. Compact object headers saved 8 bytes on most of them."
 topics: ["java", "performance"]
 tags: ["memory", "heap", "boxing", "hashmap", "string"]
-related: ["java-collections-surprises", "oomkilled-but-the-heap-was-fine", "choosing-a-garbage-collector"]
+related: ["java-collections-surprises", "oomkilled-but-the-heap-was-fine", "choosing-a-garbage-collector", "java-allocation-cost"]
 tested_with: ["JDK 25"]
 results:
   - value: "20 vs 4 bytes"

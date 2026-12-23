@@ -107,6 +107,8 @@
   title: It ran out of memory
   blurb: OutOfMemoryError, or the container was killed while the heap looked fine.
   posts:
+    - post: java-allocation-cost
+      why: String.format allocated 516 bytes a call against 68 for concatenation.
     - post: java-object-memory-cost
       why: A map of a million ids to counts used 72 bytes an entry for 8 bytes of data.
     - post: java-collections-surprises

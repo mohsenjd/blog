@@ -6,7 +6,7 @@ slug: logs-you-never-got
 description: "With a slow log reader, Logback's default AsyncAppender silently dropped 58% of INFO lines. Synchronous logging kept every line and pushed the median response to 11.7 seconds. A bigger queue lost the last 11 seconds of logs at shutdown. And after 7,246 errors, the JVM started logging NullPointerExceptions with no message and no stack trace. Measured, with the settings that change it."
 topics: ["java", "practices"]
 tags: ["logging", "logback", "observability", "spring-boot", "jvm"]
-related: ["request-id-lost-in-logs", "secrets-in-logs", "error-rate-says-zero", "scheduled-jobs-run-late", "exception-cost"]
+related: ["request-id-lost-in-logs", "secrets-in-logs", "error-rate-says-zero", "scheduled-jobs-run-late", "exception-cost", "logging-costs"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "Logback 1.5"]
 results:
   - value: "58%"

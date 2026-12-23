@@ -6,7 +6,7 @@ slug: exception-cost
 description: "I measured the cost of throwing and catching an exception on JDK 25. Returning an error code through 10 method calls took 7 ns. Throwing an exception through the same calls took about 800 ns, an exception without a stack trace still 430 ns, and printing its stack trace 3,000 ns. At 200 frames, printing the trace took 38 microseconds. Parsing a million strings with try/catch was the fastest way when all were valid, and 15 times slower when half were invalid."
 topics: ["java", "performance"]
 tags: ["java", "exceptions", "performance", "jit", "benchmarks"]
-related: ["exceptions-that-hide-the-real-cause", "finding-hot-spots-with-jfr", "logs-you-never-got"]
+related: ["exceptions-that-hide-the-real-cause", "finding-hot-spots-with-jfr", "logs-you-never-got", "logging-costs"]
 tested_with: ["JDK 25"]
 results:
   - value: "7 vs 800 ns"

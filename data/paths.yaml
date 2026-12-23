@@ -61,6 +61,7 @@
     - error-rate-says-zero
     - metrics-tags-crash-the-app
     - logs-you-never-got
+    - logging-costs
     - request-id-lost-in-logs
     - secrets-in-logs
     - reading-thread-dumps

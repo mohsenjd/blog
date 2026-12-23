@@ -229,6 +229,8 @@
   title: I can't see what happened
   blurb: Logs, metrics and errors that don't show the real problem.
   posts:
+    - post: logging-costs
+      why: A default async appender silently dropped 21% of 250,000 log lines.
     - post: exceptions-that-hide-the-real-cause
       why: Errors whose real cause is lost on the way to the log.
     - post: logs-you-never-got

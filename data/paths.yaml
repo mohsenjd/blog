@@ -94,6 +94,7 @@
     - java-object-memory-cost
     - counters-under-contention
     - java-allocation-cost
+    - reading-files-in-java
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine

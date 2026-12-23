@@ -6,7 +6,7 @@ slug: java-allocation-cost
 description: "I measured the exact bytes allocated per call for 27 everyday Java operations on JDK 25. String.format allocated 516 bytes against 68 for concatenation. Pattern.matches allocated 1,392 bytes because it compiles the regex every call, 10 times a precompiled pattern. replaceAll allocated 728 bytes against 48 for replace. A stream sum allocated 208 bytes against none for a loop. Building 5 million strings with format caused 48 young collections; concatenation caused 6."
 topics: ["java", "performance"]
 tags: ["allocation", "garbage-collection", "string", "streams", "regex"]
-related: ["java-object-memory-cost", "java-string-surprises", "choosing-a-garbage-collector"]
+related: ["java-object-memory-cost", "java-string-surprises", "choosing-a-garbage-collector", "reading-files-in-java"]
 tested_with: ["JDK 25"]
 results:
   - value: "516 vs 68 bytes"

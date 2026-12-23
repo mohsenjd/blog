@@ -6,7 +6,7 @@ slug: rate-limiting-algorithms
 description: "I ran four rate limiting algorithms, and Guava's RateLimiter, against the same traffic. A fixed window let 200 requests through in 0.1 s with a limit of 100 per minute. Every algorithm let 100 through in one second. With a limit of 10 per second, a normal page load of 20 requests lost half of them, except with a token bucket sized for bursts. Three instances with their own counters turned 100 per minute into 300 to 360. Guava allowed a burst of 2 and blocked threads instead of rejecting."
 topics: ["performance", "practices"]
 tags: ["rate-limiting", "token-bucket", "guava", "api", "scaling"]
-related: ["retries-make-outages-worse", "second-instance-surprises", "load-testing-pitfalls"]
+related: ["retries-make-outages-worse", "second-instance-surprises", "load-testing-pitfalls", "counters-under-contention"]
 tested_with: ["JDK 25", "Guava 33.4"]
 results:
   - value: "200 in 0.1 s"

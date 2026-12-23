@@ -132,6 +132,8 @@
   title: It falls over under load
   blurb: Fine in normal traffic, failing during peaks, deploys or a slow dependency.
   posts:
+    - post: counters-under-contention
+      why: 16 threads on one AtomicLong took 1.2 to 2.0 seconds; LongAdder took under 0.1.
     - post: overload-queue-or-reject
       why: A 10-second spike, and requests kept failing for 8 to 10 seconds after it ended.
     - post: exception-cost

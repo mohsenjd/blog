@@ -6,7 +6,7 @@ slug: finding-hot-spots-with-jfr
 description: "I planted four performance problems in a small Java service and looked for them with Java Flight Recorder and the jfr tool that comes with the JDK. Fixing what it found cut CPU per request from 46 µs to 14 µs. Lock contention only showed up after changing a threshold, the 2 ms 'database' wait never showed up in the CPU profile, the overhead was within run-to-run noise, and every recording contained my environment variables and command-line arguments in plain text."
 topics: ["java", "performance"]
 tags: ["jfr", "profiling", "jvm", "observability", "security"]
-related: ["reading-thread-dumps", "secrets-in-logs", "regex-catastrophic-backtracking", "choosing-a-garbage-collector", "exception-cost"]
+related: ["reading-thread-dumps", "secrets-in-logs", "regex-catastrophic-backtracking", "choosing-a-garbage-collector", "exception-cost", "counters-under-contention"]
 tested_with: ["JDK 25"]
 results:
   - value: "46 µs → 14 µs"

@@ -91,6 +91,7 @@
     - enum-persistence-surprises
     - spring-bean-scope-surprises
     - java-object-memory-cost
+    - counters-under-contention
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine

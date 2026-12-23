@@ -90,6 +90,7 @@
     - java-number-surprises
     - enum-persistence-surprises
     - spring-bean-scope-surprises
+    - java-object-memory-cost
     - parallel-stream-common-pool
     - cacheable-surprises
     - oomkilled-but-the-heap-was-fine

@@ -107,6 +107,8 @@
   title: It ran out of memory
   blurb: OutOfMemoryError, or the container was killed while the heap looked fine.
   posts:
+    - post: java-object-memory-cost
+      why: A map of a million ids to counts used 72 bytes an entry for 8 bytes of data.
     - post: java-collections-surprises
       why: A 10-element subList kept a 146 MB list alive.
     - post: threadlocal-leaks-in-thread-pools

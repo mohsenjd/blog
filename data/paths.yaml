@@ -44,6 +44,7 @@
     - load-testing-pitfalls
     - overload-queue-or-reject
     - retries-make-outages-worse
+    - circuit-breaker-measured
     - rate-limiting-algorithms
     - cache-stampede
     - apache-httpclient-defaults

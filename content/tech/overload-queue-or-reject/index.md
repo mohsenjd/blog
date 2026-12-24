@@ -6,7 +6,7 @@ slug: overload-queue-or-reject
 description: "I sent a Java server 45% more requests than it could handle for 10 seconds, then dropped to 58% of its capacity. With an unbounded queue, only 12–19% of requests succeeded, 81–88% of the server's work went to clients that had already given up, and requests kept failing for 8 to 10 seconds after the spike ended. Rejecting with 503 once 50 requests were waiting answered 75–78% successfully, with no timeouts. Rejecting requests that had waited 300 ms answered 85–86%."
 topics: ["performance", "practices"]
 tags: ["java", "load-shedding", "queues", "timeouts", "http"]
-related: ["load-testing-pitfalls", "retries-make-outages-worse", "async-unbounded-queue"]
+related: ["load-testing-pitfalls", "retries-make-outages-worse", "async-unbounded-queue", "circuit-breaker-measured"]
 tested_with: ["JDK 25"]
 results:
   - value: "12–19% vs 75–86%"

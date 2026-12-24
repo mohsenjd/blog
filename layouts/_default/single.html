@@ -75,8 +75,8 @@
         {{ if and (ge $idx 0) (lt (add $idx 1) (len $list)) }}{{ $newer = partial "post-by-slug.html" (path.Base (index $list (add $idx 1)).Path) }}{{ end }}
         {{ if or $older $newer }}
         <nav class="pager" aria-label="{{ i18n "pagerLabel" }}">
-          {{ with $older }}<a class="prev" href="{{ .RelPermalink }}"><small>{{ i18n "pagerOlder" }}</small>{{ .Title }}</a>{{ end }}
-          {{ with $newer }}<a class="next" href="{{ .RelPermalink }}"><small>{{ i18n "pagerNewer" }}</small>{{ .Title }}</a>{{ end }}
+          {{ with $older }}<a class="prev" href="{{ .RelPermalink }}"{{ if ne .Language.Lang site.Language.Lang }} hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ end }}><small>{{ i18n "pagerOlder" }}</small>{{ .Title }}{{ partial "lang-badge.html" . }}</a>{{ end }}
+          {{ with $newer }}<a class="next" href="{{ .RelPermalink }}"{{ if ne .Language.Lang site.Language.Lang }} hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ end }}><small>{{ i18n "pagerNewer" }}</small>{{ .Title }}{{ partial "lang-badge.html" . }}</a>{{ end }}
         </nav>
         {{ end }}
       </footer>

@@ -5,7 +5,7 @@
   <p class="label">{{ printf (i18n "pathNavLabel") (add $i 1) $n }}</p>
   <h2 class="path-nav-title" id="path-nav-title">{{ partial "path-text.html" (dict "path" .path "field" "title") }}</h2>
   {{- if lt (add $i 1) $n }}{{ with index .pages (add $i 1) }}
-  <a class="path-next" href="{{ .RelPermalink }}"><small>{{ i18n "pathNavNext" }}</small>{{ .Title }}</a>
+  <a class="path-next" href="{{ .RelPermalink }}"{{ if ne .Language.Lang site.Language.Lang }} hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ end }}><small>{{ i18n "pathNavNext" }}</small>{{ .Title }}{{ partial "lang-badge.html" . }}</a>
   {{- end }}{{ else }}
   <p class="meta">{{ i18n "pathNavEnd" }} <a href="{{ "/" | relLangURL }}#paths">{{ i18n "pathNavPickAnother" }}</a>.</p>
   {{- end }}
@@ -14,7 +14,7 @@
     <ol class="path-steps">
     {{- range $k, $p := .pages }}
     <li{{ if eq $k $i }} class="current"{{ else if lt $k $i }} class="done"{{ end }}>
-      {{- if eq $k $i }}<span aria-current="page">{{ $p.Title }}</span>{{ else }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ end -}}
+      {{- if eq $k $i }}<span aria-current="page">{{ $p.Title }}</span>{{ else }}<a href="{{ $p.RelPermalink }}"{{ if ne $p.Language.Lang site.Language.Lang }} hreflang="{{ $p.Language.Lang }}" lang="{{ $p.Language.Lang }}"{{ end }}>{{ $p.Title }}</a>{{ partial "lang-badge.html" $p }}{{ end -}}
     </li>
     {{- end }}
     </ol>

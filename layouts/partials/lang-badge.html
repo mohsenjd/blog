@@ -1,0 +1,3 @@
+{{- /* Small "EN" mark after a link whose target isn't in the language of the page you are on
+       (an untranslated post, shown in its English original). Pass the target page. */ -}}
+{{- if ne .Language.Lang site.Language.Lang }}<span class="badge-lang" title="{{ i18n "onlyInEnglishTitle" }}">{{ i18n "onlyInEnglish" }}</span>{{ end -}}

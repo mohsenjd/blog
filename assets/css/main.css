@@ -1394,3 +1394,23 @@ kbd {
   .nav-links a { padding: 0 0.4rem; }
 }
 
+
+/* the other language isn't available for this page: link goes to that language's home, dimmed */
+.lang-switch a.lang-missing { opacity: 0.55; }
+.lang-switch a.lang-missing:hover, .lang-switch a.lang-missing:focus-visible { opacity: 1; }
+
+/* shown on an English-only page to someone who was reading French or German */
+.lang-note {
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), var(--wide, 64rem));
+  margin: 0.9rem auto 0;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--accent-soft, transparent);
+  border: 1px solid var(--border, currentColor);
+  border-radius: 0.6rem;
+}
+.lang-note a { font-weight: 600; white-space: nowrap; }

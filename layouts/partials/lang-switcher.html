@@ -5,19 +5,36 @@
   "fr" `<svg class="lang-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="steam" d="M9 7c-1-1 1-2 0-3M13 7c-1-1 1-2 0-3"/><path d="M3 10h18a9 8 0 0 1-9 8 9 8 0 0 1-9-8z"/><path d="M8 20.5h8"/><path class="fill" d="M6 12.5h12"/></svg>`
   "de" `<svg class="lang-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="steam" d="M9 8c-1-1 1-2 0-3M12.5 8c-1-1 1-2 0-3"/><path d="M5 11h11v3.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 12h1.5a2 2 0 0 1 0 4H15.8"/><path d="M3.5 21h15"/></svg>`
 }}
-{{- /* Language links. On a post, each link goes to that post's translation if it exists,
-       and otherwise to the home page in that language. */ -}}
+{{- /* Language links. Each link goes to this page's translation. If there isn't one:
+       - a tag or topic page goes to that language's list of tags or topics;
+       - anything else (an untranslated post, say) goes to that language's home page, and the link is
+         marked .lang-missing (dimmed, with a tooltip) so it doesn't look like a straight swap.
+       The note text is in each language so the English page can show it to a French or German reader. */ -}}
+{{- $notes := dict
+  "en" (dict "tip" "Not translated yet: English home page" "note" "This page is not translated. You are reading the original." "back" "Back to the English site")
+  "fr" (dict "tip" "Pas encore traduit : accueil en français" "note" "Cet article n'est pas encore traduit. Vous lisez l'original en anglais." "back" "Retour au site en français")
+  "de" (dict "tip" "Noch nicht übersetzt: deutsche Startseite" "note" "Dieser Beitrag ist noch nicht übersetzt. Angezeigt wird das englische Original." "back" "Zurück zur deutschen Seite")
+}}
 {{- $here := . }}
 <nav class="lang-switch" aria-label="{{ i18n "language" }}">
   {{- range hugo.Sites }}
   {{- $lang := .Language }}
+  {{- $site := . }}
   {{- $url := "" }}
+  {{- $missing := false }}
   {{- if eq $lang.Lang site.Language.Lang }}
     <span class="lang-current" aria-current="true" lang="{{ $lang.Locale | default $lang.Lang }}" title="{{ $lang.Label }}">{{ index $icons $lang.Lang | safeHTML }}<span class="lang-code">{{ upper $lang.Lang }}</span></span>
   {{- else }}
-    {{- range $here.AllTranslations }}{{ if eq .Language.Lang $lang.Lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
-    {{- if not $url }}{{ $url = "/" }}{{ if ne $lang.Lang hugo.Sites.Default.Language.Lang }}{{ $url = printf "/%s/" $lang.Lang }}{{ end }}{{ end }}
-    <a href="{{ $url }}" hreflang="{{ $lang.Locale | default $lang.Lang }}" lang="{{ $lang.Locale | default $lang.Lang }}" title="{{ $lang.Label }}">{{ index $icons $lang.Lang | safeHTML }}<span class="lang-code">{{ upper $lang.Lang }}</span></a>
+    {{- range $here.AllTranslations }}
+      {{- if eq .Language.Lang $lang.Lang }}
+        {{- /* a tag page and a topic page can share a translation key: only accept the same kind of term */ -}}
+        {{- if or (ne $here.Kind "term") (eq .Data.Plural $here.Data.Plural) }}{{ $url = .RelPermalink }}{{ end }}
+      {{- end }}
+    {{- end }}
+    {{- if and (not $url) (eq $here.Kind "term") }}{{ with $site.GetPage (printf "/%s" $here.Data.Plural) }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+    {{- if not $url }}{{ $missing = true }}{{ $url = "/" }}{{ if ne $lang.Lang hugo.Sites.Default.Language.Lang }}{{ $url = printf "/%s/" $lang.Lang }}{{ end }}{{ end }}
+    {{- $n := index $notes $lang.Lang }}
+    <a href="{{ $url }}" hreflang="{{ $lang.Locale | default $lang.Lang }}" lang="{{ $lang.Locale | default $lang.Lang }}" data-lang="{{ $lang.Lang }}" title="{{ if $missing }}{{ $n.tip }}{{ else }}{{ $lang.Label }}{{ end }}"{{ if $missing }} class="lang-missing" data-note="{{ $n.note }}" data-back="{{ $n.back }}"{{ end }}>{{ index $icons $lang.Lang | safeHTML }}<span class="lang-code">{{ upper $lang.Lang }}</span></a>
   {{- end }}
   {{- end }}
 </nav>

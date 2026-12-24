@@ -727,4 +727,33 @@
     document.querySelectorAll('.bars.bars-wait').forEach(function (c) { seen.observe(c); });
   }
 
+  // ---------- language memory ----------
+  // A French or German reader who follows a link to an English-only page lands in English with no
+  // translation to switch to. Remember the language they were reading in (this tab only) and, on such
+  // a page, show a short note with a way back. Choosing EN yourself clears it.
+  try {
+    var pageLang = (root.getAttribute('lang') || 'en').slice(0, 2);
+    if (pageLang !== 'en') sessionStorage.setItem('lang', pageLang);
+    document.querySelectorAll('.lang-switch a[data-lang="en"]').forEach(function (a) {
+      a.addEventListener('click', function () { try { sessionStorage.setItem('lang', 'en'); } catch (e) {} });
+    });
+    var pref = sessionStorage.getItem('lang');
+    if (pageLang === 'en' && pref && pref !== 'en') {
+      var missing = document.querySelector('.lang-switch a.lang-missing[data-lang="' + pref + '"]');
+      var main = document.getElementById('main-content');
+      if (missing && main && missing.getAttribute('data-note')) {
+        var note = document.createElement('p');
+        note.className = 'lang-note';
+        note.setAttribute('role', 'note');
+        note.setAttribute('lang', pref);
+        note.appendChild(document.createTextNode(missing.getAttribute('data-note') + ' '));
+        var back = document.createElement('a');
+        back.href = missing.getAttribute('href');
+        back.textContent = missing.getAttribute('data-back') + ' \u2192';
+        note.appendChild(back);
+        main.insertBefore(note, main.firstChild);
+      }
+    }
+  } catch (e) {}
+
 })();

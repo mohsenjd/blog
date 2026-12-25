@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: async-default-executor-lookup
+      why: One extra executor bean made background emails take 2,080 ms instead of 136 ms.
     - post: not-in-null-trap
       why: NOT IN went from 44 ms to 206 seconds when the subquery grew 10 percent.
     - post: postgres-text-search

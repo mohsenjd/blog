@@ -6,7 +6,7 @@ slug: spring-bean-scope-surprises
 description: "I ran the Spring bean behaviours that look random under load. A singleton holding a 'current user' field returned another request's user in 1,996 of 2,000 concurrent calls. A prototype injected into a singleton was created once in 1,000 calls. A field @Value was null in the constructor. A missing ${property} injected the literal text. And @PreDestroy never ran for 100 prototype beans."
 topics: ["java", "spring-jpa", "practices"]
 tags: ["spring", "scope", "singleton", "prototype", "lifecycle"]
-related: ["transactional-surprises", "threadlocal-leaks-in-thread-pools", "cacheable-surprises"]
+related: ["transactional-surprises", "threadlocal-leaks-in-thread-pools", "cacheable-surprises", "async-default-executor-lookup"]
 tested_with: ["JDK 25", "Spring Framework 6.2"]
 results:
   - value: "1,996 of 2,000"

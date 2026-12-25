@@ -88,6 +88,7 @@
     - thread-safe-collections-arent-thread-safe-code
     - threadlocal-leaks-in-thread-pools
     - java-collections-surprises
+    - java-records-surprises
     - bigdecimal-surprises
     - java-string-surprises
     - java-number-surprises

@@ -6,7 +6,7 @@ slug: java-collections-surprises
 description: "I ran the collection behaviours that surprise people. Renaming a HashMap key after inserting it made all 10,000 entries impossible to look up. A for-each that removes the second-to-last element doesn't throw. Removing half of a 200,000-element ArrayList in a loop took 880 ms; removeIf took 1.6 ms. A 10-element subList kept a 146 MB list alive; a copy kept 5 MB. And Collectors.toList() and Stream.toList() are not the same."
 topics: ["java", "practices"]
 tags: ["collections", "arraylist", "hashmap", "sublist", "immutability"]
-related: ["jpa-equals-hashcode", "java-bugs-code-review", "thread-safe-collections-arent-thread-safe-code", "bigdecimal-surprises", "java-string-surprises", "java-number-surprises", "java-object-memory-cost"]
+related: ["jpa-equals-hashcode", "java-bugs-code-review", "thread-safe-collections-arent-thread-safe-code", "bigdecimal-surprises", "java-string-surprises", "java-number-surprises", "java-object-memory-cost", "java-records-surprises"]
 tested_with: ["JDK 25"]
 results:
   - value: "0 of 10,000"

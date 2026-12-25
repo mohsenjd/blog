@@ -6,7 +6,7 @@ slug: jpa-equals-hashcode
 description: "I tested five equals/hashCode styles on Hibernate 6.6 entities. hashCode on the generated id made a saved entity impossible to find or remove from its own HashSet, and orphanRemoval silently kept the row. equals with getClass() said an entity and its proxy were different. Lombok-style equals over all fields threw StackOverflowError, LazyInitializationException and ConcurrentModificationException. One small version passed every test."
 topics: ["spring-jpa", "java"]
 tags: ["hibernate", "jpa", "equals", "hashcode", "collections"]
-related: ["hibernate-n-plus-one", "java-bugs-code-review", "jackson-json-surprises", "java-collections-surprises"]
+related: ["hibernate-n-plus-one", "java-bugs-code-review", "jackson-json-surprises", "java-collections-surprises", "java-records-surprises"]
 tested_with: ["JDK 25", "Spring Boot 3.5", "Hibernate 6.6", "PostgreSQL 18"]
 results:
   - value: "1 row"

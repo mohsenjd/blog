@@ -6,7 +6,7 @@ slug: async-default-executor-lookup
 description: "I ran @Async with different executor beans in the context. With no bean, 2,000 calls created 2,000 threads. With one bean named anything, that bean became the default. With two, Spring quietly went back to a new thread per call. In a Boot-style setup, adding one executor bean removed the 8-thread pool."
 topics: ["java", "spring-jpa", "practices"]
 tags: ["spring", "async", "executor", "thread-pool", "configuration"]
-related: ["async-unbounded-queue", "spring-bean-scope-surprises", "virtual-threads-surprises"]
+related: ["async-unbounded-queue", "spring-bean-scope-surprises", "virtual-threads-surprises", "spring-events-transactional-listener"]
 tested_with: ["JDK 25", "Spring Framework 6.2", "Spring Boot 3.5 (task auto-configuration only)"]
 results:
   - value: "2,000 threads"

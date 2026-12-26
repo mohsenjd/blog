@@ -9,6 +9,7 @@
     - database-restart-connection-pool
     - transactional-surprises
     - db-locks-during-http-calls
+    - spring-events-transactional-listener
     - database-query-timeouts
     - open-in-view-holds-connections
     - hibernate-n-plus-one

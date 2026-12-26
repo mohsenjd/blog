@@ -82,6 +82,8 @@
   title: Something happened twice, or not at all
   blurb: Duplicate orders, emails sent twice, updates that silently disappear.
   posts:
+    - post: spring-events-transactional-listener
+      why: An after-commit listener was skipped without a transaction, and its failure left one log line.
     - post: postgres-sequence-gaps
       why: A poller that read "id greater than the last one seen" never saw the row with id 1.
     - post: get-or-create-upsert

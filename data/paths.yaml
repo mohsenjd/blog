@@ -86,6 +86,7 @@
     - async-unbounded-queue
     - async-default-executor-lookup
     - completablefuture-timeouts
+    - swallowed-interrupted-exception
     - thread-safe-collections-arent-thread-safe-code
     - threadlocal-leaks-in-thread-pools
     - java-collections-surprises

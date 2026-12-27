@@ -200,6 +200,8 @@
   title: The data looks wrong
   blurb: Wrong times, odd JSON, entities that compare strangely.
   posts:
+    - post: java-optional-surprises
+      why: orElse ran its default in 1,000 of 1,000 calls, and a failing default threw on a present value.
     - post: java-records-surprises
       why: A list inside a record key made the map entry unreachable after one add.
     - post: spring-bean-scope-surprises

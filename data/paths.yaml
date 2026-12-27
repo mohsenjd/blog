@@ -90,6 +90,7 @@
     - threadlocal-leaks-in-thread-pools
     - java-collections-surprises
     - java-records-surprises
+    - java-optional-surprises
     - bigdecimal-surprises
     - java-string-surprises
     - java-number-surprises

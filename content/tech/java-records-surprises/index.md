@@ -6,7 +6,7 @@ slug: java-records-surprises
 description: "I measured and broke Java records in the places people use them most. A record with a list of 1,000 items as a map key took 3,600 to 5,300 ns per lookup, against 2.7 ns for its title. Adding to that list made the entry unreachable. Two records with equal int arrays were not equal, and toString printed a token."
 topics: ["java", "performance", "practices"]
 tags: ["records", "equals", "hashcode", "immutability", "jackson"]
-related: ["java-collections-surprises", "jackson-json-surprises", "jpa-equals-hashcode"]
+related: ["java-collections-surprises", "jackson-json-surprises", "jpa-equals-hashcode", "java-optional-surprises"]
 tested_with: ["JDK 25", "Jackson 2.21"]
 results:
   - value: "3,600 to 5,300 ns"

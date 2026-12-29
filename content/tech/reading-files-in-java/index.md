@@ -6,7 +6,7 @@ slug: reading-files-in-java
 description: "I read a made-up 500 MB, 12.5-million-line text file nine ways on JDK 25, with a 256 MB heap. readLine and Files.lines took about 0.4 seconds and never ran out of memory. readAllLines, readAllBytes and readString all threw OutOfMemoryError; readAllLines needed between 1 and 2 GB for a 500 MB file. A single-byte read without a buffer took 7.8 seconds for 20 MB. Scanner took 5 times longer than readLine and allocated 5.5 GB."
 topics: ["java", "performance"]
 tags: ["files", "io", "bufferedreader", "streams", "memory"]
-related: ["reading-big-tables-out-of-memory", "java-object-memory-cost", "java-allocation-cost"]
+related: ["reading-big-tables-out-of-memory", "java-object-memory-cost", "java-allocation-cost", "off-heap-memory-java-25"]
 tested_with: ["JDK 25"]
 results:
   - value: "0.4 s, never OOM"

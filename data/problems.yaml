@@ -115,6 +115,8 @@
   title: It ran out of memory
   blurb: OutOfMemoryError, or the container was killed while the heap looked fine.
   posts:
+    - post: off-heap-memory-java-25
+      why: Native memory freed by the GC needed 19 collections and 317 MB; an Arena needed none and 130 MB.
     - post: compact-object-headers-java-25
       why: One JVM flag cut a 1M-entry HashMap by 15 percent and a list of boxed numbers by none.
     - post: reading-files-in-java

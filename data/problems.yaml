@@ -4,6 +4,8 @@
   title: It got slow
   blurb: Requests or jobs take longer than they should, often only with real data.
   posts:
+    - post: vector-api-simd-java-25
+      why: A byte-counting loop ran 43 times faster with vectors, but a simple loop gained nothing.
     - post: async-default-executor-lookup
       why: One extra executor bean made background emails take 2,080 ms instead of 136 ms.
     - post: not-in-null-trap

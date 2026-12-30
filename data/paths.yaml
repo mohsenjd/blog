@@ -102,6 +102,7 @@
     - java-allocation-cost
     - compact-object-headers-java-25
     - off-heap-memory-java-25
+    - vector-api-simd-java-25
     - reading-files-in-java
     - parallel-stream-common-pool
     - cacheable-surprises

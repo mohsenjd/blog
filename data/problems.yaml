@@ -272,6 +272,8 @@
   title: Catching it before production
   blurb: Tests, reviews and checks that miss problems, and how to make them find them.
   posts:
+    - post: java-benchmarks-that-lie
+      why: A loop with an unused result took 0.000 ns, and one literal argument made a call 16 times faster.
     - post: jdk-httpclient-timeouts
       why: A request timeout that stops counting once the headers arrive.
     - post: flaky-tests-in-ci

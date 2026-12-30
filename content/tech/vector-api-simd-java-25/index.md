@@ -6,7 +6,7 @@ slug: vector-api-simd-java-25
 description: "I ran the incubating Vector API against plain loops on JDK 25. Counting a byte in 64 MB went from 0.78 to 0.018 ns per byte (43×). A float sum was 17× faster than the obvious loop but only 5× faster than a hand-unrolled one, y += k * x gained nothing because the JIT already vectorizes it, and the first call took 21 ms before the code was even compiled."
 topics: ["java", "performance"]
 tags: ["jdk25", "vector-api", "simd", "incubator", "jit"]
-related: ["java-allocation-cost", "load-testing-pitfalls", "jdk25-aot-cache-startup"]
+related: ["java-allocation-cost", "load-testing-pitfalls", "jdk25-aot-cache-startup", "java-benchmarks-that-lie"]
 tested_with: ["JDK 25 (jdk.incubator.vector)"]
 results:
   - value: "43×"

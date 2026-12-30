@@ -43,6 +43,7 @@
   blurb: Retries, caches, HTTP clients and extra instances. What changes when many requests arrive at once.
   posts:
     - load-testing-pitfalls
+    - java-benchmarks-that-lie
     - overload-queue-or-reject
     - retries-make-outages-worse
     - circuit-breaker-measured

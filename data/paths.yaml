@@ -8,6 +8,7 @@
     - connection-pool-leaks
     - database-restart-connection-pool
     - transactional-surprises
+    - spring-proxy-self-invocation
     - db-locks-during-http-calls
     - spring-events-transactional-listener
     - database-query-timeouts

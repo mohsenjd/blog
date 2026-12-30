@@ -53,6 +53,8 @@
   title: The app hangs or stops answering
   blurb: Requests wait, time out, or never come back, while the app looks alive.
   posts:
+    - post: restclient-vs-resttemplate
+      why: Neither default HTTP client has a timeout, and a read timeout can mean different things.
     - post: swallowed-interrupted-exception
       why: A pool that was told to shut down kept running because a catch block ignored the interrupt.
     - post: circuit-breaker-measured

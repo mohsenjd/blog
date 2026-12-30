@@ -6,7 +6,7 @@ slug: running-out-of-ports
 description: "The backend was healthy, yet every call failed in microseconds. I measured nine ways of making HTTP calls from Java: three of them used up all 16,000 local ports within seconds, RestTemplate did it under load with its defaults, and a new HttpClient per call left 4,000 threads behind. Here's why, and the fix."
 topics: ["java", "performance"]
 tags: ["http", "tcp", "httpclient", "resttemplate", "connection-pool"]
-related: ["retries-make-outages-worse", "apache-httpclient-defaults", "reading-thread-dumps"]
+related: ["retries-make-outages-worse", "apache-httpclient-defaults", "reading-thread-dumps", "restclient-vs-resttemplate"]
 results:
   - value: "2–10 s"
     label: "to run out of ports, three common mistakes"

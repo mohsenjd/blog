@@ -6,7 +6,7 @@ slug: java-benchmarks-that-lie
 description: "I wrote eight small Java benchmarks and measured how far each can be wrong on JDK 25. A loop whose result was unused took 0.000 ns per iteration instead of 0.6. A literal argument got 16 times faster. The same code was 12 times slower in its first round, 3 to 4 times slower with four implementations than with one, and timing each call individually made a 0.55 ns read look like 10 ns. One famous trap did not show up at all."
 topics: ["java", "performance", "practices"]
 tags: ["benchmark", "jit", "warm-up", "jdk25", "measurement"]
-related: ["load-testing-pitfalls", "vector-api-simd-java-25", "java-allocation-cost"]
+related: ["load-testing-pitfalls", "vector-api-simd-java-25", "java-allocation-cost", "scopedvalue-vs-threadlocal"]
 tested_with: ["JDK 25"]
 results:
   - value: "0.000 ns"

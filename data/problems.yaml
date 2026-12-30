@@ -117,6 +117,8 @@
   title: It ran out of memory
   blurb: OutOfMemoryError, or the container was killed while the heap looked fine.
   posts:
+    - post: scopedvalue-vs-threadlocal
+      why: A ThreadLocal left on a pool thread leaks into the next task, and per-thread buffers add up with virtual threads.
     - post: off-heap-memory-java-25
       why: Native memory freed by the GC needed 19 collections and 317 MB; an Arena needed none and 130 MB.
     - post: compact-object-headers-java-25

@@ -6,7 +6,7 @@ slug: error-rate-says-zero
 description: "86% of requests timed out, and the server's metrics said 100% success. I measured seven kinds of failure that never reach http.server.requests in a Spring Boot app: errors in a 200 body, swallowed exceptions, client timeouts, requests stuck in Tomcat's queue, refused connections, and a hang where the error rate is simply 0 divided by 0."
 topics: ["performance", "practices"]
 tags: ["observability", "metrics", "micrometer", "spring", "tomcat"]
-related: ["averages-hide-the-outage", "metrics-tags-crash-the-app", "health-checks-that-take-you-down", "logs-you-never-got"]
+related: ["averages-hide-the-outage", "metrics-tags-crash-the-app", "health-checks-that-take-you-down", "logs-you-never-got", "spring-mvc-exception-handling"]
 tested_with: ["Spring Boot 3.5", "Micrometer + Prometheus"]
 results:
   - value: "86%"

@@ -52,6 +52,7 @@
     - cache-stampede
     - apache-httpclient-defaults
     - restclient-vs-resttemplate
+    - spring-mvc-exception-handling
     - jdk-httpclient-timeouts
     - running-out-of-ports
     - double-click-two-orders

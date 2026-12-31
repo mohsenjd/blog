@@ -257,6 +257,8 @@
   title: I can't see what happened
   blurb: Logs, metrics and errors that don't show the real problem.
   posts:
+    - post: spring-mvc-exception-handling
+      why: A catch-all exception handler turned 404s into 500s and left nothing in the log.
     - post: logging-costs
       why: A default async appender silently dropped 21% of 250,000 log lines.
     - post: exceptions-that-hide-the-real-cause

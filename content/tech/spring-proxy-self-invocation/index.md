@@ -6,7 +6,7 @@ slug: spring-proxy-self-invocation
 description: "I ran @Cacheable, @Async and a custom aspect from inside the same class: six calls loaded the value six times, the async method ran on main, and the advice ran zero times. Then I tried a final method (NullPointerException), a final class (startup failure), a class injected where an interface proxy sits, and measured what a proxy call costs: about 120 ns."
 topics: ["spring-jpa", "java", "practices"]
 tags: ["spring", "aop", "proxy", "cacheable", "async", "self-invocation"]
-related: ["transactional-surprises", "cacheable-surprises", "async-default-executor-lookup"]
+related: ["transactional-surprises", "cacheable-surprises", "async-default-executor-lookup", "spring-mvc-exception-handling"]
 tested_with: ["Spring Framework 6.2", "JDK 25"]
 results:
   - value: "6 loads"
